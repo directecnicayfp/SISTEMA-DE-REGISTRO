@@ -19,6 +19,9 @@
     --sidebar-w: 220px;
     --header-h: 60px;
   }
+  /* Letra un poco más grande en todo el sistema para visualizar mejor los registros.
+     Para agrandar/achicar más, basta con cambiar este único valor (100% = tamaño original). */
+  html { font-size: 106.5%; }
   * { box-sizing: border-box; }
   body { font-family: 'Barlow', sans-serif; background: var(--fondo); margin: 0; overflow-x: hidden; }
 
@@ -111,28 +114,44 @@
 
   /* Tables */
   .table-responsive { border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.06); background:#fff; }
-.table { margin: 0; font-size: .88rem; }
-  .table thead th { background: var(--azul); color: #fff; font-weight:600; font-size:.8rem; letter-spacing:.03em; text-transform: uppercase; white-space: nowrap; border: none; padding: 10px 12px; }
+.table { margin: 0; font-size: .92rem; }
+  .table thead th { background: var(--azul); color: #fff; font-weight:600; font-size:.84rem; letter-spacing:.03em; text-transform: uppercase; white-space: nowrap; border: none; padding: 10px 12px; }
   .table tbody tr:hover { background: var(--azul-claro); }
   .table td { vertical-align: middle; border-color: #eef1f7; padding: 8px 10px; }
 
+  /* ── Columnas ocultas por sección (sólo esconden la vista, no borran datos) ──
+     Los datos siguen guardados en Supabase y disponibles en el modal, en el
+     buscador (busca en toda la fila) y en el Excel descargado. */
+
+  /* Notas de Entrada (#tbNE), por posición de columna:
+     8ª = Fecha Límite · 9ª = Trámite Resuelto · 10ª = Fecha Resolución · 11ª = Responsable */
+  #tbNE th:nth-child(8),  #tbNE td:nth-child(8),
+  #tbNE th:nth-child(9),  #tbNE td:nth-child(9),
+  #tbNE th:nth-child(10), #tbNE td:nth-child(10),
+  #tbNE th:nth-child(11), #tbNE td:nth-child(11) { display: none; }
+
+  /* Expedientes (#tbEX), por posición de columna:
+     8ª = Devolución/Contestación · 9ª = Fecha Devolución · 10ª = Responsable */
+  #tbEX th:nth-child(8),  #tbEX td:nth-child(8),
+  #tbEX th:nth-child(9),  #tbEX td:nth-child(9),
+  #tbEX th:nth-child(10), #tbEX td:nth-child(10) { display: none; }
+
   /* Ajuste SOLO para Expedientes (#tbEX) para evitar tener que hacer zoom */
-  #tbEX { font-size: .82rem; }
-  #tbEX thead th { padding: 8px 8px; font-size: .78rem; }
+  #tbEX { font-size: .86rem; }
+  #tbEX thead th { padding: 8px 8px; font-size: .8rem; }
   #tbEX tbody td { padding: 6px 8px; }
   #tbEX td.text-center.text-nowrap { width: 92px; min-width: 92px; max-width: 92px; }
 
-  /* Limitar anchos de columnas largas para que la tabla quepa mejor */
+  /* Limitar anchos de las columnas largas visibles (6ª, 7ª y 11ª = Observación) */
   #tbEX th:nth-child(6), #tbEX td:nth-child(6),
   #tbEX th:nth-child(7), #tbEX td:nth-child(7),
-  #tbEX th:nth-child(8), #tbEX td:nth-child(8),
-  #tbEX th:nth-child(9), #tbEX td:nth-child(9) {
+  #tbEX th:nth-child(11), #tbEX td:nth-child(11) {
     max-width: 170px;
   }
-  #tbEX th:nth-child(6), #tbEX th:nth-child(7), #tbEX th:nth-child(8), #tbEX th:nth-child(9) {
+  #tbEX th:nth-child(6), #tbEX th:nth-child(7), #tbEX th:nth-child(11) {
     white-space: nowrap;
   }
-  #tbEX td:nth-child(6), #tbEX td:nth-child(7), #tbEX td:nth-child(8), #tbEX td:nth-child(9) {
+  #tbEX td:nth-child(6), #tbEX td:nth-child(7), #tbEX td:nth-child(11) {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -295,7 +314,8 @@
           <h2><i class="bi bi-envelope-arrow-down-fill me-2"></i>Notas de Entrada</h2>
           <div class="actions">
             <input type="text" id="buscarNE" class="form-control form-control-sm" placeholder="🔍 Buscar..." style="width:200px" oninput="filtrarTabla('tbNE','buscarNE')">
-<button class="btn btn-primary btn-sm" onclick="agregarNE()"><i class="bi bi-plus-lg me-1"></i>Agregar</button>
+            <button class="btn btn-sm btn-outline-success" title="Descargar Excel" onclick="exportarExcel('notasEntrada')"><i class="bi bi-file-earmark-excel-fill"></i></button>
+            <button class="btn btn-primary btn-sm" onclick="agregarNE()"><i class="bi bi-plus-lg me-1"></i>Agregar</button>
           </div>
         </div>
         <div class="table-responsive">
@@ -317,7 +337,8 @@
           <h2><i class="bi bi-envelope-arrow-up-fill me-2"></i>Notas de Salida</h2>
           <div class="actions">
             <input type="text" id="buscarNS" class="form-control form-control-sm" placeholder="🔍 Buscar..." style="width:200px" oninput="filtrarTabla('tbNS','buscarNS')">
-<button class="btn btn-primary btn-sm" onclick="agregarNS()"><i class="bi bi-plus-lg me-1"></i>Agregar</button>
+            <button class="btn btn-sm btn-outline-success" title="Descargar Excel" onclick="exportarExcel('notasSalida')"><i class="bi bi-file-earmark-excel-fill"></i></button>
+            <button class="btn btn-primary btn-sm" onclick="agregarNS()"><i class="bi bi-plus-lg me-1"></i>Agregar</button>
           </div>
         </div>
         <div class="table-responsive">
@@ -483,6 +504,7 @@
           <h2><i class="bi bi-bus-front-fill me-2"></i>Viajes</h2>
           <div class="actions">
             <input type="text" id="buscarV" class="form-control form-control-sm" placeholder="🔍 Buscar..." style="width:200px" oninput="filtrarTabla('tbV','buscarV')">
+            <button class="btn btn-sm btn-outline-success" title="Descargar Excel" onclick="exportarExcel('viajes')"><i class="bi bi-file-earmark-excel-fill"></i></button>
             <button class="btn btn-primary btn-sm" onclick="abrirModal('modalV')"><i class="bi bi-plus-lg me-1"></i>Agregar</button>
           </div>
         </div>
@@ -503,6 +525,7 @@
           <h2><i class="bi bi-folder2-open me-2"></i>Expedientes</h2>
           <div class="actions">
             <input type="text" id="buscarEX" class="form-control form-control-sm" placeholder="🔍 Buscar..." style="width:200px" oninput="filtrarTabla('tbEX','buscarEX')">
+            <button class="btn btn-sm btn-outline-success" title="Descargar Excel" onclick="exportarExcel('expedientes')"><i class="bi bi-file-earmark-excel-fill"></i></button>
             <button class="btn btn-primary btn-sm" onclick="abrirModal('modalEX')"><i class="bi bi-plus-lg me-1"></i>Agregar</button>
           </div>
         </div>
@@ -1005,10 +1028,12 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════
 //  SISTEMA DE REGISTRO
-//  Datos sincronizados con Google Sheets via Apps Script API
+//  Datos sincronizados con Supabase (PostgreSQL) en tiempo real
 // ═══════════════════════════════════════════════════════════════
 
 // ▼▼▼ PEGÁ AQUÍ LA URL DE TU APPS SCRIPT (después de implementar) ▼▼▼
@@ -1026,9 +1051,367 @@ const APPS_AGENDA_DOCS_EXCEL_URL = 'https://script.google.com/macros/s/AKfycbzxR
 
 // ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
 
-// ── CAPA DE COMUNICACIÓN CON GOOGLE SHEETS ─────────────────────
+// ═══════════════════════════════════════════════════════════════
+//  CAPA DE DATOS: SUPABASE  (reemplaza a Google Sheets)
+//
+//  Esta capa NO tiene los nombres de tablas/columnas fijos: los
+//  descubre sola leyendo el esquema real del proyecto y los asocia
+//  a los campos que usa la pantalla. Así funciona aunque las
+//  columnas se llamen "Orden", "PROCEDENCIA", "Fecha de Ingreso", etc.
+//
+//  Para ver qué asoció con qué, abrí la consola (F12) y escribí:
+//      verMapeo()
+// ═══════════════════════════════════════════════════════════════
+const SUPABASE_URL = 'https://vmumsqspskwtxjuudoli.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_dfm_jZaNqjw-1Js5jrxdyw_3Ypa4rNr';
 
-// Indicador visual de carga
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// ── POSIBLES NOMBRES DE CADA TABLA ─────────────────────────────
+const ALIAS_TABLAS = {
+  notasEntrada: ['regtec', 'notasentrada', 'notas', 'notasdeentrada', 'entradas', 'notaentrada', 'registronotas'],
+  notasSalida:  ['notassalida', 'salidas', 'notasdesalida', 'salida', 'notasalida'],
+  viajes:       ['viajes', 'viaje'],
+  expedientes:  ['expedientes', 'expediente'],
+  licencias:    ['licencias', 'licencia'],
+  salidasDir:   ['salidasdirectores', 'saldirectores', 'salidasdir', 'salidadirectores', 'salidasdedirectores'],
+};
+
+// ── POSIBLES NOMBRES DE CADA COLUMNA, POR SECCIÓN ──────────────
+// El primer alias que coincida gana. El orden importa.
+const ALIAS_COLUMNAS = {
+  notasEntrada: {
+    id:          ['orden', 'id', 'numero', 'nro', 'n'],
+    procedencia: ['procedencia'],
+    asunto:      ['asunto'],
+    area:        ['area', 'areaquerecibe', 'departamento'],
+    recibe:      ['recibe', 'personaquerecibe'],
+    fechaing:    ['fechaingreso', 'fechadeingreso', 'fecha'],
+    hora:        ['hora', 'horaingreso'],
+    fechalim:    ['fechalimite', 'fechalim'],
+    tramiteRes:  ['tramiteresuelto', 'tramiteres', 'tramite'],
+    fechares:    ['fecharesolucion', 'fechares'],
+    respon:      ['responsable', 'respon'],
+    estado:      ['estado'],
+    observacion: ['observacion', 'observaciones', 'obs'],
+  },
+  notasSalida: {
+    id:       ['orden', 'id', 'numero', 'nro', 'n'],
+    destino:  ['destino'],
+    entrega:  ['entrega', 'entregadoa', 'entregado'],
+    fechasal: ['fechasalida', 'fechadesalida', 'fecha'],
+    hora1:    ['hora', 'hora1', 'horasalida', 'horario'],
+    asunto1:  ['asunto', 'asunto1', 'asuntodestino'],
+    area1:    ['area', 'area1', 'departamento'],
+  },
+  viajes: {
+    id:          ['orden', 'numerodenota', 'numero', 'id', 'nro'],
+    fechaing:    ['fechadeingreso', 'fechaingreso', 'fecha'],
+    destino:     ['destino'],
+    escuela:     ['escuela'],
+    fechasal:    ['fechadesalida', 'fechasalida'],
+    fechareg:    ['fechaderegreso', 'fecharegreso', 'regreso'],
+    revisada:    ['revisada'],
+    autorizada:  ['autorizada'],
+    observacion: ['observacion', 'observaciones', 'obs'],
+  },
+  expedientes: {
+    id:          ['orden', 'numero', 'id', 'nro'],
+    fechaing:    ['fechadeingreso', 'fechaingreso', 'fecha'],
+    expediente:  ['numerodeexpediente', 'nroexpediente', 'expediente'],
+    escuela:     ['escuelaoficina', 'escuela', 'oficina'],
+    fojas:       ['fojas'],
+    asunto:      ['asuntoreferencia', 'asunto', 'referencia'],
+    cuerpo:      ['iniciador', 'cuerpo'],
+    devolucion:  ['devolucioncontestacion', 'devolucion', 'contestacion'],
+    fechdev:     ['fechadedevolucioncontestacion', 'fechadedevolucion', 'fechadevolucion', 'fechdev'],
+    responsable: ['responsable'],
+    observacion: ['observacion', 'observaciones', 'obs'],
+  },
+  licencias: {
+    id:       ['orden', 'numero', 'id', 'nro'],
+    director: ['director'],
+    escuela:  ['escuela'],
+    articulo: ['articulo'],
+    asunto:   ['asunto'],
+    desde:    ['desde', 'fechadesde'],
+    hasta:    ['hasta', 'fechahasta'],
+    firmado:  ['firmado'],
+  },
+  salidasDir: {
+    id:       ['orden', 'numero', 'id', 'nro'],
+    fecha:    ['fecha'],
+    turno:    ['turno'],
+    escuela:  ['escuela'],
+    director: ['director'],
+    info:     ['informasalidaa', 'informasalida', 'info', 'informa'],
+  },
+};
+
+// Cada sección: dónde se guarda en memoria, su cache local y su render
+const SECCIONES = {
+  notasEntrada: { lsKey:'reg_ne', set:v=>{notasEnt=v},  render:()=>renderNE() },
+  notasSalida:  { lsKey:'reg_ns', set:v=>{notasSal=v},  render:()=>renderNS() },
+  viajes:       { lsKey:'reg_v',  set:v=>{viajes=v},    render:()=>renderV()  },
+  expedientes:  { lsKey:'reg_ex', set:v=>{expedient=v}, render:()=>renderEX() },
+  licencias:    { lsKey:'reg_l',  set:v=>{licencias=v}, render:()=>renderL()  },
+  salidasDir:   { lsKey:'reg_sd', set:v=>{salidasD=v},  render:()=>renderSD() },
+};
+
+// ── HELPERS DE FORMATO ─────────────────────────────────────────
+
+function normNombre(s) {
+  return String(s || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]/g, '');
+}
+
+// 'YYYY-MM-DD' -> 'DD/MM/YYYY'  (sólo para mostrar en la tabla)
+function fmtFecha(v) {
+  if (!v) return '';
+  const s = String(v);
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+  return s;
+}
+
+// Cualquier formato -> 'YYYY-MM-DD' o null
+function toISO(v) {
+  const s = (v === null || v === undefined) ? '' : String(v).trim();
+  if (!s) return null;
+  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+  if (m) return `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`;
+  const d = new Date(s);
+  if (!isNaN(d.getTime())) return d.toISOString().slice(0, 10);
+  return null;
+}
+
+// Cualquier formato -> 'HH:MM:SS' o null
+function toHora(v) {
+  const s = (v === null || v === undefined) ? '' : String(v).trim();
+  if (!s) return null;
+  const m = s.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  if (m) return `${String(m[1]).padStart(2,'0')}:${m[2]}:${m[3] || '00'}`;
+  return null;
+}
+
+// Para <input type="time"> (necesita HH:MM)
+function horaInput(v) {
+  const h = toHora(v);
+  return h ? h.slice(0, 5) : '';
+}
+
+// Para <input type="date"> (necesita YYYY-MM-DD)
+function fechaInput(v) {
+  return toISO(v) || '';
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  DESCUBRIMIENTO AUTOMÁTICO DEL ESQUEMA
+// ═══════════════════════════════════════════════════════════════
+// ESQUEMA[seccion] = {
+//   tabla, idCol, idAuto, cols:{campoApp: columnaReal}, tipos:{columnaReal: formato}
+// }
+let ESQUEMA = null;
+let _promesaEsquema = null;
+
+// Devuelve { tabla: { columnas:[{nombre,tipo,auto,nulo}] } }
+// Intenta primero la función esquema_registro() y, si no está, la
+// especificación OpenAPI del proyecto.
+async function obtenerDefiniciones() {
+  // A) Función creada por supabase_permisos.sql (método principal)
+  try {
+    const { data, error } = await sb.rpc('esquema_registro');
+    if (error) throw error;
+    if (data && Object.keys(data).length) {
+      const defs = {};
+      Object.entries(data).forEach(([tabla, cols]) => {
+        defs[tabla] = {
+          columnas: Object.entries(cols).map(([nombre, info]) => ({
+            nombre,
+            tipo: info.tipo || 'text',
+            auto: !!info.auto,
+            nulo: !!info.nulo
+          }))
+        };
+      });
+      return defs;
+    }
+  } catch (err) {
+    console.warn('esquema_registro() no disponible:', err.message || err);
+  }
+
+  // B) Especificación OpenAPI (no todos los proyectos la exponen)
+  try {
+    const resp = await fetch(SUPABASE_URL + '/rest/v1/', {
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: 'Bearer ' + SUPABASE_KEY,
+        Accept: 'application/openapi+json'
+      }
+    });
+    if (resp.ok) {
+      const spec = await resp.json();
+      const raw = spec.definitions || (spec.components && spec.components.schemas) || {};
+      const defs = {};
+      Object.entries(raw).forEach(([tabla, d]) => {
+        const req = d.required || [];
+        defs[tabla] = {
+          columnas: Object.entries(d.properties || {}).map(([nombre, p]) => ({
+            nombre,
+            tipo: p.format || p.type || 'text',
+            auto: !req.includes(nombre),
+            nulo: !req.includes(nombre)
+          }))
+        };
+      });
+      if (Object.keys(defs).length) return defs;
+    } else {
+      console.warn('OpenAPI no disponible (HTTP ' + resp.status + ')');
+    }
+  } catch (err) {
+    console.warn('OpenAPI falló:', err.message || err);
+  }
+
+  throw new Error(
+    'No pude leer la estructura de la base. Ejecutá el archivo ' +
+    'supabase_permisos.sql en el SQL Editor de Supabase: crea la función ' +
+    'esquema_registro() que esta página necesita.'
+  );
+}
+
+async function descubrirEsquema() {
+  const defs = await obtenerDefiniciones();
+  const tablasReales = Object.keys(defs);
+  if (!tablasReales.length) throw new Error('El proyecto no tiene tablas en el esquema public.');
+
+  const esquema = {};
+  const avisos = [];
+
+  for (const [seccion, aliasTabla] of Object.entries(ALIAS_TABLAS)) {
+    // 1) Buscar la tabla
+    let tabla = null;
+    for (const alias of aliasTabla) {
+      tabla = tablasReales.find(t => normNombre(t) === alias);
+      if (tabla) break;
+    }
+    if (!tabla) {
+      for (const alias of aliasTabla) {
+        tabla = tablasReales.find(t => normNombre(t).includes(alias) || alias.includes(normNombre(t)));
+        if (tabla) break;
+      }
+    }
+    if (!tabla) { avisos.push(`Sección "${seccion}": no encontré la tabla.`); continue; }
+
+    const infoCols = defs[tabla].columnas;
+    const columnas = infoCols.map(c => c.nombre);
+    const tipos = {};
+    infoCols.forEach(c => { tipos[c.nombre] = c.tipo; });
+
+    // 2) Asociar cada campo de la pantalla con una columna real
+    const cols = {};
+    const usadas = new Set();
+    for (const [campo, alias] of Object.entries(ALIAS_COLUMNAS[seccion])) {
+      let elegida = null;
+      for (const a of alias) {
+        elegida = columnas.find(c => normNombre(c) === a && !usadas.has(c));
+        if (elegida) break;
+      }
+      if (!elegida) {
+        for (const a of alias) {
+          elegida = columnas.find(c => !usadas.has(c) && (normNombre(c).includes(a) || a.includes(normNombre(c))));
+          if (elegida) break;
+        }
+      }
+      if (elegida) { cols[campo] = elegida; usadas.add(elegida); }
+      else if (campo !== 'id') { avisos.push(`Sección "${seccion}" (tabla "${tabla}"): sin columna para "${campo}".`); }
+    }
+
+    if (!cols.id) {
+      avisos.push(`Sección "${seccion}": no encontré la columna de ID (Orden). Uso "${columnas[0]}".`);
+      cols.id = columnas[0];
+    }
+
+    // 3) ¿El ID lo genera la base sola?
+    const infoId = infoCols.find(c => c.nombre === cols.id) || {};
+    esquema[seccion] = { tabla, idCol: cols.id, idAuto: !!infoId.auto, cols, tipos };
+  }
+
+  if (avisos.length) {
+    console.warn('── Avisos del mapeo automático ──');
+    avisos.forEach(a => console.warn('  • ' + a));
+    console.warn('Escribí  verMapeo()  para ver el detalle completo.');
+  }
+  return esquema;
+}
+
+function asegurarEsquema() {
+  if (!_promesaEsquema) {
+    _promesaEsquema = descubrirEsquema()
+      .then(e => { ESQUEMA = e; return e; })
+      .catch(err => { _promesaEsquema = null; throw err; });
+  }
+  return _promesaEsquema;
+}
+
+// Diagnóstico: mostrar en consola qué quedó asociado con qué
+function verMapeo() {
+  if (!ESQUEMA) { console.log('El esquema todavía no se leyó. Iniciá sesión primero.'); return; }
+  Object.entries(ESQUEMA).forEach(([seccion, e]) => {
+    console.group(`${seccion}  →  tabla "${e.tabla}"   (ID: "${e.idCol}", automático: ${e.idAuto ? 'sí' : 'no'})`);
+    console.table(Object.entries(e.cols).map(([campo, col]) => ({
+      'campo en pantalla': campo, 'columna en Supabase': col, 'tipo': e.tipos[col]
+    })));
+    console.groupEnd();
+  });
+}
+window.verMapeo = verMapeo;
+
+// ── CONVERSIÓN SEGÚN EL TIPO REAL DE LA COLUMNA ────────────────
+function convertirParaColumna(formato, valor) {
+  const f = String(formato || 'text').toLowerCase();
+  const s = (valor === null || valor === undefined) ? '' : String(valor).trim();
+
+  if (f.includes('timestamp')) return s === '' ? null : s;
+  if (f.includes('date'))      return toISO(s);
+  if (f.includes('time'))      return toHora(s);
+  if (f.includes('bool'))      return s === '' ? null : /^(true|si|sí|1|x)$/i.test(s);
+  if (/(int|numeric|double|real|decimal|float|number)/.test(f)) {
+    if (s === '') return null;
+    const n = Number(s.replace(',', '.'));
+    return isNaN(n) ? null : n;
+  }
+  return s;
+}
+
+// ── MAPEO ENTRE LA APP Y LA BASE ───────────────────────────────
+function fromDB(seccion, fila) {
+  const e = ESQUEMA[seccion];
+  const o = {};
+  Object.entries(e.cols).forEach(([campo, col]) => {
+    let v = fila[col];
+    if (v === null || v === undefined) v = '';
+    o[campo] = v;
+  });
+  return o;
+}
+
+function toDB(seccion, reg, incluirId) {
+  const e = ESQUEMA[seccion];
+  const o = {};
+  Object.entries(e.cols).forEach(([campo, col]) => {
+    if (campo === 'id' && !incluirId) return;
+    if (!(campo in reg)) return;
+    o[col] = convertirParaColumna(e.tipos[col], reg[campo]);
+  });
+  return o;
+}
+
+// ── INDICADOR DE CARGA ─────────────────────────────────────────
 function mostrarCargando(visible) {
   let el = document.getElementById('loadingIndicator');
   if (!el) {
@@ -1040,7 +1423,7 @@ function mostrarCargando(visible) {
       text-align:center;padding:6px;font-size:.82rem;
       transition:opacity .3s;
     `;
-    el.innerHTML = '<i class="bi bi-arrow-repeat me-2" style="animation:spin 1s linear infinite"></i>Sincronizando con Google Sheets...';
+    el.innerHTML = '<i class="bi bi-arrow-repeat me-2" style="animation:spin 1s linear infinite"></i>Sincronizando...';
     document.body.prepend(el);
     const style = document.createElement('style');
     style.textContent = '@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}';
@@ -1049,93 +1432,252 @@ function mostrarCargando(visible) {
   el.style.display = visible ? 'block' : 'none';
 }
 
-// ── CAPA DE COMUNICACIÓN CON GOOGLE SHEETS (CORREGIDA) ──
+// ── LECTURA ────────────────────────────────────────────────────
+// Supabase devuelve como máximo 1000 filas por pedido, así que
+// se traen de a tandas hasta que no queden más.
+const TAM_PAGINA = 1000;
 
-async function cargarDesdeSheet() {
-// Nota: el Apps Script recibe GET con ?section=all.
+async function fetchTabla(seccion) {
+  const e = ESQUEMA[seccion];
+  if (!e) return [];
 
+  const todas = [];
+  let desde = 0;
 
-  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('REEMPLAZA')) return false;
+  while (true) {
+    const { data, error } = await sb
+      .from(e.tabla)
+      .select('*')
+      .order(e.idCol, { ascending: true })
+      .range(desde, desde + TAM_PAGINA - 1);
+
+    if (error) throw error;
+    if (!data || !data.length) break;
+
+    todas.push(...data);
+    if (data.length < TAM_PAGINA) break;
+    desde += TAM_PAGINA;
+
+    if (desde > 200000) { console.warn('Corte de seguridad al leer ' + e.tabla); break; }
+  }
+
+  return todas.map(f => fromDB(seccion, f));
+}
+
+function renderTodo() {
+  renderNE(); renderNS(); renderV(); renderEX(); renderL(); renderSD();
+  actualizarEstadisticas();
+}
+
+async function cargarDesdeSupabase() {
   mostrarCargando(true);
   try {
-    // Debug: validar respuesta
-    // Nota: si el backend devuelve error, evitamos fallar silenciosamente.
-    
-    
-
-    const resp = await fetch(APPS_SCRIPT_URL + '?section=all', { 
-      method: 'GET', 
-      redirect: 'follow' 
+    await asegurarEsquema();
+    const keys = Object.keys(SECCIONES).filter(k => ESQUEMA[k]);
+    const resultados = await Promise.all(keys.map(k => fetchTabla(k)));
+    keys.forEach((k, i) => {
+      SECCIONES[k].set(resultados[i]);
+      guardarDB(SECCIONES[k].lsKey, resultados[i]);
     });
+    renderTodo();
+    mostrarCargando(false);
+    return true;
+  } catch (err) {
+    console.error('Error al cargar desde Supabase:', err);
+    mostrarToast('No se pudo cargar desde Supabase: ' + (err.message || err), 'danger');
+    mostrarCargando(false);
+    return false;
+  }
+}
+
+async function recargarSeccion(seccion) {
+  try {
+    await asegurarEsquema();
+    if (!ESQUEMA[seccion]) return;
+    const filas = await fetchTabla(seccion);
+    SECCIONES[seccion].set(filas);
+    guardarDB(SECCIONES[seccion].lsKey, filas);
+    SECCIONES[seccion].render();
+    actualizarEstadisticas();
+  } catch (err) {
+    console.error('Error al recargar ' + seccion + ':', err);
+  }
+}
+
+// ── ESCRITURA (CRUD) ───────────────────────────────────────────
+
+// Próximo número de Orden, para cuando la base no lo genera sola
+async function siguienteId(seccion) {
+  const e = ESQUEMA[seccion];
+  const { data, error } = await sb
+    .from(e.tabla)
+    .select(e.idCol)
+    .order(e.idCol, { ascending: false })
+    .limit(1);
+  if (error) throw error;
+  const ultimo = (data && data.length) ? Number(data[0][e.idCol]) : 0;
+  return (isNaN(ultimo) ? 0 : ultimo) + 1;
+}
+
+async function sbInsert(seccion, reg) {
+  const e = ESQUEMA[seccion];
+  const base = toDB(seccion, reg, false);
+
+  // Caso 1: la base genera el Orden sola
+  if (e.idAuto) {
+    const { data, error } = await sb.from(e.tabla).insert(base).select().single();
+    if (!error) return fromDB(seccion, data);
+    // Si falló porque el Orden es obligatorio, seguimos al caso 2
+    const msg = String(error.message || '');
+    if (!/null value|not-null|violates not-null/i.test(msg)) throw error;
+  }
+
+  // Caso 2: hay que calcular el Orden nosotros (con reintentos si alguien
+  // se adelantó desde otra PC)
+  for (let intento = 0; intento < 6; intento++) {
+    const fila = Object.assign({}, base);
+    fila[e.idCol] = await siguienteId(seccion) + intento;
+    const { data, error } = await sb.from(e.tabla).insert(fila).select().single();
+    if (!error) return fromDB(seccion, data);
+    const msg = String(error.message || '') + String(error.code || '');
+    if (!/duplicate|23505|already exists/i.test(msg)) throw error;
+  }
+  throw new Error('No se pudo asignar un número de Orden libre. Probá de nuevo.');
+}
+
+async function sbUpdate(seccion, id, reg) {
+  const e = ESQUEMA[seccion];
+  const { data, error } = await sb
+    .from(e.tabla)
+    .update(toDB(seccion, reg, false))
+    .eq(e.idCol, id)
+    .select()
+    .single();
+  if (error) throw error;
+  return fromDB(seccion, data);
+}
+
+async function sbDelete(seccion, id) {
+  const e = ESQUEMA[seccion];
+  const { error } = await sb.from(e.tabla).delete().eq(e.idCol, id);
+  if (error) throw error;
+}
+
+// Guardado genérico usado por todos los formularios
+async function guardarRegistro(seccion, id, reg, modalId) {
+  try {
+    await asegurarEsquema();
+    if (!ESQUEMA[seccion]) throw new Error('No se encontró la tabla de esta sección en Supabase.');
+
+    if (id !== null && id !== undefined && id !== '') await sbUpdate(seccion, id, reg);
+    else                                              await sbInsert(seccion, reg);
+
+    await recargarSeccion(seccion);
+    if (modalId) cerrarModal(modalId);
+    mostrarToast(id ? 'Registro actualizado' : 'Registro guardado');
+    return true;
+  } catch (err) {
+    console.error('Error al guardar en Supabase:', err);
+    mostrarToast('Error al guardar: ' + (err.message || err), 'danger');
+    return false;
+  }
+}
+
+async function borrarRegistro(seccion, id) {
+  try {
+    await asegurarEsquema();
+    await sbDelete(seccion, id);
+    await recargarSeccion(seccion);
+    mostrarToast('Registro eliminado', 'danger');
+  } catch (err) {
+    console.error('Error al eliminar en Supabase:', err);
+    mostrarToast('Error al eliminar: ' + (err.message || err), 'danger');
+  }
+}
+
+// Buscar un registro en memoria sin importar si el ID es número o texto
+function buscarPorId(arr, id) {
+  return arr.find(x => String(x.id) === String(id));
+}
+
+// ── TIEMPO REAL (varias PC a la vez) ───────────────────────────
+let canalRealtime = null;
+const _timersRealtime = {};
+
+function recargarDebounced(seccion) {
+  clearTimeout(_timersRealtime[seccion]);
+  _timersRealtime[seccion] = setTimeout(() => recargarSeccion(seccion), 300);
+}
+
+async function iniciarRealtime() {
+  if (canalRealtime) return;
+  try {
+    await asegurarEsquema();
+  } catch (err) {
+    return; // si el esquema no se pudo leer, el error ya se mostró
+  }
+
+  canalRealtime = sb.channel('registro-cambios');
+  Object.entries(ESQUEMA).forEach(([seccion, e]) => {
+    canalRealtime.on(
+      'postgres_changes',
+      { event: '*', schema: 'public', table: e.tabla },
+      () => recargarDebounced(seccion)
+    );
+  });
+  canalRealtime.subscribe(status => {
+    if (status === 'SUBSCRIBED') console.log('Realtime conectado.');
+  });
+}
+
+// ── USUARIOS EN SUPABASE (con respaldo local) ──────────────────
+async function cargarUsuarios() {
+  try {
+    const { data, error } = await sb.from('usuarios').select('*');
+    if (error) throw error;
+    if (data && data.length) {
+      users = data.map(u => ({ user: u.usuario, pass: u.pass, rol: u.rol }));
+      guardarDB('reg_users', users);
+    }
+  } catch (err) {
+    console.warn('Usuarios: se usan los locales (tabla "usuarios" no disponible).');
+  }
+}
+
+// ── MIGRACIÓN ÚNICA DESDE GOOGLE SHEETS ────────────────────────
+// Ejecutar UNA SOLA VEZ desde la consola del navegador (F12):
+//     migrarDesdeSheets()
+async function migrarDesdeSheets() {
+  if (!confirm('Esto copiará lo que hay hoy en Google Sheets hacia Supabase. ¿Continuar?')) return;
+
+  const norm = t => normNombre(t);
+  const getV = (obj, target) => {
+    const buscado = norm(target);
+    const key = Object.keys(obj).find(k => norm(k) === buscado);
+    return key ? obj[key] : '';
+  };
+  const getAnyV = (obj, targets) => {
+    for (const t of targets) { const v = getV(obj, t); if (v !== '' && v !== null && v !== undefined) return v; }
+    return '';
+  };
+
+  mostrarCargando(true);
+  try {
+    await asegurarEsquema();
+
+    const resp = await fetch(APPS_SCRIPT_URL + '?section=all', { method: 'GET', redirect: 'follow' });
     const json = await resp.json();
     if (!json.ok) throw new Error(json.error);
-
     const d = json.data;
 
-    // --- HERRAMIENTAS DE NORMALIZACIÓN ---
-    const normalizar = (t) => t ? t.toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim() : "";
-
-    const toISODateOnly = (v) => {
-      if (!v) return '';
-      // Si viene en formato ISO tipo 2026-01-05T03:00:00.000Z, convertimos a YYYY-MM-DD
-      if (typeof v === 'string' && v.includes('T')) {
-        const d = new Date(v);
-        if (!isNaN(d.getTime())) return d.toISOString().slice(0, 10);
-      }
-      return v;
-    };
-
-    const toHHMM = (v) => {
-      if (!v) return '';
-
-      // Caso Excel/Sheets: hora se guarda como fecha tipo 1899-12-30T?? o 1899-12-30 (ej: 1899-12-30)
-      // Si viene como texto con '-' tomamos la parte horaria si existe, si no devolvemos ''
-      if (typeof v === 'string') {
-        // Si viene ISO con hora
-        if (v.includes('T')) {
-          const d = new Date(v);
-          if (!isNaN(d.getTime())) {
-            const hh = String(d.getHours()).padStart(2, '0');
-            const mm = String(d.getMinutes()).padStart(2, '0');
-            return `${hh}:${mm}`;
-          }
-        }
-
-        // Si viene solo como fecha Excel '1899-12-30' -> no hay hora; buscamos número tipo "11:35" ya lo devolverá
-        if (/^\d{4}-\d{2}-\d{2}$/.test(v)) {
-          // No hay hora detectable
-          return '';
-        }
-
-        // Si ya viene en formato HH:mm o H:mm
-        const m1 = v.match(/^\s*(\d{1,2}):(\d{2})\s*$/);
-        if (m1) {
-          const hh = String(m1[1]).padStart(2, '0');
-          return `${hh}:${m1[2]}`;
-        }
-      }
-
-      return v;
-    };
-
-    const getV = (obj, target) => {
-      const buscador = normalizar(target);
-      const key = Object.keys(obj).find(k => normalizar(k) === buscador);
-      const v = key ? obj[key] : '';
-      // Intentar formatear hora Excel/ISO si aplica
-      if (typeof target === 'string' && normalizar(target).includes('hora')) return toHHMM(v);
-      return toISODateOnly(v);
-    };
-
-    // 1. NOTAS DE ENTRADA (Hoja: Notas)
-    if (d.notasEntrada) {
-      notasEnt = d.notasEntrada.map((r, i) => ({
-        id:          getV(r, 'ID') || (i + 1),
+    const paquetes = {
+      notasEntrada: (d.notasEntrada || []).map((r, i) => ({
+        id:          parseInt(getAnyV(r, ['ORDEN', 'ID'])) || (i + 1),
         procedencia: getV(r, 'PROCEDENCIA'),
         asunto:      getV(r, 'ASUNTO'),
         area:        getV(r, 'AREA'),
         recibe:      getV(r, 'RECIBE'),
-        fechaing:    getV(r, 'FECHA INGRESO') || getV(r, 'FECHA'),
+        fechaing:    getAnyV(r, ['FECHA INGRESO', 'FECHA']),
         hora:        getV(r, 'HORA'),
         fechalim:    getV(r, 'FECHA LIMITE'),
         tramiteRes:  getV(r, 'TRAMITE RESUELTO'),
@@ -1143,61 +1685,29 @@ async function cargarDesdeSheet() {
         respon:      getV(r, 'RESPONSABLE'),
         estado:      getV(r, 'ESTADO') || 'PENDIENTE',
         observacion: getV(r, 'OBSERVACION'),
-        _sheetRow:   i + 2
-      }));
-      guardarDB('reg_ne', notasEnt);
-    }
-
-    // 2. NOTAS DE SALIDA (Hoja: Salidas)
-    if (d.notasSalida) {
-      // Soporta distintos nombres de encabezados según el Sheet.
-      const getAnyV = (obj, targets) => {
-        for (const t of targets) {
-          const v = getV(obj, t);
-          if (v !== '') return v;
-        }
-        return '';
-      };
-
-      notasSal = d.notasSalida.map((r, i) => ({
-        id: getAnyV(r, ['ID', 'NÚMERO', 'NUMERO']) || (i + 1),
-
-        destino:  getAnyV(r, ['DESTINO']),
-        entrega:  getAnyV(r, ['ENTREGA', 'ENTREGADO A', 'ENTREGADO', 'ENTREGA1']),
-
-        fechasal: getAnyV(r, ['FECHA SALIDA', 'FECHA DE SALIDA', 'FECHA', 'FECHA_SALIDA', 'FECHA SALIDA 1']),
-        hora1:    getAnyV(r, ['HORA', 'HORA1', 'HORA SALIDA', 'HORARIO']),
-
-        asunto1:  getAnyV(r, ['ASUNTO', 'ASUNTO1', 'ASUNTO DESTINO', 'ASUNTO DESTINO1']),
-        area1:    getAnyV(r, ['AREA', 'ÁREA', 'AREA1', 'DEPARTAMENTO', 'DEPARTAMENTO1']),
-
-
-        _sheetRow: i + 2
-      }));
-      guardarDB('reg_ns', notasSal);
-    }
-
-    // 3. VIAJES
-    if (d.viajes) {
-      viajes = d.viajes.map((r, i) => ({
-        id:         getV(r, 'NUMERO DE NOTA') || getV(r, 'ID') || (i + 1),
-        fechaing:   getV(r, 'FECHA DE INGRESO') || getV(r, 'FECHA'),
-        destino:    getV(r, 'DESTINO'),
-        escuela:    getV(r, 'ESCUELA'),
-        fechasal:   getV(r, 'FECHA DE SALIDA'),
-        fechareg:   getV(r, 'FECHA DE REGRESO'),
-        revisada:   getV(r, 'REVISADA'),
-        autorizada: getV(r, 'AUTORIZADA'),
-        observacion:getV(r, 'OBSERVACION'),
-        _sheetRow:  i + 2
-      }));
-      guardarDB('reg_v', viajes);
-    }
-
-    // 4. EXPEDIENTES
-    if (d.expedientes) {
-      expedient = d.expedientes.map((r, i) => ({
-        id:          getV(r, 'NUMERO') || (i + 1),
+      })),
+      notasSalida: (d.notasSalida || []).map((r, i) => ({
+        id:       parseInt(getAnyV(r, ['ORDEN', 'ID', 'NUMERO'])) || (i + 1),
+        destino:  getV(r, 'DESTINO'),
+        entrega:  getAnyV(r, ['ENTREGA', 'ENTREGADO A', 'ENTREGADO']),
+        fechasal: getAnyV(r, ['FECHA SALIDA', 'FECHA DE SALIDA', 'FECHA']),
+        hora1:    getAnyV(r, ['HORA', 'HORA1', 'HORA SALIDA']),
+        asunto1:  getAnyV(r, ['ASUNTO', 'ASUNTO1']),
+        area1:    getAnyV(r, ['AREA', 'AREA1']),
+      })),
+      viajes: (d.viajes || []).map((r, i) => ({
+        id:          parseInt(getAnyV(r, ['ORDEN', 'NUMERO DE NOTA', 'ID'])) || (i + 1),
+        fechaing:    getAnyV(r, ['FECHA DE INGRESO', 'FECHA']),
+        destino:     getV(r, 'DESTINO'),
+        escuela:     getV(r, 'ESCUELA'),
+        fechasal:    getV(r, 'FECHA DE SALIDA'),
+        fechareg:    getV(r, 'FECHA DE REGRESO'),
+        revisada:    getV(r, 'REVISADA'),
+        autorizada:  getV(r, 'AUTORIZADA'),
+        observacion: getV(r, 'OBSERVACION'),
+      })),
+      expedientes: (d.expedientes || []).map((r, i) => ({
+        id:          parseInt(getAnyV(r, ['ORDEN', 'NUMERO'])) || (i + 1),
         fechaing:    getV(r, 'FECHA DE INGRESO'),
         expediente:  getV(r, 'NUMERO DE EXPEDIENTE'),
         escuela:     getV(r, 'ESCUELA/OFICINA'),
@@ -1205,18 +1715,12 @@ async function cargarDesdeSheet() {
         asunto:      getV(r, 'ASUNTO/REFERENCIA'),
         cuerpo:      getV(r, 'INICIADOR'),
         devolucion:  getV(r, 'DEVOLUCION/CONTESTACION'),
-        fechdev:     getV(r, 'FECHA DE DEVOLUCION'),
+        fechdev:     getAnyV(r, ['FECHA DE DEVOLUCION', 'FECHA DE DEVOLUCION/CONTESTACION']),
         responsable: getV(r, 'RESPONSABLE'),
         observacion: getV(r, 'OBSERVACION'),
-        _sheetRow:   i + 2
-      }));
-      guardarDB('reg_ex', expedient);
-    }
-
-    // 5. LICENCIAS
-    if (d.licencias) {
-      licencias = d.licencias.map((r, i) => ({
-        id:       getV(r, 'NUMERO') || (i + 1),
+      })),
+      licencias: (d.licencias || []).map((r, i) => ({
+        id:       parseInt(getAnyV(r, ['ORDEN', 'NUMERO'])) || (i + 1),
         director: getV(r, 'DIRECTOR'),
         escuela:  getV(r, 'ESCUELA'),
         articulo: getV(r, 'ARTICULO'),
@@ -1224,104 +1728,173 @@ async function cargarDesdeSheet() {
         desde:    getV(r, 'DESDE'),
         hasta:    getV(r, 'HASTA'),
         firmado:  getV(r, 'FIRMADO'),
-        _sheetRow: i + 2
-      }));
-      guardarDB('reg_l', licencias);
-    }
-
-    // 6. SALIDAS DE DIRECTORES (Hoja: SalDirectores)
-    if (d.salidasDir) {
-      salidasD = d.salidasDir.map((r, i) => ({
-        id:       getV(r, 'NUMERO') || (i + 1),
+      })),
+      salidasDir: (d.salidasDir || []).map((r, i) => ({
+        id:       parseInt(getAnyV(r, ['ORDEN', 'NUMERO'])) || (i + 1),
         fecha:    getV(r, 'FECHA'),
         turno:    getV(r, 'TURNO'),
         escuela:  getV(r, 'ESCUELA'),
         director: getV(r, 'DIRECTOR'),
-        info:     getV(r, 'INFORMA SALIDA A:'),
-        _sheetRow: i + 2
-      }));
-      guardarDB('reg_sd', salidasD);
+        info:     getAnyV(r, ['INFORMA SALIDA A:', 'INFORMA SALIDA A']),
+      })),
+    };
+
+    const resumen = [];
+    for (const [seccion, filas] of Object.entries(paquetes)) {
+      const e = ESQUEMA[seccion];
+      if (!e) { resumen.push(`${seccion}: SIN TABLA`); continue; }
+      if (!filas.length) { resumen.push(`${seccion}: 0`); continue; }
+
+      const payload = filas.map(f => toDB(seccion, f, true));
+      const { error } = await sb.from(e.tabla).upsert(payload, { onConflict: e.idCol });
+      if (error) { resumen.push(`${seccion}: ERROR -> ${error.message}`); console.error(seccion, error); }
+      else       { resumen.push(`${seccion}: ${payload.length} filas`); }
     }
 
-    actualizarEstadisticas();
-    renderNE(); renderNS(); renderV(); renderEX(); renderL(); renderSD();
-    
+    console.log('--- RESULTADO DE LA MIGRACIÓN ---');
+    resumen.forEach(r => console.log(r));
+    alert('Migración terminada:\n\n' + resumen.join('\n') +
+          '\n\nSi tus columnas Orden son automáticas, ejecutá ahora el bloque\n"AJUSTAR CONTADORES" del archivo supabase_permisos.sql.');
+
+    await cargarDesdeSupabase();
+  } catch (err) {
+    console.error('Error en la migración:', err);
+    alert('Error en la migración: ' + (err.message || err));
+  } finally {
     mostrarCargando(false);
-    return true;
-  } catch (err) {
-    console.error('Error carga total:', err);
-    mostrarCargando(false);
-    return false;
+  }
+}
+window.migrarDesdeSheets = migrarDesdeSheets;
+
+// ═══════════════════════════════════════════════════════════════
+//  EXPORTAR A EXCEL
+//  Genera un .xlsx con TODO el registro de la sección, con las
+//  mismas columnas y el mismo orden que se ven en pantalla.
+// ═══════════════════════════════════════════════════════════════
+
+// [ título de la columna, campo, cómo formatearlo ]
+const COLUMNAS_EXCEL = {
+  notasEntrada: {
+    archivo: 'Notas_de_Entrada',
+    orden: 'desc',
+    cols: [
+      ['#', 'id', 'num'], ['Procedencia', 'procedencia'], ['Asunto', 'asunto'],
+      ['Área', 'area'], ['Recibe', 'recibe'], ['Fecha Ingreso', 'fechaing', 'fecha'],
+      ['Hora', 'hora', 'hora'], ['Fecha Límite', 'fechalim', 'fecha'],
+      ['Trámite Resuelto', 'tramiteRes'], ['Fecha Resolución', 'fechares', 'fecha'],
+      ['Responsable', 'respon'], ['Estado', 'estado'], ['Observación', 'observacion'],
+    ]
+  },
+  notasSalida: {
+    archivo: 'Notas_de_Salida',
+    orden: 'desc',
+    cols: [
+      ['#', 'id', 'num'], ['Destino', 'destino'], ['Entrega', 'entrega'],
+      ['Fecha Salida', 'fechasal', 'fecha'], ['Hora', 'hora1', 'hora'],
+      ['Asunto', 'asunto1'], ['Área', 'area1'],
+    ]
+  },
+  viajes: {
+    archivo: 'Viajes',
+    orden: 'asc',
+    cols: [
+      ['#', 'id', 'num'], ['Fecha Ingreso', 'fechaing', 'fecha'], ['Destino', 'destino'],
+      ['Escuela', 'escuela'], ['F. Salida', 'fechasal', 'fecha'], ['F. Regreso', 'fechareg', 'fecha'],
+      ['Revisada', 'revisada'], ['Autorizada', 'autorizada'], ['Observación', 'observacion'],
+    ]
+  },
+  expedientes: {
+    archivo: 'Expedientes',
+    orden: 'desc',
+    cols: [
+      ['#', 'id', 'num'], ['Fecha Ingreso', 'fechaing', 'fecha'], ['Nº Expediente', 'expediente'],
+      ['Escuela/Oficina', 'escuela'], ['Fojas', 'fojas'], ['Asunto/Referencia', 'asunto'],
+      ['Iniciador', 'cuerpo'], ['Devolución/Contestación', 'devolucion'],
+      ['Fecha Devolución', 'fechdev', 'fecha'], ['Responsable', 'responsable'],
+      ['Observación', 'observacion'],
+    ]
+  },
+  licencias: {
+    archivo: 'Licencias',
+    orden: 'asc',
+    cols: [
+      ['#', 'id', 'num'], ['Director', 'director'], ['Escuela', 'escuela'],
+      ['Artículo', 'articulo'], ['Asunto', 'asunto'], ['Desde', 'desde', 'fecha'],
+      ['Hasta', 'hasta', 'fecha'], ['Firmado', 'firmado'],
+    ]
+  },
+  salidasDir: {
+    archivo: 'Salidas_de_Directores',
+    orden: 'asc',
+    cols: [
+      ['#', 'id', 'num'], ['Fecha', 'fecha', 'fecha'], ['Turno', 'turno'],
+      ['Escuela', 'escuela'], ['Director', 'director'], ['Informa Salida A', 'info'],
+    ]
+  },
+};
+
+function datosDeSeccion(seccion) {
+  switch (seccion) {
+    case 'notasEntrada': return notasEnt;
+    case 'notasSalida':  return notasSal;
+    case 'viajes':       return viajes;
+    case 'expedientes':  return expedient;
+    case 'licencias':    return licencias;
+    case 'salidasDir':   return salidasD;
+    default: return [];
   }
 }
 
-// Enviar nueva fila al Sheet
-async function enviarAlSheet(section, rowData) {
-  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('REEMPLAZA')) return;
-  try {
-    await fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      // FUNDAMENTAL: Cambiar a text/plain para evitar el preflight (OPTIONS) que bloquea CORS
-      headers: {
-        'Content-Type': 'text/plain;charset=utf-8',
-      },
-      body: JSON.stringify({ action: 'append', section, rowData }),
+function exportarExcel(seccion) {
+  const cfg = COLUMNAS_EXCEL[seccion];
+  if (!cfg) { mostrarToast('Sección desconocida', 'warning'); return; }
+
+  if (typeof XLSX === 'undefined') {
+    mostrarToast('No se pudo cargar la librería de Excel. Revisá la conexión.', 'danger');
+    return;
+  }
+
+  let arr = [...datosDeSeccion(seccion)];
+  if (!arr.length) { mostrarToast('No hay registros para exportar', 'warning'); return; }
+
+  if (cfg.orden === 'desc') arr.sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0));
+
+  const filas = arr.map(r => {
+    const fila = {};
+    cfg.cols.forEach(([titulo, campo, tipo]) => {
+      let v = r[campo];
+      if (tipo === 'fecha')      v = fmtFecha(v);
+      else if (tipo === 'hora')  v = formatHoraES(v);
+      else if (tipo === 'num')   v = (v === '' || v === null || v === undefined) ? '' : Number(v);
+      else                       v = (v === null || v === undefined) ? '' : String(v);
+      fila[titulo] = v;
     });
-  } catch (err) {
-    console.error('Error al guardar en Sheet:', err);
-  }
-}
+    return fila;
+  });
 
-// Eliminar fila del Sheet
-async function eliminarDelSheet(section, rowIndex) {
-  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('REEMPLAZA')) return;
-  try {
-    await fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: {
-        'Content-Type': 'text/plain;charset=utf-8',
-      },
-      body: JSON.stringify({ action: 'delete', section, rowIndex }),
+  const encabezados = cfg.cols.map(c => c[0]);
+  const hoja = XLSX.utils.json_to_sheet(filas, { header: encabezados });
+
+  // Ancho de columnas según el contenido más largo
+  hoja['!cols'] = encabezados.map(h => {
+    let ancho = h.length;
+    filas.forEach(f => {
+      const largo = String(f[h] === undefined ? '' : f[h]).length;
+      if (largo > ancho) ancho = largo;
     });
-  } catch (err) {
-    console.error('Error al eliminar en Sheet:', err);
-  }
+    return { wch: Math.min(Math.max(ancho + 2, 8), 50) };
+  });
+
+  const libro = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(libro, hoja, cfg.archivo.slice(0, 31));
+
+  const hoy = new Date();
+  const sello = `${String(hoy.getDate()).padStart(2,'0')}-${String(hoy.getMonth()+1).padStart(2,'0')}-${hoy.getFullYear()}`;
+  XLSX.writeFile(libro, `${cfg.archivo}_${sello}.xlsx`);
+
+  mostrarToast(`Excel generado: ${filas.length} registros`);
 }
-
-// Actualizar fila existente en el Sheet
-async function actualizarEnSheet(section, rowIndex, rowData) {
-  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('REEMPLAZA')) return;
-  try {
-    const payload = { action: 'update', section, rowIndex, rowData };
-    const resp = await fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: {
-        'Content-Type': 'text/plain;charset=utf-8',
-      },
-      body: JSON.stringify(payload),
-    });
-
-    // Intentar leer respuesta para debug
-    let txt = '';
-    try {
-      txt = await resp.text();
-    } catch(e) {}
-
-    if(!resp.ok) {
-      console.error('Error al actualizar en Sheet (HTTP):', resp.status, txt);
-      return;
-    }
-    // Si la respuesta no fue ok, igual logueamos
-    if(txt && !txt.includes('ok')) {
-      console.warn('Respuesta update (no ok-string):', txt);
-    }
-  } catch (err) {
-    console.error('Error al actualizar en Sheet:', err);
-  }
-}
+window.exportarExcel = exportarExcel;
 
 // ── DATOS DEFAULT ──────────────────────────────────────────────
 const DEFAULT_USERS = [
@@ -1333,7 +1906,15 @@ function cargarDB(key, def=[]) {
   try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch { return def; }
 }
 
-function guardarDB(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+function guardarDB(key, val) {
+  // Es sólo una copia local por si la conexión falla. Si no entra
+  // (el navegador da ~5 MB), se ignora: la fuente real es Supabase.
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+  } catch (err) {
+    console.warn('No se pudo guardar la copia local de ' + key + ':', err.name);
+  }
+}
 
 // ── STORES ─────────────────────────────────────────────────────
 let users     = cargarDB('reg_users', DEFAULT_USERS);
@@ -1373,9 +1954,10 @@ let pendingDeleteFn = null;
 function nextId(arr) { return arr.length === 0 ? 1 : Math.max(...arr.map(r=>r.id||0)) + 1; }
 
 // ── AUTH ───────────────────────────────────────────────────────
-function doLogin() {
+async function doLogin() {
   const u = document.getElementById('loginUser').value.trim();
   const p = document.getElementById('loginPass').value;
+  await cargarUsuarios();
   const found = users.find(x => x.user === u && x.pass === p);
   if (!found) { document.getElementById('loginErr').textContent = 'Usuario o contraseña incorrectos.'; return; }
   currentUser = found;
@@ -1392,8 +1974,9 @@ function doLogin() {
     el.style.display = found.rol === 'admin' ? '' : 'none';
   });
 
-  // Cargar datos desde Google Sheets
-  cargarDesdeSheet().then(() => {
+  // Cargar datos desde Supabase
+  cargarDesdeSupabase().then(() => {
+    iniciarRealtime();
     actualizarEstadisticas();
     renderPDFs();
     renderUsers();
@@ -1571,32 +2154,30 @@ function renderNE() {
   tb.innerHTML='';
   const isAdmin = currentUser && currentUser.rol==='admin';
 
-  const arrEnt = [...notasEnt].sort((a,b)=>(b.id||0)-(a.id||0));
+  const arrEnt = [...notasEnt].sort((a,b)=>(Number(b.id)||0)-(Number(a.id)||0));
   arrEnt.forEach(r => {
     const tr = document.createElement('tr');
     const horaFmt = formatHoraES(r.hora);
 
     tr.innerHTML = `
       <td>${r.id}</td><td>${r.procedencia||''}</td><td>${r.asunto||''}</td><td>${r.area||''}</td>
-      <td>${r.recibe||''}</td><td>${r.fechaing||''}</td><td>${horaFmt}</td><td>${r.fechalim||''}</td>
-      <td>${r.tramiteRes||''}</td><td>${r.fechares||''}</td><td>${r.respon||''}</td>
+      <td>${r.recibe||''}</td><td>${fmtFecha(r.fechaing)}</td><td>${horaFmt}</td><td>${fmtFecha(r.fechalim)}</td>
+      <td>${r.tramiteRes||''}</td><td>${fmtFecha(r.fechares)}</td><td>${r.respon||''}</td>
       <td>${badgeEstado(r.estado)}</td><td>${r.observacion||''}</td>
       <td class="text-center text-nowrap">
-        ${isAdmin?`<button class="btn-accion edit" title="Editar" onclick="editarNE(${r.id})"><i class="bi bi-pencil-square"></i></button>
-        <button class="btn-accion del" title="Eliminar" onclick="confirmarBorrar(()=>borrarNE(${r.id}))"><i class="bi bi-trash"></i></button>`:
-        '<button class="btn-accion edit" title="Ver" onclick="editarNE('+r.id+')"><i class="bi bi-eye"></i></button>'}
+        ${isAdmin?`<button class="btn-accion edit" title="Editar" onclick="editarNE('${r.id}')"><i class="bi bi-pencil-square"></i></button>
+        <button class="btn-accion del" title="Eliminar" onclick="confirmarBorrar(()=>borrarNE('${r.id}'))"><i class="bi bi-trash"></i></button>`:
+        `<button class="btn-accion edit" title="Ver" onclick="editarNE('${r.id}')"><i class="bi bi-eye"></i></button>`}
       </td>`;
     tb.appendChild(tr);
   });
 }
 
 
-function guardarNE() {
-  const id = document.getElementById('ne_id').value;
-  const idInt = id ? parseInt(id) : null;
+async function guardarNE() {
+  const id = document.getElementById('ne_id').value || null;
 
   const reg = {
-    id: id ? parseInt(id) : nextId(notasEnt),
     procedencia: document.getElementById('ne_procedencia').value,
     asunto:      document.getElementById('ne_asunto').value,
     area:        document.getElementById('ne_area').value,
@@ -1611,69 +2192,7 @@ function guardarNE() {
     observacion: document.getElementById('ne_observacion').value,
   };
 
-  if(idInt) {
-    // Obtener rowIndex del Sheet antes de reemplazar el objeto
-    const prev = notasEnt.find(r => r.id === idInt);
-    const sheetRow = prev && prev._sheetRow ? prev._sheetRow : null;
-
-    const i = notasEnt.findIndex(r=>r.id===idInt);
-    // IMPORTANTE: mantener _sheetRow para futuras ediciones/borrados
-    notasEnt[i] = { ...prev, ...reg };
-
-    // Si NO tenemos sheetRow (por ejemplo datos no cargados del Sheet), hacer fallback a append
-    if(sheetRow) {
-      // IMPORTANTE: rowIndex del Sheet es la fila REAL a actualizar.
-      // Enviar payload con las columnas EXACTAS del encabezado de la hoja.
-      actualizarEnSheet('notasEntrada', sheetRow, {
-        'ID': reg.id,
-        'PROCEDENCIA': reg.procedencia,
-        'ASUNTO': reg.asunto,
-        'AREA': reg.area,
-        'RECIBE': reg.recibe,
-        'FECHA INGRESO': reg.fechaing,
-        'HORA': reg.hora,
-        'FECHA LIMITE': reg.fechalim,
-        'TRAMITE RESUELTO': reg.tramiteRes,
-        'FECHA RESOLUCION': reg.fechares,
-        'RESPONSABLE': reg.respon,
-        'ESTADO': reg.estado,
-        'OBSERVACION': reg.observacion,
-      });
-    } else {
-      // Fallback: como no sabemos qué fila del sheet corresponde, agregar como nueva.
-      enviarAlSheet('notasEntrada', {
-        'ID': reg.id,
-        'PROCEDENCIA': reg.procedencia,
-        'ASUNTO': reg.asunto,
-        'AREA': reg.area,
-        'RECIBE': reg.recibe,
-        'FECHA INGRESO': reg.fechaing,
-        'HORA': reg.hora,
-        'FECHA LIMITE': reg.fechalim,
-        'TRAMITE RESUELTO': reg.tramiteRes,
-        'FECHA RESOLUCION': reg.fechares,
-        'RESPONSABLE': reg.respon,
-        'ESTADO': reg.estado,
-        'OBSERVACION': reg.observacion,
-      });
-    }
-  } else {
-    notasEnt.push(reg);
-    // Enviar al Sheet solo filas nuevas (append)
-    enviarAlSheet('notasEntrada', {
-      '': reg.id, 'PROCEDENCIA': reg.procedencia, 'ASUNTO': reg.asunto,
-      'AREA': reg.area, 'RECIBE': reg.recibe, 'FECHA INGRESO': reg.fechaing,
-      'HORA': reg.hora, 'FECHA LIMITE': reg.fechalim, 'TRAMITE RESUELTO': reg.tramiteRes,
-      'FECHA RESOLUCION': reg.fechares, 'RESPONSABLE': reg.respon,
-      'ESTADO': reg.estado, 'OBSERVACION': reg.observacion,
-    });
-  }
-
-  guardarDB('reg_ne', notasEnt);
-  renderNE();
-  actualizarEstadisticas();
-  cerrarModal('modalNE');
-  mostrarToast(idInt?'Registro actualizado':'Registro guardado');
+  await guardarRegistro('notasEntrada', id, reg, 'modalNE');
 }
 
 function agregarNE() {
@@ -1686,29 +2205,21 @@ function agregarNE() {
 }
 
 function editarNE(id) {
-  const r = notasEnt.find(x=>x.id===id);
+  const r = buscarPorId(notasEnt, id);
+  if(!r) return;
   document.getElementById('tituloModalNE').textContent = 'Editar Nota de Entrada';
   document.getElementById('ne_id').value = r.id;
-  // importante: mantener también _sheetRow en el registro para update/delete
-  if(r && typeof r._sheetRow !== 'undefined') {
-    // no hace falta tocar el DOM; el update usa notasEnt
-  }
-  ['procedencia','asunto','area','recibe','fechaing','hora','fechalim','tramiteRes','fechares','respon','estado','observacion']
+  ['procedencia','asunto','area','recibe','tramiteRes','respon','estado','observacion']
     .forEach(f => document.getElementById('ne_'+f).value = r[f]||'');
+  document.getElementById('ne_fechaing').value = fechaInput(r.fechaing);
+  document.getElementById('ne_fechalim').value = fechaInput(r.fechalim);
+  document.getElementById('ne_fechares').value = fechaInput(r.fechares);
+  document.getElementById('ne_hora').value     = horaInput(r.hora);
   abrirModal('modalNE');
 }
 
-function borrarNE(id) {
-  const r = notasEnt.find(x=>x.id===id);
-  const sheetRow = r && r._sheetRow ? r._sheetRow : null;
-  notasEnt = notasEnt.filter(r=>r.id!==id);
-  guardarDB('reg_ne', notasEnt);
-
-  // Sincronizar eliminación en el Sheet
-  if(sheetRow) eliminarDelSheet('notasEntrada', sheetRow);
-
-  renderNE(); actualizarEstadisticas();
-  mostrarToast('Registro eliminado','danger');
+async function borrarNE(id) {
+  await borrarRegistro('notasEntrada', id);
 }
 
 // ══════════════════════════════════════════════════
@@ -1718,83 +2229,35 @@ function renderNS() {
   const tb = document.getElementById('bodyNS');
   tb.innerHTML='';
   const isAdmin = currentUser && currentUser.rol==='admin';
-  const arrSal = [...notasSal].sort((a,b)=>(b.id||0)-(a.id||0));
+  const arrSal = [...notasSal].sort((a,b)=>(Number(b.id)||0)-(Number(a.id)||0));
   arrSal.forEach(r => {
     const tr = document.createElement('tr');
     const horaFmt = formatHoraES(r.hora1);
     tr.innerHTML=`<td>${r.id}</td><td>${r.destino||''}</td><td>${r.entrega||''}</td>
-      <td>${r.fechasal||''}</td><td>${horaFmt}</td><td>${r.asunto1||''}</td><td>${r.area1||''}</td>
+      <td>${fmtFecha(r.fechasal)}</td><td>${horaFmt}</td><td>${r.asunto1||''}</td><td>${r.area1||''}</td>
       <td class="text-center text-nowrap">
 
-        ${isAdmin?`<button class="btn-accion edit" onclick="editarNS(${r.id})"><i class="bi bi-pencil-square"></i></button>
-        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarNS(${r.id}))"><i class="bi bi-trash"></i></button>`:
-        `<button class="btn-accion edit" onclick="editarNS(${r.id})"><i class="bi bi-eye"></i></button>`}
+        ${isAdmin?`<button class="btn-accion edit" onclick="editarNS('${r.id}')"><i class="bi bi-pencil-square"></i></button>
+        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarNS('${r.id}'))"><i class="bi bi-trash"></i></button>`:
+        `<button class="btn-accion edit" onclick="editarNS('${r.id}')"><i class="bi bi-eye"></i></button>`}
       </td>`;
     tb.appendChild(tr);
   });
 }
 
-function guardarNS() {
-  const id = document.getElementById('ns_id').value;
-  const idInt = id ? parseInt(id) : null;
+async function guardarNS() {
+  const id = document.getElementById('ns_id').value || null;
 
   const reg = {
-    id: id ? parseInt(id) : nextId(notasSal),
-    destino:document.getElementById('ns_destino').value,
-    entrega:document.getElementById('ns_entrega').value,
-    fechasal:document.getElementById('ns_fechasal').value,
-    hora1:document.getElementById('ns_hora1').value,
-    asunto1:document.getElementById('ns_asunto1').value,
-    area1:document.getElementById('ns_area1').value
+    destino:  document.getElementById('ns_destino').value,
+    entrega:  document.getElementById('ns_entrega').value,
+    fechasal: document.getElementById('ns_fechasal').value,
+    hora1:    document.getElementById('ns_hora1').value,
+    asunto1:  document.getElementById('ns_asunto1').value,
+    area1:    document.getElementById('ns_area1').value
   };
 
-  if(idInt){
-    const prev = notasSal.find(r => r.id === idInt);
-    const sheetRow = prev && prev._sheetRow ? prev._sheetRow : null;
-
-    const i=notasSal.findIndex(r=>r.id===idInt);
-    // IMPORTANTE: mantener _sheetRow para futuras ediciones/borrados
-    notasSal[i] = { ...prev, ...reg };
-
-    if(sheetRow) {
-      // IMPORTANTE: rowIndex del Sheet es la fila REAL a actualizar.
-      // El Apps Script actualiza por cabeceras; aquí enviamos 'rowData' con los campos esperados.
-      actualizarEnSheet('notasSalida', sheetRow, {
-        'ID': reg.id,
-        'DESTINO': reg.destino,
-        'ENTREGA': reg.entrega,
-        'FECHA SALIDA': reg.fechasal,
-        'HORA': reg.hora1,
-        'ASUNTO': reg.asunto1,
-        'AREA': reg.area1,
-      });
-    } else {
-      // Fallback: si no tenemos rowIndex, se agrega como nueva (evita que falle)
-      enviarAlSheet('notasSalida', {
-        'ID': reg.id,
-        'DESTINO': reg.destino,
-        'ENTREGA': reg.entrega,
-        'FECHA SALIDA': reg.fechasal,
-        'HORA': reg.hora1,
-        'ASUNTO': reg.asunto1,
-        'AREA': reg.area1,
-      });
-    }
-  }
-  else{
-    notasSal.push(reg);
-    enviarAlSheet('notasSalida', {
-      '': reg.id, 'DESTINO': reg.destino, 'ENTREGA': reg.entrega,
-      'FECHA SALIDA': reg.fechasal, 'HORA': reg.hora1,
-      'ASUNTO': reg.asunto1, 'AREA': reg.area1,
-    });
-  }
-
-  guardarDB('reg_ns',notasSal);
-  renderNS();
-  actualizarEstadisticas();
-  cerrarModal('modalNS');
-  mostrarToast(idInt?'Registro actualizado':'Registro guardado');
+  await guardarRegistro('notasSalida', id, reg, 'modalNS');
 }
 function agregarNS() {
   document.getElementById('tituloModalNS').textContent='Nueva Nota de Salida';
@@ -1805,23 +2268,17 @@ function agregarNS() {
 }
 
 function editarNS(id) {
-  const r=notasSal.find(x=>x.id===id);
+  const r = buscarPorId(notasSal, id);
+  if(!r) return;
   document.getElementById('tituloModalNS').textContent='Editar Nota de Salida';
   document.getElementById('ns_id').value=r.id;
-  ['destino','entrega','fechasal','hora1','asunto1','area1'].forEach(f=>document.getElementById('ns_'+f).value=r[f]||'');
+  ['destino','entrega','asunto1','area1'].forEach(f=>document.getElementById('ns_'+f).value=r[f]||'');
+  document.getElementById('ns_fechasal').value = fechaInput(r.fechasal);
+  document.getElementById('ns_hora1').value    = horaInput(r.hora1);
   abrirModal('modalNS');
 }
-function borrarNS(id){
-  const r = notasSal.find(x=>x.id===id);
-  const sheetRow = r && r._sheetRow ? r._sheetRow : null;
-
-  notasSal=notasSal.filter(r=>r.id!==id);
-  guardarDB('reg_ns',notasSal);
-
-  // Sincronizar eliminación en el Sheet
-  if(sheetRow) eliminarDelSheet('notasSalida', sheetRow);
-
-  renderNS();actualizarEstadisticas();mostrarToast('Eliminado','danger');
+async function borrarNS(id){
+  await borrarRegistro('notasSalida', id);
 }
 
 // ══════════════════════════════════════════════════
@@ -1832,44 +2289,41 @@ function renderV() {
   const isAdmin=currentUser&&currentUser.rol==='admin';
   viajes.forEach(r=>{
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td>${r.id}</td><td>${r.fechaing||''}</td><td>${r.destino||''}</td><td>${r.escuela||''}</td>
-      <td>${r.fechasal||''}</td><td>${r.fechareg||''}</td><td>${r.revisada||''}</td><td>${r.autorizada||''}</td>
+    tr.innerHTML=`<td>${r.id}</td><td>${fmtFecha(r.fechaing)}</td><td>${r.destino||''}</td><td>${r.escuela||''}</td>
+      <td>${fmtFecha(r.fechasal)}</td><td>${fmtFecha(r.fechareg)}</td><td>${r.revisada||''}</td><td>${r.autorizada||''}</td>
       <td>${r.observacion||''}</td>
       <td class="text-center text-nowrap">
-        ${isAdmin?`<button class="btn-accion edit" onclick="editarV(${r.id})"><i class="bi bi-pencil-square"></i></button>
-        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarV(${r.id}))"><i class="bi bi-trash"></i></button>`:
-        `<button class="btn-accion edit" onclick="editarV(${r.id})"><i class="bi bi-eye"></i></button>`}
+        ${isAdmin?`<button class="btn-accion edit" onclick="editarV('${r.id}')"><i class="bi bi-pencil-square"></i></button>
+        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarV('${r.id}'))"><i class="bi bi-trash"></i></button>`:
+        `<button class="btn-accion edit" onclick="editarV('${r.id}')"><i class="bi bi-eye"></i></button>`}
       </td>`;
     tb.appendChild(tr);
   });
 }
-function guardarV(){
-  const id=document.getElementById('v_id').value;
-  const reg={id:id?parseInt(id):nextId(viajes),
+async function guardarV(){
+  const id = document.getElementById('v_id').value || null;
+  const reg={
     fechaing:document.getElementById('v_fechaing').value, destino:document.getElementById('v_destino').value,
     escuela:document.getElementById('v_escuela').value, fechasal:document.getElementById('v_fechasal').value,
     fechareg:document.getElementById('v_fechareg').value, revisada:document.getElementById('v_revisada').value,
     autorizada:document.getElementById('v_autorizada').value, observacion:document.getElementById('v_observacion').value};
-  if(id){const i=viajes.findIndex(r=>r.id===parseInt(id));viajes[i]=reg;}
-  else{
-    viajes.push(reg);
-    enviarAlSheet('viajes', {
-      'Número de Nota': reg.id, 'Fecha de Ingreso': reg.fechaing,
-      'Destino': reg.destino, 'Escuela': reg.escuela,
-      'Fecha de Salida': reg.fechasal, 'Fecha de Regreso': reg.fechareg,
-      'Revisada': reg.revisada, 'Autorizada': reg.autorizada, 'Observacion': reg.observacion,
-    });
-  }
-  guardarDB('reg_v',viajes);renderV();actualizarEstadisticas();cerrarModal('modalV');mostrarToast(id?'Actualizado':'Guardado');
+
+  await guardarRegistro('viajes', id, reg, 'modalV');
 }
 function editarV(id){
-  const r=viajes.find(x=>x.id===id);
+  const r = buscarPorId(viajes, id);
+  if(!r) return;
   document.getElementById('tituloModalV').textContent='Editar Viaje';
   document.getElementById('v_id').value=r.id;
-  ['fechaing','destino','escuela','fechasal','fechareg','revisada','autorizada','observacion'].forEach(f=>document.getElementById('v_'+f).value=r[f]||'');
+  ['destino','escuela','revisada','autorizada','observacion'].forEach(f=>document.getElementById('v_'+f).value=r[f]||'');
+  document.getElementById('v_fechaing').value = fechaInput(r.fechaing);
+  document.getElementById('v_fechasal').value = fechaInput(r.fechasal);
+  document.getElementById('v_fechareg').value = fechaInput(r.fechareg);
   abrirModal('modalV');
 }
-function borrarV(id){viajes=viajes.filter(r=>r.id!==id);guardarDB('reg_v',viajes);renderV();actualizarEstadisticas();mostrarToast('Eliminado','danger');}
+async function borrarV(id){
+  await borrarRegistro('viajes', id);
+}
 
 // ══════════════════════════════════════════════════
 //  EXPEDIENTES
@@ -1877,50 +2331,46 @@ function borrarV(id){viajes=viajes.filter(r=>r.id!==id);guardarDB('reg_v',viajes
 function renderEX(){
   const tb=document.getElementById('bodyEX');tb.innerHTML='';
   const isAdmin=currentUser&&currentUser.rol==='admin';
-  expedient.forEach(r=>{
+  // Se muestra primero el último expediente cargado (Nº de Orden / ID de mayor a menor)
+  const arrEX=[...expedient].sort((a,b)=>(Number(b.id)||0)-(Number(a.id)||0));
+  arrEX.forEach(r=>{
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td>${r.id}</td><td>${r.fechaing||''}</td><td>${r.expediente||''}</td><td>${r.escuela||''}</td>
+    tr.innerHTML=`<td>${r.id}</td><td>${fmtFecha(r.fechaing)}</td><td>${r.expediente||''}</td><td>${r.escuela||''}</td>
       <td>${r.fojas||''}</td><td>${r.asunto||''}</td><td>${r.cuerpo||''}</td><td>${r.devolucion||''}</td>
-      <td>${r.fechdev||''}</td><td>${r.responsable||''}</td><td>${r.observacion||''}</td>
+      <td>${fmtFecha(r.fechdev)}</td><td>${r.responsable||''}</td><td>${r.observacion||''}</td>
       <td class="text-center text-nowrap">
-        ${isAdmin?`<button class="btn-accion edit" onclick="editarEX(${r.id})"><i class="bi bi-pencil-square"></i></button>
-        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarEX(${r.id}))"><i class="bi bi-trash"></i></button>`:
-        `<button class="btn-accion edit" onclick="editarEX(${r.id})"><i class="bi bi-eye"></i></button>`}
+        ${isAdmin?`<button class="btn-accion edit" onclick="editarEX('${r.id}')"><i class="bi bi-pencil-square"></i></button>
+        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarEX('${r.id}'))"><i class="bi bi-trash"></i></button>`:
+        `<button class="btn-accion edit" onclick="editarEX('${r.id}')"><i class="bi bi-eye"></i></button>`}
       </td>`;
     tb.appendChild(tr);
   });
 }
-function guardarEX(){
-  const id=document.getElementById('ex_id').value;
-  const reg={id:id?parseInt(id):nextId(expedient),
+async function guardarEX(){
+  const id = document.getElementById('ex_id').value || null;
+  const reg={
     fechaing:document.getElementById('ex_fechaing').value, expediente:document.getElementById('ex_expediente').value,
     escuela:document.getElementById('ex_escuela').value, fojas:document.getElementById('ex_fojas').value,
     asunto:document.getElementById('ex_asunto').value, cuerpo:document.getElementById('ex_cuerpo').value,
     devolucion:document.getElementById('ex_devolucion').value, fechdev:document.getElementById('ex_fechdev').value,
     responsable:document.getElementById('ex_responsable').value, observacion:document.getElementById('ex_observacion').value};
-  if(id){const i=expedient.findIndex(r=>r.id===parseInt(id));expedient[i]=reg;}
-  else{
-    expedient.push(reg);
-    enviarAlSheet('expedientes', {
-      'Número': reg.id, 'Fecha de Ingreso': reg.fechaing,
-      'Numero de Expediente': reg.expediente, 'Escuela/Oficina': reg.escuela,
-      'Fojas': reg.fojas, 'Asunto/Referencia': reg.asunto,
-      'Iniciador': reg.cuerpo, 'Devolucion/Contestacion': reg.devolucion,
-      'Fecha de Devolucion/Contestacion': reg.fechdev,
-      'Responsable': reg.responsable, 'Observacion': reg.observacion,
-    });
-  }
-  guardarDB('reg_ex',expedient);renderEX();actualizarEstadisticas();cerrarModal('modalEX');mostrarToast(id?'Actualizado':'Guardado');
+
+  await guardarRegistro('expedientes', id, reg, 'modalEX');
 }
 function editarEX(id){
-  const r=expedient.find(x=>x.id===id);
+  const r = buscarPorId(expedient, id);
+  if(!r) return;
   document.getElementById('tituloModalEX').textContent='Editar Expediente';
   document.getElementById('ex_id').value=r.id;
-  ['fechaing','expediente','escuela','fojas','asunto','cuerpo','devolucion','fechdev','responsable','observacion']
+  ['expediente','escuela','fojas','asunto','cuerpo','devolucion','responsable','observacion']
     .forEach(f=>document.getElementById('ex_'+f).value=r[f]||'');
+  document.getElementById('ex_fechaing').value = fechaInput(r.fechaing);
+  document.getElementById('ex_fechdev').value  = fechaInput(r.fechdev);
   abrirModal('modalEX');
 }
-function borrarEX(id){expedient=expedient.filter(r=>r.id!==id);guardarDB('reg_ex',expedient);renderEX();actualizarEstadisticas();mostrarToast('Eliminado','danger');}
+async function borrarEX(id){
+  await borrarRegistro('expedientes', id);
+}
 
 // ══════════════════════════════════════════════════
 //  LICENCIAS
@@ -1931,41 +2381,38 @@ function renderL(){
   licencias.forEach(r=>{
     const tr=document.createElement('tr');
     tr.innerHTML=`<td>${r.id}</td><td>${r.director||''}</td><td>${r.escuela||''}</td><td>${r.articulo||''}</td>
-      <td>${r.asunto||''}</td><td>${r.desde||''}</td><td>${r.hasta||''}</td><td>${r.firmado||''}</td>
+      <td>${r.asunto||''}</td><td>${fmtFecha(r.desde)}</td><td>${fmtFecha(r.hasta)}</td><td>${r.firmado||''}</td>
       <td class="text-center text-nowrap">
-        ${isAdmin?`<button class="btn-accion edit" onclick="editarL(${r.id})"><i class="bi bi-pencil-square"></i></button>
-        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarL(${r.id}))"><i class="bi bi-trash"></i></button>`:
-        `<button class="btn-accion edit" onclick="editarL(${r.id})"><i class="bi bi-eye"></i></button>`}
+        ${isAdmin?`<button class="btn-accion edit" onclick="editarL('${r.id}')"><i class="bi bi-pencil-square"></i></button>
+        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarL('${r.id}'))"><i class="bi bi-trash"></i></button>`:
+        `<button class="btn-accion edit" onclick="editarL('${r.id}')"><i class="bi bi-eye"></i></button>`}
       </td>`;
     tb.appendChild(tr);
   });
 }
-function guardarL(){
-  const id=document.getElementById('l_id').value;
-  const reg={id:id?parseInt(id):nextId(licencias),
+async function guardarL(){
+  const id = document.getElementById('l_id').value || null;
+  const reg={
     director:document.getElementById('l_director').value, escuela:document.getElementById('l_escuela').value,
     articulo:document.getElementById('l_articulo').value, asunto:document.getElementById('l_asunto').value,
     desde:document.getElementById('l_desde').value, hasta:document.getElementById('l_hasta').value,
     firmado:document.getElementById('l_firmado').value};
-  if(id){const i=licencias.findIndex(r=>r.id===parseInt(id));licencias[i]=reg;}
-  else{
-    licencias.push(reg);
-    enviarAlSheet('licencias', {
-      'Número': reg.id, 'Director': reg.director, 'Escuela': reg.escuela,
-      'Articulo': reg.articulo, 'Asunto': reg.asunto,
-      'Desde': reg.desde, 'Hasta': reg.hasta, 'Firmado': reg.firmado,
-    });
-  }
-  guardarDB('reg_l',licencias);renderL();actualizarEstadisticas();cerrarModal('modalL');mostrarToast(id?'Actualizado':'Guardado');
+
+  await guardarRegistro('licencias', id, reg, 'modalL');
 }
 function editarL(id){
-  const r=licencias.find(x=>x.id===id);
+  const r = buscarPorId(licencias, id);
+  if(!r) return;
   document.getElementById('tituloModalL').textContent='Editar Licencia';
   document.getElementById('l_id').value=r.id;
-  ['director','escuela','articulo','asunto','desde','hasta','firmado'].forEach(f=>document.getElementById('l_'+f).value=r[f]||'');
+  ['director','escuela','articulo','asunto','firmado'].forEach(f=>document.getElementById('l_'+f).value=r[f]||'');
+  document.getElementById('l_desde').value = fechaInput(r.desde);
+  document.getElementById('l_hasta').value = fechaInput(r.hasta);
   abrirModal('modalL');
 }
-function borrarL(id){licencias=licencias.filter(r=>r.id!==id);guardarDB('reg_l',licencias);renderL();mostrarToast('Eliminado','danger');}
+async function borrarL(id){
+  await borrarRegistro('licencias', id);
+}
 
 // ══════════════════════════════════════════════════
 //  SALIDAS DIRECTORES
@@ -1975,40 +2422,37 @@ function renderSD(){
   const isAdmin=currentUser&&currentUser.rol==='admin';
   salidasD.forEach(r=>{
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td>${r.id}</td><td>${r.fecha||''}</td><td>${r.turno||''}</td><td>${r.escuela||''}</td>
+    tr.innerHTML=`<td>${r.id}</td><td>${fmtFecha(r.fecha)}</td><td>${r.turno||''}</td><td>${r.escuela||''}</td>
       <td>${r.director||''}</td><td>${r.info||''}</td>
       <td class="text-center text-nowrap">
-        ${isAdmin?`<button class="btn-accion edit" onclick="editarSD(${r.id})"><i class="bi bi-pencil-square"></i></button>
-        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarSD(${r.id}))"><i class="bi bi-trash"></i></button>`:
-        `<button class="btn-accion edit" onclick="editarSD(${r.id})"><i class="bi bi-eye"></i></button>`}
+        ${isAdmin?`<button class="btn-accion edit" onclick="editarSD('${r.id}')"><i class="bi bi-pencil-square"></i></button>
+        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarSD('${r.id}'))"><i class="bi bi-trash"></i></button>`:
+        `<button class="btn-accion edit" onclick="editarSD('${r.id}')"><i class="bi bi-eye"></i></button>`}
       </td>`;
     tb.appendChild(tr);
   });
 }
-function guardarSD(){
-  const id=document.getElementById('sd_id').value;
-  const reg={id:id?parseInt(id):nextId(salidasD),
+async function guardarSD(){
+  const id = document.getElementById('sd_id').value || null;
+  const reg={
     fecha:document.getElementById('sd_fecha').value, turno:document.getElementById('sd_turno').value,
     escuela:document.getElementById('sd_escuela').value, director:document.getElementById('sd_director').value,
     info:document.getElementById('sd_info').value};
-  if(id){const i=salidasD.findIndex(r=>r.id===parseInt(id));salidasD[i]=reg;}
-  else{
-    salidasD.push(reg);
-    enviarAlSheet('salidasDir', {
-      'Número': reg.id, 'Fecha': reg.fecha, 'Turno': reg.turno,
-      'Escuela': reg.escuela, 'Director': reg.director, 'Informa salida a:': reg.info,
-    });
-  }
-  guardarDB('reg_sd',salidasD);renderSD();cerrarModal('modalSD');mostrarToast(id?'Actualizado':'Guardado');
+
+  await guardarRegistro('salidasDir', id, reg, 'modalSD');
 }
 function editarSD(id){
-  const r=salidasD.find(x=>x.id===id);
+  const r = buscarPorId(salidasD, id);
+  if(!r) return;
   document.getElementById('tituloModalSD').textContent='Editar Salida de Director';
   document.getElementById('sd_id').value=r.id;
-  ['fecha','turno','escuela','director','info'].forEach(f=>document.getElementById('sd_'+f).value=r[f]||'');
+  ['turno','escuela','director','info'].forEach(f=>document.getElementById('sd_'+f).value=r[f]||'');
+  document.getElementById('sd_fecha').value = fechaInput(r.fecha);
   abrirModal('modalSD');
 }
-function borrarSD(id){salidasD=salidasD.filter(r=>r.id!==id);guardarDB('reg_sd',salidasD);renderSD();mostrarToast('Eliminado','danger');}
+async function borrarSD(id){
+  await borrarRegistro('salidasDir', id);
+}
 
 // ══════════════════════════════════════════════════
 //  PDFs
@@ -2498,18 +2942,39 @@ function renderUsers(){
     tb.appendChild(tr);
   });
 }
-function crearUsuario(){
+async function crearUsuario(){
   const u=document.getElementById('nu_user').value.trim();
   const p=document.getElementById('nu_pass').value;
   const r=document.getElementById('nu_rol').value;
   if(!u||!p){mostrarToast('Complete todos los campos','warning');return;}
   if(users.find(x=>x.user===u)){mostrarToast('Ya existe ese usuario','warning');return;}
-  users.push({user:u,pass:p,rol:r});
-  guardarDB('reg_users',users);renderUsers();cerrarModal('modalUser');mostrarToast('Usuario creado');
+
+  try{
+    const { error } = await sb.from('usuarios').insert({ usuario:u, pass:p, rol:r });
+    if(error) throw error;
+    await cargarUsuarios();
+    mostrarToast('Usuario creado');
+  }catch(err){
+    console.error('Error al crear usuario en Supabase:', err);
+    mostrarToast('Error al crear usuario: ' + (err.message||err), 'danger');
+    return;
+  }
+  renderUsers();
+  cerrarModal('modalUser');
 }
-function eliminarUsuario(u){
+async function eliminarUsuario(u){
   if(u===currentUser.user){mostrarToast('No puede eliminar su propio usuario','warning');return;}
-  users=users.filter(x=>x.user!==u);guardarDB('reg_users',users);renderUsers();mostrarToast('Usuario eliminado','danger');
+  try{
+    const { error } = await sb.from('usuarios').delete().eq('usuario', u);
+    if(error) throw error;
+    await cargarUsuarios();
+    mostrarToast('Usuario eliminado','danger');
+  }catch(err){
+    console.error('Error al eliminar usuario en Supabase:', err);
+    mostrarToast('Error al eliminar usuario: ' + (err.message||err), 'danger');
+    return;
+  }
+  renderUsers();
 }
 
 // ══════════════════════════════════════════════════
@@ -2554,6 +3019,9 @@ function importarDatos(inp){
 // Resetear modales: se controla desde los botones (agregarNE/agregarNS y editarNE/editarNS)
 // De esta forma no dependemos del show.bs.modal para distinguir modo.
 
+
+// Precargar la lista de usuarios desde Supabase al abrir la página
+cargarUsuarios();
 
 ['modalV','modalEX','modalL','modalSD'].forEach(id=>{
   document.getElementById(id).addEventListener('hidden.bs.modal',()=>{
