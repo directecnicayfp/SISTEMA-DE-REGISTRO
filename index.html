@@ -315,6 +315,7 @@
           <div class="actions">
             <input type="text" id="buscarNE" class="form-control form-control-sm" placeholder="🔍 Buscar..." style="width:200px" oninput="filtrarTabla('tbNE','buscarNE')">
             <button class="btn btn-sm btn-outline-success" title="Descargar Excel" onclick="exportarExcel('notasEntrada')"><i class="bi bi-file-earmark-excel-fill"></i></button>
+            <button class="btn btn-outline-warning btn-sm admin-only" title="Cargar una nota olvidada en el medio de la numeración" onclick="intercalarNE()"><i class="bi bi-arrow-down-up me-1"></i>Intercalar</button>
             <button class="btn btn-primary btn-sm" onclick="agregarNE()"><i class="bi bi-plus-lg me-1"></i>Agregar</button>
           </div>
         </div>
@@ -338,6 +339,7 @@
           <div class="actions">
             <input type="text" id="buscarNS" class="form-control form-control-sm" placeholder="🔍 Buscar..." style="width:200px" oninput="filtrarTabla('tbNS','buscarNS')">
             <button class="btn btn-sm btn-outline-success" title="Descargar Excel" onclick="exportarExcel('notasSalida')"><i class="bi bi-file-earmark-excel-fill"></i></button>
+            <button class="btn btn-outline-warning btn-sm admin-only" title="Cargar una nota olvidada en el medio de la numeración" onclick="intercalarNS()"><i class="bi bi-arrow-down-up me-1"></i>Intercalar</button>
             <button class="btn btn-primary btn-sm" onclick="agregarNS()"><i class="bi bi-plus-lg me-1"></i>Agregar</button>
           </div>
         </div>
@@ -661,6 +663,16 @@
     <div class="modal-header"><h5 class="modal-title" id="tituloModalNE">Nueva Nota de Entrada</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body">
       <input type="hidden" id="ne_id">
+      <!-- Sólo visible al usar el botón "Intercalar" -->
+      <div id="ne_intercalarBox" class="alert alert-warning py-2 mb-3" style="display:none">
+        <div class="row g-2 align-items-end">
+          <div class="col-sm-4">
+            <label class="form-label form-label-sm fw-semibold mb-1"><i class="bi bi-arrow-down-up me-1"></i>Número donde va</label>
+            <input type="number" min="1" step="1" class="form-control form-control-sm" id="ne_posicion" placeholder="Ej: 150" oninput="actualizarInfoIntercalar('notasEntrada','ne')">
+          </div>
+          <div class="col-sm-8" style="font-size:.82rem" id="ne_intercalarInfo">Indicá el número que tiene que tener la nota olvidada.</div>
+        </div>
+      </div>
       <div class="row g-2">
         <div class="col-md-6"><label class="form-label form-label-sm">Procedencia</label><input type="text" class="form-control form-control-sm" id="ne_procedencia" placeholder="Procedencia de la nota" list="listProcedencia"></div>
 
@@ -814,6 +826,16 @@
     <div class="modal-header"><h5 class="modal-title" id="tituloModalNS">Nueva Nota de Salida</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body">
       <input type="hidden" id="ns_id">
+      <!-- Sólo visible al usar el botón "Intercalar" -->
+      <div id="ns_intercalarBox" class="alert alert-warning py-2 mb-3" style="display:none">
+        <div class="row g-2 align-items-end">
+          <div class="col-sm-4">
+            <label class="form-label form-label-sm fw-semibold mb-1"><i class="bi bi-arrow-down-up me-1"></i>Número donde va</label>
+            <input type="number" min="1" step="1" class="form-control form-control-sm" id="ns_posicion" placeholder="Ej: 150" oninput="actualizarInfoIntercalar('notasSalida','ns')">
+          </div>
+          <div class="col-sm-8" style="font-size:.82rem" id="ns_intercalarInfo">Indicá el número que tiene que tener la nota olvidada.</div>
+        </div>
+      </div>
       <div class="row g-2">
         <div class="col-md-6"><label class="form-label form-label-sm">Destino</label><input type="text" class="form-control form-control-sm" id="ns_destino" placeholder="Destino"></div>
         <div class="col-md-6"><label class="form-label form-label-sm">Entrega</label><input type="text" class="form-control form-control-sm" id="ns_entrega" placeholder="Entregado a:"></div>
@@ -1036,8 +1058,6 @@
 //  Datos sincronizados con Supabase (PostgreSQL) en tiempo real
 // ═══════════════════════════════════════════════════════════════
 
-// ▼▼▼ PEGÁ AQUÍ LA URL DE TU APPS SCRIPT (después de implementar) ▼▼▼
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx6Cw06fmC-LcvHmNkFzFsx5tQf3Ak5nKGSK9Jw_XK-EOpJgQ479GblUBLV97A0VRh2gw/exec';
 // Web App para listar PDFs por folderId
 // Web App para listar archivos desde una carpeta (soporta PDFs y, si agregan lógica en el Apps Script, también xlsx/docs)
 // Endpoint web app para listar archivos Excel/DOC de Agenda (mantiene action=listPdfFolder)
@@ -1081,7 +1101,7 @@ const ALIAS_TABLAS = {
 // El primer alias que coincida gana. El orden importa.
 const ALIAS_COLUMNAS = {
   notasEntrada: {
-    id:          ['orden', 'id', 'numero', 'nro', 'n'],
+    id:          ['id'],
     procedencia: ['procedencia'],
     asunto:      ['asunto'],
     area:        ['area', 'areaquerecibe', 'departamento'],
@@ -1096,7 +1116,7 @@ const ALIAS_COLUMNAS = {
     observacion: ['observacion', 'observaciones', 'obs'],
   },
   notasSalida: {
-    id:       ['orden', 'id', 'numero', 'nro', 'n'],
+    id:       ['id'],
     destino:  ['destino'],
     entrega:  ['entrega', 'entregadoa', 'entregado'],
     fechasal: ['fechasalida', 'fechadesalida', 'fecha'],
@@ -1105,7 +1125,7 @@ const ALIAS_COLUMNAS = {
     area1:    ['area', 'area1', 'departamento'],
   },
   viajes: {
-    id:          ['orden', 'numerodenota', 'numero', 'id', 'nro'],
+    id:          ['id'],
     fechaing:    ['fechadeingreso', 'fechaingreso', 'fecha'],
     destino:     ['destino'],
     escuela:     ['escuela'],
@@ -1116,7 +1136,7 @@ const ALIAS_COLUMNAS = {
     observacion: ['observacion', 'observaciones', 'obs'],
   },
   expedientes: {
-    id:          ['orden', 'numero', 'id', 'nro'],
+    id:          ['id'],
     fechaing:    ['fechadeingreso', 'fechaingreso', 'fecha'],
     expediente:  ['numerodeexpediente', 'nroexpediente', 'expediente'],
     escuela:     ['escuelaoficina', 'escuela', 'oficina'],
@@ -1129,7 +1149,7 @@ const ALIAS_COLUMNAS = {
     observacion: ['observacion', 'observaciones', 'obs'],
   },
   licencias: {
-    id:       ['orden', 'numero', 'id', 'nro'],
+    id:       ['id'],
     director: ['director'],
     escuela:  ['escuela'],
     articulo: ['articulo'],
@@ -1139,7 +1159,7 @@ const ALIAS_COLUMNAS = {
     firmado:  ['firmado'],
   },
   salidasDir: {
-    id:       ['orden', 'numero', 'id', 'nro'],
+    id:       ['id'],
     fecha:    ['fecha'],
     turno:    ['turno'],
     escuela:  ['escuela'],
@@ -1332,7 +1352,7 @@ async function descubrirEsquema() {
     }
 
     if (!cols.id) {
-      avisos.push(`Sección "${seccion}": no encontré la columna de ID (Orden). Uso "${columnas[0]}".`);
+      avisos.push(`Sección "${seccion}": la tabla "${tabla}" no tiene columna "id". Ejecutá migracion_id_automatico.sql. Uso "${columnas[0]}" mientras tanto.`);
       cols.id = columnas[0];
     }
 
@@ -1448,7 +1468,7 @@ async function fetchTabla(seccion) {
     const { data, error } = await sb
       .from(e.tabla)
       .select('*')
-      .order(e.idCol, { ascending: true })
+      .order(e.idCol, { ascending: false })   // el último cargado, primero
       .range(desde, desde + TAM_PAGINA - 1);
 
     if (error) throw error;
@@ -1506,43 +1526,22 @@ async function recargarSeccion(seccion) {
 
 // ── ESCRITURA (CRUD) ───────────────────────────────────────────
 
-// Próximo número de Orden, para cuando la base no lo genera sola
-async function siguienteId(seccion) {
-  const e = ESQUEMA[seccion];
-  const { data, error } = await sb
-    .from(e.tabla)
-    .select(e.idCol)
-    .order(e.idCol, { ascending: false })
-    .limit(1);
-  if (error) throw error;
-  const ultimo = (data && data.length) ? Number(data[0][e.idCol]) : 0;
-  return (isNaN(ultimo) ? 0 : ultimo) + 1;
-}
-
+// Alta de un registro: la página NUNCA envía el número.
+// La columna "id" de cada tabla la numera Supabase sola (identity),
+// así no hay choques entre PCs ni hace falta reordenar nada.
 async function sbInsert(seccion, reg) {
   const e = ESQUEMA[seccion];
-  const base = toDB(seccion, reg, false);
-
-  // Caso 1: la base genera el Orden sola
-  if (e.idAuto) {
-    const { data, error } = await sb.from(e.tabla).insert(base).select().single();
-    if (!error) return fromDB(seccion, data);
-    // Si falló porque el Orden es obligatorio, seguimos al caso 2
+  const fila = toDB(seccion, reg, false); // sin id
+  const { data, error } = await sb.from(e.tabla).insert(fila).select().single();
+  if (error) {
     const msg = String(error.message || '');
-    if (!/null value|not-null|violates not-null/i.test(msg)) throw error;
+    if (/null value.*"?id"?|not-null/i.test(msg)) {
+      throw new Error('La tabla "' + e.tabla + '" no genera el id automáticamente. ' +
+                      'Ejecutá migracion_id_automatico.sql en Supabase.');
+    }
+    throw error;
   }
-
-  // Caso 2: hay que calcular el Orden nosotros (con reintentos si alguien
-  // se adelantó desde otra PC)
-  for (let intento = 0; intento < 6; intento++) {
-    const fila = Object.assign({}, base);
-    fila[e.idCol] = await siguienteId(seccion) + intento;
-    const { data, error } = await sb.from(e.tabla).insert(fila).select().single();
-    if (!error) return fromDB(seccion, data);
-    const msg = String(error.message || '') + String(error.code || '');
-    if (!/duplicate|23505|already exists/i.test(msg)) throw error;
-  }
-  throw new Error('No se pudo asignar un número de Orden libre. Probá de nuevo.');
+  return fromDB(seccion, data);
 }
 
 async function sbUpdate(seccion, id, reg) {
@@ -1595,6 +1594,12 @@ async function borrarRegistro(seccion, id) {
   }
 }
 
+// Copia ordenada del último cargado (id más alto) al primero.
+// Se usa en todas las tablas de la pantalla y en el Excel.
+function ordenarRecientes(arr) {
+  return [...(arr || [])].sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0));
+}
+
 // Buscar un registro en memoria sin importar si el ID es número o texto
 function buscarPorId(arr, id) {
   return arr.find(x => String(x.id) === String(id));
@@ -1644,127 +1649,6 @@ async function cargarUsuarios() {
   }
 }
 
-// ── MIGRACIÓN ÚNICA DESDE GOOGLE SHEETS ────────────────────────
-// Ejecutar UNA SOLA VEZ desde la consola del navegador (F12):
-//     migrarDesdeSheets()
-async function migrarDesdeSheets() {
-  if (!confirm('Esto copiará lo que hay hoy en Google Sheets hacia Supabase. ¿Continuar?')) return;
-
-  const norm = t => normNombre(t);
-  const getV = (obj, target) => {
-    const buscado = norm(target);
-    const key = Object.keys(obj).find(k => norm(k) === buscado);
-    return key ? obj[key] : '';
-  };
-  const getAnyV = (obj, targets) => {
-    for (const t of targets) { const v = getV(obj, t); if (v !== '' && v !== null && v !== undefined) return v; }
-    return '';
-  };
-
-  mostrarCargando(true);
-  try {
-    await asegurarEsquema();
-
-    const resp = await fetch(APPS_SCRIPT_URL + '?section=all', { method: 'GET', redirect: 'follow' });
-    const json = await resp.json();
-    if (!json.ok) throw new Error(json.error);
-    const d = json.data;
-
-    const paquetes = {
-      notasEntrada: (d.notasEntrada || []).map((r, i) => ({
-        id:          parseInt(getAnyV(r, ['ORDEN', 'ID'])) || (i + 1),
-        procedencia: getV(r, 'PROCEDENCIA'),
-        asunto:      getV(r, 'ASUNTO'),
-        area:        getV(r, 'AREA'),
-        recibe:      getV(r, 'RECIBE'),
-        fechaing:    getAnyV(r, ['FECHA INGRESO', 'FECHA']),
-        hora:        getV(r, 'HORA'),
-        fechalim:    getV(r, 'FECHA LIMITE'),
-        tramiteRes:  getV(r, 'TRAMITE RESUELTO'),
-        fechares:    getV(r, 'FECHA RESOLUCION'),
-        respon:      getV(r, 'RESPONSABLE'),
-        estado:      getV(r, 'ESTADO') || 'PENDIENTE',
-        observacion: getV(r, 'OBSERVACION'),
-      })),
-      notasSalida: (d.notasSalida || []).map((r, i) => ({
-        id:       parseInt(getAnyV(r, ['ORDEN', 'ID', 'NUMERO'])) || (i + 1),
-        destino:  getV(r, 'DESTINO'),
-        entrega:  getAnyV(r, ['ENTREGA', 'ENTREGADO A', 'ENTREGADO']),
-        fechasal: getAnyV(r, ['FECHA SALIDA', 'FECHA DE SALIDA', 'FECHA']),
-        hora1:    getAnyV(r, ['HORA', 'HORA1', 'HORA SALIDA']),
-        asunto1:  getAnyV(r, ['ASUNTO', 'ASUNTO1']),
-        area1:    getAnyV(r, ['AREA', 'AREA1']),
-      })),
-      viajes: (d.viajes || []).map((r, i) => ({
-        id:          parseInt(getAnyV(r, ['ORDEN', 'NUMERO DE NOTA', 'ID'])) || (i + 1),
-        fechaing:    getAnyV(r, ['FECHA DE INGRESO', 'FECHA']),
-        destino:     getV(r, 'DESTINO'),
-        escuela:     getV(r, 'ESCUELA'),
-        fechasal:    getV(r, 'FECHA DE SALIDA'),
-        fechareg:    getV(r, 'FECHA DE REGRESO'),
-        revisada:    getV(r, 'REVISADA'),
-        autorizada:  getV(r, 'AUTORIZADA'),
-        observacion: getV(r, 'OBSERVACION'),
-      })),
-      expedientes: (d.expedientes || []).map((r, i) => ({
-        id:          parseInt(getAnyV(r, ['ORDEN', 'NUMERO'])) || (i + 1),
-        fechaing:    getV(r, 'FECHA DE INGRESO'),
-        expediente:  getV(r, 'NUMERO DE EXPEDIENTE'),
-        escuela:     getV(r, 'ESCUELA/OFICINA'),
-        fojas:       getV(r, 'FOJAS'),
-        asunto:      getV(r, 'ASUNTO/REFERENCIA'),
-        cuerpo:      getV(r, 'INICIADOR'),
-        devolucion:  getV(r, 'DEVOLUCION/CONTESTACION'),
-        fechdev:     getAnyV(r, ['FECHA DE DEVOLUCION', 'FECHA DE DEVOLUCION/CONTESTACION']),
-        responsable: getV(r, 'RESPONSABLE'),
-        observacion: getV(r, 'OBSERVACION'),
-      })),
-      licencias: (d.licencias || []).map((r, i) => ({
-        id:       parseInt(getAnyV(r, ['ORDEN', 'NUMERO'])) || (i + 1),
-        director: getV(r, 'DIRECTOR'),
-        escuela:  getV(r, 'ESCUELA'),
-        articulo: getV(r, 'ARTICULO'),
-        asunto:   getV(r, 'ASUNTO'),
-        desde:    getV(r, 'DESDE'),
-        hasta:    getV(r, 'HASTA'),
-        firmado:  getV(r, 'FIRMADO'),
-      })),
-      salidasDir: (d.salidasDir || []).map((r, i) => ({
-        id:       parseInt(getAnyV(r, ['ORDEN', 'NUMERO'])) || (i + 1),
-        fecha:    getV(r, 'FECHA'),
-        turno:    getV(r, 'TURNO'),
-        escuela:  getV(r, 'ESCUELA'),
-        director: getV(r, 'DIRECTOR'),
-        info:     getAnyV(r, ['INFORMA SALIDA A:', 'INFORMA SALIDA A']),
-      })),
-    };
-
-    const resumen = [];
-    for (const [seccion, filas] of Object.entries(paquetes)) {
-      const e = ESQUEMA[seccion];
-      if (!e) { resumen.push(`${seccion}: SIN TABLA`); continue; }
-      if (!filas.length) { resumen.push(`${seccion}: 0`); continue; }
-
-      const payload = filas.map(f => toDB(seccion, f, true));
-      const { error } = await sb.from(e.tabla).upsert(payload, { onConflict: e.idCol });
-      if (error) { resumen.push(`${seccion}: ERROR -> ${error.message}`); console.error(seccion, error); }
-      else       { resumen.push(`${seccion}: ${payload.length} filas`); }
-    }
-
-    console.log('--- RESULTADO DE LA MIGRACIÓN ---');
-    resumen.forEach(r => console.log(r));
-    alert('Migración terminada:\n\n' + resumen.join('\n') +
-          '\n\nSi tus columnas Orden son automáticas, ejecutá ahora el bloque\n"AJUSTAR CONTADORES" del archivo supabase_permisos.sql.');
-
-    await cargarDesdeSupabase();
-  } catch (err) {
-    console.error('Error en la migración:', err);
-    alert('Error en la migración: ' + (err.message || err));
-  } finally {
-    mostrarCargando(false);
-  }
-}
-window.migrarDesdeSheets = migrarDesdeSheets;
 
 // ═══════════════════════════════════════════════════════════════
 //  EXPORTAR A EXCEL
@@ -1776,7 +1660,6 @@ window.migrarDesdeSheets = migrarDesdeSheets;
 const COLUMNAS_EXCEL = {
   notasEntrada: {
     archivo: 'Notas_de_Entrada',
-    orden: 'desc',
     cols: [
       ['#', 'id', 'num'], ['Procedencia', 'procedencia'], ['Asunto', 'asunto'],
       ['Área', 'area'], ['Recibe', 'recibe'], ['Fecha Ingreso', 'fechaing', 'fecha'],
@@ -1787,7 +1670,6 @@ const COLUMNAS_EXCEL = {
   },
   notasSalida: {
     archivo: 'Notas_de_Salida',
-    orden: 'desc',
     cols: [
       ['#', 'id', 'num'], ['Destino', 'destino'], ['Entrega', 'entrega'],
       ['Fecha Salida', 'fechasal', 'fecha'], ['Hora', 'hora1', 'hora'],
@@ -1796,7 +1678,6 @@ const COLUMNAS_EXCEL = {
   },
   viajes: {
     archivo: 'Viajes',
-    orden: 'asc',
     cols: [
       ['#', 'id', 'num'], ['Fecha Ingreso', 'fechaing', 'fecha'], ['Destino', 'destino'],
       ['Escuela', 'escuela'], ['F. Salida', 'fechasal', 'fecha'], ['F. Regreso', 'fechareg', 'fecha'],
@@ -1805,7 +1686,6 @@ const COLUMNAS_EXCEL = {
   },
   expedientes: {
     archivo: 'Expedientes',
-    orden: 'desc',
     cols: [
       ['#', 'id', 'num'], ['Fecha Ingreso', 'fechaing', 'fecha'], ['Nº Expediente', 'expediente'],
       ['Escuela/Oficina', 'escuela'], ['Fojas', 'fojas'], ['Asunto/Referencia', 'asunto'],
@@ -1816,7 +1696,6 @@ const COLUMNAS_EXCEL = {
   },
   licencias: {
     archivo: 'Licencias',
-    orden: 'asc',
     cols: [
       ['#', 'id', 'num'], ['Director', 'director'], ['Escuela', 'escuela'],
       ['Artículo', 'articulo'], ['Asunto', 'asunto'], ['Desde', 'desde', 'fecha'],
@@ -1825,7 +1704,6 @@ const COLUMNAS_EXCEL = {
   },
   salidasDir: {
     archivo: 'Salidas_de_Directores',
-    orden: 'asc',
     cols: [
       ['#', 'id', 'num'], ['Fecha', 'fecha', 'fecha'], ['Turno', 'turno'],
       ['Escuela', 'escuela'], ['Director', 'director'], ['Informa Salida A', 'info'],
@@ -1857,7 +1735,7 @@ function exportarExcel(seccion) {
   let arr = [...datosDeSeccion(seccion)];
   if (!arr.length) { mostrarToast('No hay registros para exportar', 'warning'); return; }
 
-  if (cfg.orden === 'desc') arr.sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0));
+  arr = ordenarRecientes(arr); // siempre el último cargado primero
 
   const filas = arr.map(r => {
     const fila = {};
@@ -2154,8 +2032,7 @@ function renderNE() {
   tb.innerHTML='';
   const isAdmin = currentUser && currentUser.rol==='admin';
 
-  const arrEnt = [...notasEnt].sort((a,b)=>(Number(b.id)||0)-(Number(a.id)||0));
-  arrEnt.forEach(r => {
+  ordenarRecientes(notasEnt).forEach(r => {
     const tr = document.createElement('tr');
     const horaFmt = formatHoraES(r.hora);
 
@@ -2176,6 +2053,7 @@ function renderNE() {
 
 async function guardarNE() {
   const id = document.getElementById('ne_id').value || null;
+  const intercalando = enModoIntercalar('ne');
 
   const reg = {
     procedencia: document.getElementById('ne_procedencia').value,
@@ -2192,7 +2070,8 @@ async function guardarNE() {
     observacion: document.getElementById('ne_observacion').value,
   };
 
-  await guardarRegistro('notasEntrada', id, reg, 'modalNE');
+  if (intercalando) await guardarIntercalado('notasEntrada', 'ne', reg, 'modalNE');
+  else              await guardarRegistro('notasEntrada', id, reg, 'modalNE');
 }
 
 function agregarNE() {
@@ -2201,6 +2080,7 @@ function agregarNE() {
   ['procedencia','asunto','area','recibe','fechaing','hora','fechalim','tramiteRes','fechares','respon','observacion']
     .forEach(f=>document.getElementById('ne_'+f).value='');
   document.getElementById('ne_estado').value='';
+  modoIntercalar('ne', false);
   abrirModal('modalNE');
 }
 
@@ -2215,6 +2095,7 @@ function editarNE(id) {
   document.getElementById('ne_fechalim').value = fechaInput(r.fechalim);
   document.getElementById('ne_fechares').value = fechaInput(r.fechares);
   document.getElementById('ne_hora').value     = horaInput(r.hora);
+  modoIntercalar('ne', false);
   abrirModal('modalNE');
 }
 
@@ -2229,8 +2110,7 @@ function renderNS() {
   const tb = document.getElementById('bodyNS');
   tb.innerHTML='';
   const isAdmin = currentUser && currentUser.rol==='admin';
-  const arrSal = [...notasSal].sort((a,b)=>(Number(b.id)||0)-(Number(a.id)||0));
-  arrSal.forEach(r => {
+  ordenarRecientes(notasSal).forEach(r => {
     const tr = document.createElement('tr');
     const horaFmt = formatHoraES(r.hora1);
     tr.innerHTML=`<td>${r.id}</td><td>${r.destino||''}</td><td>${r.entrega||''}</td>
@@ -2247,6 +2127,7 @@ function renderNS() {
 
 async function guardarNS() {
   const id = document.getElementById('ns_id').value || null;
+  const intercalando = enModoIntercalar('ns');
 
   const reg = {
     destino:  document.getElementById('ns_destino').value,
@@ -2257,13 +2138,15 @@ async function guardarNS() {
     area1:    document.getElementById('ns_area1').value
   };
 
-  await guardarRegistro('notasSalida', id, reg, 'modalNS');
+  if (intercalando) await guardarIntercalado('notasSalida', 'ns', reg, 'modalNS');
+  else              await guardarRegistro('notasSalida', id, reg, 'modalNS');
 }
 function agregarNS() {
   document.getElementById('tituloModalNS').textContent='Nueva Nota de Salida';
   document.getElementById('ns_id').value='';
   ['destino','entrega','fechasal','hora1','asunto1','area1']
     .forEach(f=>document.getElementById('ns_'+f).value='');
+  modoIntercalar('ns', false);
   abrirModal('modalNS');
 }
 
@@ -2275,10 +2158,116 @@ function editarNS(id) {
   ['destino','entrega','asunto1','area1'].forEach(f=>document.getElementById('ns_'+f).value=r[f]||'');
   document.getElementById('ns_fechasal').value = fechaInput(r.fechasal);
   document.getElementById('ns_hora1').value    = horaInput(r.hora1);
+  modoIntercalar('ns', false);
   abrirModal('modalNS');
 }
 async function borrarNS(id){
   await borrarRegistro('notasSalida', id);
+}
+
+// ══════════════════════════════════════════════════
+//  INTERCALAR (Notas de Entrada y de Salida)
+//  Carga una nota olvidada en un número intermedio y corre +1
+//  todas las siguientes. El corrimiento lo hace Supabase en un
+//  solo paso con la función intercalar_registro().
+// ══════════════════════════════════════════════════
+function modoIntercalar(px, activo) {
+  document.getElementById(px + '_intercalarBox').style.display = activo ? '' : 'none';
+  if (!activo) document.getElementById(px + '_posicion').value = '';
+}
+function enModoIntercalar(px) {
+  return document.getElementById(px + '_intercalarBox').style.display !== 'none';
+}
+
+function intercalarNE() {
+  agregarNE();
+  document.getElementById('tituloModalNE').textContent = 'Intercalar Nota de Entrada';
+  modoIntercalar('ne', true);
+  actualizarInfoIntercalar('notasEntrada', 'ne');
+}
+function intercalarNS() {
+  agregarNS();
+  document.getElementById('tituloModalNS').textContent = 'Intercalar Nota de Salida';
+  modoIntercalar('ns', true);
+  actualizarInfoIntercalar('notasSalida', 'ns');
+}
+
+// Resumen breve de un registro para mostrar en el aviso
+function resumenNota(seccion, r) {
+  if (!r) return '';
+  const asunto = seccion === 'notasEntrada' ? (r.asunto || r.procedencia) : (r.asunto1 || r.destino);
+  const fecha  = fmtFecha(seccion === 'notasEntrada' ? r.fechaing : r.fechasal);
+  return [fecha, asunto].filter(Boolean).join(' – ').slice(0, 70);
+}
+
+// Explica qué va a pasar con el número elegido (sólo texto, sin HTML)
+function actualizarInfoIntercalar(seccion, px) {
+  const info = document.getElementById(px + '_intercalarInfo');
+  const pos  = parseInt(document.getElementById(px + '_posicion').value, 10);
+  const arr  = datosDeSeccion(seccion);
+  const max  = arr.reduce((m, r) => Math.max(m, Number(r.id) || 0), 0);
+
+  info.textContent = '';
+  const linea = (txt, bold) => {
+    const d = document.createElement('div');
+    if (bold) d.className = 'fw-semibold';
+    d.textContent = txt;
+    info.appendChild(d);
+  };
+
+  if (!pos || pos < 1) { linea('Indicá el número que tiene que tener la nota olvidada (último actual: Nº ' + max + ').'); return; }
+  if (pos > max)       { linea('Ese número está después del último (Nº ' + max + '): se cargará al final como Nº ' + (max + 1) + '.'); return; }
+
+  const anterior = buscarPorId(arr, pos - 1);
+  const actual   = buscarPorId(arr, pos);
+  const corridos = arr.filter(r => Number(r.id) >= pos).length;
+
+  linea('Quedará como Nº ' + pos + '.', true);
+  if (anterior) linea('Después del Nº ' + (pos - 1) + ': ' + resumenNota(seccion, anterior));
+  if (actual)   linea('Antes del actual Nº ' + pos + ' (pasa a ' + (pos + 1) + '): ' + resumenNota(seccion, actual));
+  linea('Se renumeran ' + corridos + ' registro' + (corridos === 1 ? '' : 's') + ' (del ' + pos + ' al ' + max + ', cada uno +1).');
+}
+
+async function guardarIntercalado(seccion, px, reg, modalId) {
+  const pos = parseInt(document.getElementById(px + '_posicion').value, 10);
+  if (!pos || pos < 1) { mostrarToast('Indicá el número donde va la nota', 'warning'); return false; }
+
+  const arr = datosDeSeccion(seccion);
+  const max = arr.reduce((m, r) => Math.max(m, Number(r.id) || 0), 0);
+  const corridos = arr.filter(r => Number(r.id) >= pos).length;
+  if (corridos > 0 && !confirm(
+        'La nota se cargará como Nº ' + pos + ' y los ' + corridos +
+        ' registros del Nº ' + pos + ' al ' + max + ' pasarán a tener un número más.\n\n¿Continuar?')) {
+    return false;
+  }
+
+  try {
+    await asegurarEsquema();
+    const e = ESQUEMA[seccion];
+    if (!e) throw new Error('No se encontró la tabla de esta sección en Supabase.');
+
+    const { data, error } = await sb.rpc('intercalar_registro', {
+      p_tabla: e.tabla,
+      p_posicion: pos,
+      p_datos: toDB(seccion, reg, false)
+    });
+    if (error) {
+      if (/intercalar_registro/i.test(error.message || '') && /find|exist|schema cache/i.test(error.message || '')) {
+        throw new Error('Falta ejecutar intercalar_registro.sql en Supabase.');
+      }
+      throw error;
+    }
+
+    await recargarSeccion(seccion);
+    modoIntercalar(px, false);
+    cerrarModal(modalId);
+    mostrarToast('Nota intercalada como Nº ' + data);
+    return true;
+  } catch (err) {
+    console.error('Error al intercalar:', err);
+    mostrarToast('Error al intercalar: ' + (err.message || err), 'danger');
+    return false;
+  }
 }
 
 // ══════════════════════════════════════════════════
@@ -2287,7 +2276,7 @@ async function borrarNS(id){
 function renderV() {
   const tb=document.getElementById('bodyV');tb.innerHTML='';
   const isAdmin=currentUser&&currentUser.rol==='admin';
-  viajes.forEach(r=>{
+  ordenarRecientes(viajes).forEach(r=>{
     const tr=document.createElement('tr');
     tr.innerHTML=`<td>${r.id}</td><td>${fmtFecha(r.fechaing)}</td><td>${r.destino||''}</td><td>${r.escuela||''}</td>
       <td>${fmtFecha(r.fechasal)}</td><td>${fmtFecha(r.fechareg)}</td><td>${r.revisada||''}</td><td>${r.autorizada||''}</td>
@@ -2332,8 +2321,7 @@ function renderEX(){
   const tb=document.getElementById('bodyEX');tb.innerHTML='';
   const isAdmin=currentUser&&currentUser.rol==='admin';
   // Se muestra primero el último expediente cargado (Nº de Orden / ID de mayor a menor)
-  const arrEX=[...expedient].sort((a,b)=>(Number(b.id)||0)-(Number(a.id)||0));
-  arrEX.forEach(r=>{
+  ordenarRecientes(expedient).forEach(r=>{
     const tr=document.createElement('tr');
     tr.innerHTML=`<td>${r.id}</td><td>${fmtFecha(r.fechaing)}</td><td>${r.expediente||''}</td><td>${r.escuela||''}</td>
       <td>${r.fojas||''}</td><td>${r.asunto||''}</td><td>${r.cuerpo||''}</td><td>${r.devolucion||''}</td>
@@ -2378,7 +2366,7 @@ async function borrarEX(id){
 function renderL(){
   const tb=document.getElementById('bodyL');tb.innerHTML='';
   const isAdmin=currentUser&&currentUser.rol==='admin';
-  licencias.forEach(r=>{
+  ordenarRecientes(licencias).forEach(r=>{
     const tr=document.createElement('tr');
     tr.innerHTML=`<td>${r.id}</td><td>${r.director||''}</td><td>${r.escuela||''}</td><td>${r.articulo||''}</td>
       <td>${r.asunto||''}</td><td>${fmtFecha(r.desde)}</td><td>${fmtFecha(r.hasta)}</td><td>${r.firmado||''}</td>
@@ -2420,7 +2408,7 @@ async function borrarL(id){
 function renderSD(){
   const tb=document.getElementById('bodySD');tb.innerHTML='';
   const isAdmin=currentUser&&currentUser.rol==='admin';
-  salidasD.forEach(r=>{
+  ordenarRecientes(salidasD).forEach(r=>{
     const tr=document.createElement('tr');
     tr.innerHTML=`<td>${r.id}</td><td>${fmtFecha(r.fecha)}</td><td>${r.turno||''}</td><td>${r.escuela||''}</td>
       <td>${r.director||''}</td><td>${r.info||''}</td>
