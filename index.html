@@ -6,205 +6,396 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sistema de Registro – Dirección de Educación Técnica</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,300..500,0..1,0&display=block" rel="stylesheet">
 
 <style>
-  :root {
-    --azul: #1a3a5c;
-    --azul-med: #2563a8;
-    --azul-claro: #e8f0fb;
-    --acento: #f0a500;
-    --fondo: #f4f6fa;
-    --sidebar-w: 220px;
-    --header-h: 60px;
-  }
-  /* Letra un poco más grande en todo el sistema para visualizar mejor los registros.
-     Para agrandar/achicar más, basta con cambiar este único valor (100% = tamaño original). */
-  html { font-size: 106.5%; }
-  * { box-sizing: border-box; }
-  body { font-family: 'Barlow', sans-serif; background: var(--fondo); margin: 0; overflow-x: hidden; }
+/* ═══════════════════════════════════════════════════════════════
+   TEMA CLARO – estilo oficina, minimalista
+   Paleta institucional original; todo se ajusta desde :root.
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --azul: #1a3a5c;        /* títulos, texto fuerte          */
+  --azul-med: #2563a8;    /* acciones principales, foco     */
+  --azul-claro: #e8f0fb;  /* selección, hover               */
+  --acento: #f0a500;      /* detalles / intercalar          */
+  --fondo: #f4f6fa;       /* fondo general                  */
+  --superficie: #ffffff;  /* tarjetas, tablas, formularios  */
+  --borde: #e2e8f0;
+  --borde-fuerte: #cbd5e1;
+  --texto: #1e293b;
+  --texto-sec: #64748b;
+  --sidebar-w: 240px;
+  --header-h: 84px;
+  --radio: 8px;
 
-  /* ── LOGIN ─────────────────────────────────── */
-  #loginScreen {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #0d2137 0%, #1a3a5c 55%, #2563a8 100%);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .login-card {
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 20px 60px rgba(0,0,0,.4);
-    width: 380px; padding: 52px 40px; /* un poco más de alto para que el logo grande entre bien */
-    text-align: center;
-  }
+  --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-body-color: var(--texto);
+  --bs-body-bg: var(--fondo);
+  --bs-border-color: var(--borde);
+  --bs-primary: #2563a8;
+  --bs-primary-rgb: 37, 99, 168;
+  --bs-link-color: var(--azul-med);
+  --bs-link-color-rgb: 37, 99, 168;
+}
+/* Letra un poco más grande en todo el sistema para visualizar mejor los registros.
+   Para agrandar/achicar, basta con cambiar este único valor (100% = tamaño original). */
+html { font-size: 106.5%; }
+* { box-sizing: border-box; }
+body {
+  font-family: var(--bs-body-font-family); background: var(--fondo); color: var(--texto);
+  margin: 0; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--azul-med); outline-offset: 2px; }
 
-  .login-casrdg { height: 500px; width: auto; max-width: 100%; margin: 0 auto 20px; display: block; }
+/* ── ÍCONOS (Material Symbols) ─────────────────── */
+.mi {
+  font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal;
+  font-size: 1.2em; line-height: 1; display: inline-block; vertical-align: -0.22em;
+  letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr;
+  -webkit-font-feature-settings: 'liga'; font-feature-settings: 'liga';
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+}
+.mi-spin { animation: spin 1s linear infinite; margin-right: .4rem; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-  /* Logo del login: centrado dentro del recuadro blanco, sin sobresalir */
-.login-card img[alt="Logo"]{
-    display:block;
-    width: 380px; /* agrandar mas manteniendo el recuadro */
-    height: 190px;
+/* ── LOGIN ─────────────────────────────────────── */
+#loginScreen {
+  min-height: 100vh; background: var(--fondo);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.login-card {
+  background: var(--superficie); border: 1px solid var(--borde);
+  border-top: 4px solid var(--azul-med); border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, .06);
+  width: 440px; max-width: 100%; padding: 36px 36px 32px; text-align: center;
+}
+.login-card img[alt="Logo"] { display: block; width: 100%; height: auto; max-height: 150px; object-fit: contain; margin: 0 auto 24px; }
+.login-card h2 { color: var(--azul); font-size: 1.25rem; font-weight: 700; letter-spacing: .02em; margin-bottom: 2px; }
+.login-card .sub { color: var(--texto-sec); font-size: .85rem; margin-bottom: 26px; }
+.login-card .form-label { font-size: .8rem !important; color: var(--texto-sec) !important; }
+.btn-login {
+  background: var(--azul-med); color: #fff; border: none; border-radius: var(--radio);
+  width: 100%; padding: .65rem; font-weight: 600; font-size: .95rem; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+}
+.btn-login:hover { background: var(--azul); }
+.login-err { color: #b91c1c; font-size: .85rem; margin-top: 8px; min-height: 20px; }
 
-    object-fit: contain; /* evita que se recorte */
-    object-position: center;
-    margin: 0 auto 20px;
-    max-width: 100%; /* pero no supera el ancho del recuadro */
-  }
+/* ── ESTRUCTURA ────────────────────────────────── */
+#appShell { display: none; min-height: 100vh; flex-direction: column; }
 
+#topBar {
+  height: var(--header-h); background: var(--superficie); border-bottom: 1px solid var(--borde);
+  display: flex; align-items: center; gap: 12px; padding: 0 20px;
+  position: sticky; top: 0; z-index: 200;
+}
+#topBar img { height: 68px; }
+#topBar .sys-title {
+  color: var(--azul); font-size: 1.1rem; font-weight: 600; flex: 1;
+  padding-left: 14px; border-left: 1px solid var(--borde); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#topBar .user-badge {
+  background: var(--azul-claro); color: var(--azul); border-radius: 999px;
+  padding: 4px 12px 4px 8px; font-size: .8rem; font-weight: 500; display: inline-flex; align-items: center; gap: 4px;
+}
+#topBar .btn-logout {
+  background: none; border: 1px solid var(--borde-fuerte); color: var(--texto); border-radius: var(--radio);
+  padding: 4px 12px; font-size: .8rem; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+}
+#topBar .btn-logout:hover { background: var(--fondo); }
+#btnMenu {
+  display: none; background: none; border: 1px solid var(--borde-fuerte); border-radius: var(--radio);
+  width: 38px; height: 34px; color: var(--azul); cursor: pointer; padding: 0;
+}
 
-  .login-card h2 { font-family: 'Barlow Condensed', sans-serif; color: var(--azul); font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
-  .login-card .sub { color: #888; font-size: .85rem; margin-bottom: 28px; }
-  .login-card .form-control { border-radius: 8px; font-size:.95rem; padding:.55rem 1rem; }
-  .login-card .form-control:focus { border-color: var(--azul-med); box-shadow: 0 0 0 3px rgba(37,99,168,.15); }
-  .btn-login { background: var(--azul); color: #fff; border: none; border-radius: 8px; width: 100%; padding:.65rem; font-weight: 600; font-size: 1rem; letter-spacing: .03em; }
-  .btn-login:hover { background: var(--azul-med); }
-  .login-err { color: #dc3545; font-size:.85rem; margin-top:8px; min-height:20px; }
+#bodyWrap { display: flex; flex: 1; }
 
-  /* ── APP SHELL ──────────────────────────────── */
-  #appShell { display: none; min-height: 100vh; flex-direction: column; }
-  /* Header */
-  #topBar {
-    height: var(--header-h); background: var(--azul);
-    display: flex; align-items: center; padding: 0 20px;
-    position: sticky; top:0; z-index: 200;
-    box-shadow: 0 2px 8px rgba(0,0,0,.25);
-  }
-  #topBar img { height: 40px; margin-right: 16px; }
-  #topBar .sys-title { font-family:'Barlow Condensed',sans-serif; color:#fff; font-size:1.2rem; font-weight:700; letter-spacing:.04em; flex:1; }
-  #topBar .user-badge { background: rgba(255,255,255,.15); color:#fff; border-radius:20px; padding:4px 14px; font-size:.82rem; }
-  #topBar .btn-logout { background: none; border: 1px solid rgba(255,255,255,.4); color:#fff; border-radius:6px; padding:4px 12px; font-size:.82rem; margin-left:10px; cursor:pointer; }
-  #topBar .btn-logout:hover { background: rgba(255,255,255,.15); }
-  /* Layout */
-  #bodyWrap { display: flex; flex:1; }
-  /* Sidebar */
+#sidebar {
+  width: var(--sidebar-w); flex-shrink: 0; background: var(--superficie); border-right: 1px solid var(--borde);
+  display: flex; flex-direction: column; padding: 8px 0 16px;
+  position: sticky; top: var(--header-h); align-self: flex-start;
+  height: calc(100vh - var(--header-h)); overflow-y: auto;
+}
+.nav-section {
+  padding: 14px 20px 4px; font-size: .68rem; font-weight: 600; letter-spacing: .08em;
+  color: #94a3b8; text-transform: uppercase;
+}
+.nav-item {
+  display: flex; align-items: flex-start; gap: 10px; margin: 1px 10px; padding: 7px 10px;
+  border-radius: 6px; color: #334155; font-size: .86rem; line-height: 1.3; cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.nav-item .mi { font-size: 1.25rem; color: #64748b; flex-shrink: 0; vertical-align: 0; }
+.nav-item:hover { background: var(--fondo); color: var(--azul); }
+.nav-item.active { background: var(--azul-claro); color: var(--azul); font-weight: 600; }
+.nav-item.active .mi { color: var(--azul-med); font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+#mainContent { flex: 1; min-width: 0; padding: 22px 28px 32px; }
+.page { display: none; }
+.page.active { display: block; }
+.page-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px; flex-wrap: wrap; gap: 10px;
+}
+.page-header h2 {
+  font-size: 1.3rem; font-weight: 700; color: var(--azul); margin: 0;
+  display: flex; align-items: center; gap: 8px;
+}
+.page-header h2 .mi { color: var(--azul-med); margin: 0 !important; }
+.page-header .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* Buscadores con lupa */
+input[id^="buscar"] {
+  padding-left: 30px !important;
+  background: var(--superficie) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 9px center;
+}
+
+/* ── FORMULARIOS ───────────────────────────────── */
+.form-label { font-size: .78rem; font-weight: 600; color: #475569; margin-bottom: .25rem; }
+.form-control, .form-select {
+  border: 1px solid var(--borde-fuerte); border-radius: 6px; color: var(--texto); background-color: var(--superficie);
+}
+.form-control::placeholder { color: #a0aec0; }
+.form-control:focus, .form-select:focus {
+  border-color: var(--azul-med); box-shadow: 0 0 0 3px rgba(37, 99, 168, .15);
+}
+.form-control-sm, .form-select-sm { min-height: 34px; font-size: .86rem; border-radius: 6px; }
+
+/* ── BOTONES ───────────────────────────────────── */
+.btn {
+  border-radius: 6px; font-weight: 500;
+  display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
+}
+.btn .mi { margin: 0 !important; vertical-align: 0; }
+.btn-sm { min-height: 34px; padding: .3rem .75rem; font-size: .84rem; }
+.btn-primary {
+  --bs-btn-bg: var(--azul-med); --bs-btn-border-color: var(--azul-med);
+  --bs-btn-hover-bg: var(--azul); --bs-btn-hover-border-color: var(--azul);
+  --bs-btn-active-bg: var(--azul); --bs-btn-active-border-color: var(--azul);
+  --bs-btn-disabled-bg: var(--azul-med); --bs-btn-disabled-border-color: var(--azul-med);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--azul-med); --bs-btn-border-color: var(--borde-fuerte);
+  --bs-btn-hover-bg: var(--azul-claro); --bs-btn-hover-color: var(--azul); --bs-btn-hover-border-color: var(--azul-med);
+  --bs-btn-active-bg: var(--azul-claro); --bs-btn-active-color: var(--azul);
+}
+.btn-secondary {
+  --bs-btn-color: var(--texto); --bs-btn-bg: var(--superficie); --bs-btn-border-color: var(--borde-fuerte);
+  --bs-btn-hover-color: var(--texto); --bs-btn-hover-bg: var(--fondo); --bs-btn-hover-border-color: var(--borde-fuerte);
+  --bs-btn-active-color: var(--texto); --bs-btn-active-bg: var(--borde);
+}
+.btn-outline-secondary {
+  --bs-btn-color: var(--texto); --bs-btn-border-color: var(--borde-fuerte);
+  --bs-btn-hover-color: var(--texto); --bs-btn-hover-bg: var(--fondo); --bs-btn-hover-border-color: var(--borde-fuerte);
+}
+.btn-success {
+  --bs-btn-bg: #15803d; --bs-btn-border-color: #15803d;
+  --bs-btn-hover-bg: #166534; --bs-btn-hover-border-color: #166534;
+}
+.btn-outline-success {
+  --bs-btn-color: #15803d; --bs-btn-border-color: var(--borde-fuerte);
+  --bs-btn-hover-color: #166534; --bs-btn-hover-bg: #f0fdf4; --bs-btn-hover-border-color: #15803d;
+}
+.btn-outline-warning {
+  --bs-btn-color: #92400e; --bs-btn-border-color: var(--acento);
+  --bs-btn-hover-color: #78350f; --bs-btn-hover-bg: #fff7e0; --bs-btn-hover-border-color: var(--acento);
+  --bs-btn-active-color: #78350f; --bs-btn-active-bg: #ffefc2;
+}
+.btn-outline-danger { --bs-btn-border-color: var(--borde-fuerte); }
+
+/* Botones de acción dentro de las tablas */
+.btn-accion {
+  background: none; border: none; width: 30px; height: 30px; padding: 0; border-radius: 6px;
+  cursor: pointer; font-size: 1rem; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.btn-accion .mi { vertical-align: 0; }
+.btn-accion.edit { color: var(--azul-med); }  .btn-accion.edit:hover { background: var(--azul-claro); }
+.btn-accion.del  { color: #dc2626; }          .btn-accion.del:hover  { background: #fef2f2; }
+.btn-accion.pdf  { color: #15803d; }          .btn-accion.pdf:hover  { background: #f0fdf4; }
+
+/* ── TABLAS ────────────────────────────────────── */
+/* El contenedor tiene scroll propio: el encabezado queda fijo al bajar. */
+.table-responsive {
+  width: 100%; background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px;
+  overflow: auto; max-height: calc(100vh - var(--header-h) - 110px);
+  -webkit-overflow-scrolling: touch;
+}
+.table {
+  width: 100%; margin: 0; font-size: .88rem;
+  --bs-table-bg: var(--superficie); --bs-table-hover-bg: var(--azul-claro); --bs-table-hover-color: var(--texto);
+  border-collapse: separate; border-spacing: 0;
+}
+.table thead th {
+  position: sticky; top: 0; z-index: 2;
+  background: #f8fafc; color: #475569; font-weight: 600; font-size: .72rem;
+  letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
+  border-bottom: 1px solid var(--borde); padding: 10px 12px;
+}
+.table td { vertical-align: middle; border-bottom: 1px solid #f1f5f9; padding: 8px 12px; }
+.table tbody tr:nth-child(even) > td { --bs-table-bg-type: #fafbfd; }
+.table tbody tr:last-child > td { border-bottom: none; }
+.table th, .table td { overflow: hidden; text-overflow: ellipsis; }
+.table td.nw { white-space: nowrap; }      /* fechas, horas y estado en una sola línea */
+.table tbody td { line-height: 1.35; min-width: 5.5rem; }
+.table tbody td:first-child, .table tbody td.nw, .table tbody td:last-child { min-width: 0; }
+/* Columna "Acciones" fija a la derecha: siempre visible aunque la tabla sea ancha */
+.table thead th:last-child, .table tbody td:last-child {
+  position: sticky; right: 0; z-index: 1; box-shadow: -1px 0 0 var(--borde);
+}
+.table tbody td:last-child { background-color: var(--superficie); }
+.table tbody tr:nth-child(even) > td:last-child { background-color: #fafbfd; }
+.table tbody tr:hover > td:last-child { background-color: var(--azul-claro); }
+.table thead th:last-child { z-index: 3; }
+/* Columna # (número): cifras alineadas y en gris */
+.table tbody td:first-child { color: var(--texto-sec); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ── Columnas ocultas por sección (sólo esconden la vista, no borran datos) ──
+   Los datos siguen guardados en Supabase y disponibles en el modal, en el
+   buscador (busca en toda la fila) y en el Excel descargado. */
+
+/* Notas de Entrada (#tbNE), por posición de columna:
+   8ª = Fecha Límite · 9ª = Trámite Resuelto · 10ª = Fecha Resolución · 11ª = Responsable */
+#tbNE th:nth-child(8),  #tbNE td:nth-child(8),
+#tbNE th:nth-child(9),  #tbNE td:nth-child(9),
+#tbNE th:nth-child(10), #tbNE td:nth-child(10),
+#tbNE th:nth-child(11), #tbNE td:nth-child(11) { display: none; }
+
+/* Expedientes (#tbEX), por posición de columna:
+   8ª = Devolución/Contestación · 9ª = Fecha Devolución · 10ª = Responsable */
+#tbEX th:nth-child(8),  #tbEX td:nth-child(8),
+#tbEX th:nth-child(9),  #tbEX td:nth-child(9),
+#tbEX th:nth-child(10), #tbEX td:nth-child(10) { display: none; }
+
+/* Ajuste SOLO para Expedientes (#tbEX) para evitar tener que hacer zoom */
+/* Observación de Notas de Entrada (13ª columna): ancho mínimo y salto de línea */
+#tbNE td:nth-child(13) { min-width: 9rem; white-space: normal; }
+
+#tbEX { font-size: .84rem; }
+#tbEX thead th { padding: 9px 8px; }
+#tbEX tbody td { padding: 6px 8px; }
+#tbEX td.text-center.text-nowrap { width: 92px; min-width: 92px; max-width: 92px; }
+#tbEX th:nth-child(6), #tbEX td:nth-child(6),
+#tbEX th:nth-child(7), #tbEX td:nth-child(7),
+#tbEX th:nth-child(11), #tbEX td:nth-child(11) { max-width: 170px; }
+#tbEX td:nth-child(6), #tbEX td:nth-child(7), #tbEX td:nth-child(11) {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* Ancho de la columna "Acciones" */
+#tbNS th:last-child, #tbNE th:last-child, #tbV th:last-child, #tbEX th:last-child, #tbL th:last-child, #tbSD th:last-child,
+#bodyNS td:last-child, #bodyNE td:last-child, #bodyV td:last-child, #bodyEX td:last-child, #bodyL td:last-child, #bodySD td:last-child {
+  width: 88px; min-width: 88px;
+}
+
+/* Estados */
+.badge-estado {
+  display: inline-block; max-width: 10rem; font-size: .72rem; font-weight: 600; line-height: 1.3;
+  padding: 3px 9px; border-radius: 10px; white-space: normal; overflow-wrap: normal; word-break: normal;
+}
+/* Estado: angosta aunque algún registro tenga un texto largo */
+.table tbody td.col-estado { min-width: 0; max-width: 11rem; }
+.estado-pendiente { background: #fef3c7; color: #92400e; }
+.estado-resuelto  { background: #dcfce7; color: #166534; }
+.estado-proceso   { background: #dbeafe; color: #1e40af; }
+
+/* ── INICIO ────────────────────────────────────── */
+.card-stat {
+  background: var(--superficie); border: 1px solid var(--borde);
+  border-left: 4px solid var(--c, var(--azul-med)); border-radius: 10px; padding: 16px 18px;
+}
+.card-stat .num { font-size: 1.9rem; font-weight: 700; color: var(--azul); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.card-stat .lbl { font-size: .8rem; color: var(--texto-sec); margin-top: 2px; }
+.card-nav {
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px;
+  padding: 16px 12px; height: 100%; cursor: pointer; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  transition: border-color .12s, box-shadow .12s;
+}
+.card-nav:hover { border-color: var(--azul-med); box-shadow: 0 4px 14px rgba(37, 99, 168, .10); }
+.card-nav .mi {
+  font-size: 1.5rem; color: var(--azul-med); background: var(--azul-claro);
+  width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+}
+.card-nav p { margin: 0; font-weight: 600; color: var(--azul); font-size: .84rem; line-height: 1.3; }
+.inicio-subtitulo { font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #94a3b8; margin: 6px 0 10px; }
+
+/* ── ARCHIVOS (PDF / Excel / Word) ─────────────── */
+.pdf-item {
+  display: flex; align-items: center; gap: 12px; padding: 9px 14px;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); margin-bottom: 6px;
+}
+.pdf-item:hover { border-color: var(--borde-fuerte); }
+.pdf-item .mi { font-size: 1.45rem; color: #dc2626; vertical-align: 0; }
+.pdf-item .mi.mi-xls { color: #15803d; }
+.pdf-item .mi.mi-doc { color: #2563a8; }
+.pdf-item .mi.mi-folder { color: var(--azul-med); }
+.pdf-item .pdf-actions .mi { font-size: 1.1rem; color: inherit; }
+.pdf-item .fname { flex: 1; font-size: .88rem; min-width: 0; overflow-wrap: anywhere; }
+.pdf-item .pdf-actions { display: flex; gap: 6px; }
+
+/* Recuadro "Google Drive vinculado" */
+.gd-config {
+  background: #f8fafc; border: 1px solid var(--borde); border-radius: var(--radio);
+  padding: 10px 14px; font-size: .86rem; color: #334155;
+}
+.gd-config .mi { color: var(--azul-med) !important; }
+.gd-config label { font-size: .8rem; color: #475569; font-weight: 600; }
+.gd-config .note { font-size: .78rem; color: var(--texto-sec); margin-top: 2px; }
+.gd-config code { color: var(--azul); background: var(--azul-claro); padding: 1px 6px; border-radius: 4px; }
+
+/* ── VENTANAS (modales) ────────────────────────── */
+.modal-content { border: 1px solid var(--borde); border-radius: 12px; box-shadow: 0 20px 50px rgba(15, 23, 42, .18); }
+.modal-header { background: var(--superficie); border-bottom: 1px solid var(--borde); padding: 14px 20px; border-radius: 12px 12px 0 0; }
+.modal-title { color: var(--azul); font-size: 1.05rem; font-weight: 700; }
+.modal-body { padding: 18px 20px; }
+.modal-footer { background: #f8fafc; border-top: 1px solid var(--borde); padding: 10px 20px; border-radius: 0 0 12px 12px; }
+.modal-header.modal-header-danger { background: #fef2f2; border-bottom-color: #fecaca; }
+.modal-header.modal-header-danger .modal-title { color: #991b1b; }
+.modal-backdrop.show { opacity: .35; }
+
+.alert { border-radius: var(--radio); }
+.alert-info { background: var(--azul-claro); border-color: #c9daf3; color: var(--azul); }
+.alert-warning { background: #fffaeb; border-color: #fde7a7; color: #78350f; }
+
+.card { border: 1px solid var(--borde); border-radius: 10px; }
+.card h6 { color: var(--azul); display: flex; align-items: center; gap: 6px; }
+.card h6 .mi { color: var(--azul-med) !important; margin: 0 !important; }
+
+/* Pantallas de oficina chicas (1366 px): celdas más compactas */
+@media (max-width: 1500px) {
+  .table thead th { padding: 9px 7px; }
+  .table td { padding: 7px 7px; }
+  .table tbody td { min-width: 5rem; }
+  .table tbody td:first-child, .table tbody td.nw, .table tbody td:last-child, .table tbody td.col-estado { min-width: 0; }
+  #tbNE td:nth-child(13) { min-width: 7rem; }
+}
+
+/* ── CELULAR ───────────────────────────────────── */
+@media (max-width: 768px) {
+  #btnMenu { display: inline-flex; align-items: center; justify-content: center; }
+  #topBar { padding: 0 12px; gap: 8px; }
+  #topBar img { height: 40px; }
+  #topBar .sys-title, #topBar .user-badge { display: none; }
+  #topBar .btn-logout { margin-left: auto; }
   #sidebar {
-    width: var(--sidebar-w); background: #fff;
-    border-right: 1px solid #e0e6ef;
-    display: flex; flex-direction: column;
-    min-height: calc(100vh - var(--header-h));
-    position: sticky; top: var(--header-h);
-    align-self: flex-start; height: calc(100vh - var(--header-h)); overflow-y: auto;
+    position: fixed; left: 0; top: var(--header-h); bottom: auto; z-index: 190;
+    height: calc(100vh - var(--header-h)); height: calc(100dvh - var(--header-h));
+    transform: translateX(-100%); transition: transform .2s ease; box-shadow: 0 10px 30px rgba(15,23,42,.15);
   }
-  .nav-section { padding: 12px 14px 4px; font-size:.7rem; font-weight:700; letter-spacing:.08em; color:#aab; text-transform: uppercase; }
-  .nav-item {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 18px; color: #445; font-size: .9rem; cursor: pointer;
-    border-left: 3px solid transparent; transition: all .15s;
+  body.menu-abierto #sidebar { transform: none; }
+  body.menu-abierto::after {
+    content: ''; position: fixed; inset: var(--header-h) 0 0 0; background: rgba(15,23,42,.25); z-index: 180;
   }
-  .nav-item:hover { background: var(--azul-claro); color: var(--azul-med); }
-  .nav-item.active { background: var(--azul-claro); color: var(--azul); border-left-color: var(--azul-med); font-weight: 600; }
-  .nav-item i { font-size: 1.05rem; }
-
-  /* Main content */
-  #mainContent { flex: 1; padding: 24px 28px; overflow-x: auto; }
-  /* Asegurar que las tablas se vean completas en vez de recortar */
-  .table { width: 100%; }
-  .table-responsive { width: 100%; }
-  /* Te da una mejor vista en pantallas chicas sin tener que bajar zoom manualmente */
-  @media(max-width:768px){
-    .table-responsive { -webkit-overflow-scrolling: touch; }
-  }
-  .page { display: none; }
-  .page.active { display: block; }
-  .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
-  .page-header h2 { font-family:'Barlow Condensed',sans-serif; font-size:1.6rem; font-weight:700; color:var(--azul); margin:0; }
-  .page-header .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-
-  /* Tables */
-  .table-responsive { border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.06); background:#fff; }
-.table { margin: 0; font-size: .92rem; }
-  .table thead th { background: var(--azul); color: #fff; font-weight:600; font-size:.84rem; letter-spacing:.03em; text-transform: uppercase; white-space: nowrap; border: none; padding: 10px 12px; }
-  .table tbody tr:hover { background: var(--azul-claro); }
-  .table td { vertical-align: middle; border-color: #eef1f7; padding: 8px 10px; }
-
-  /* ── Columnas ocultas por sección (sólo esconden la vista, no borran datos) ──
-     Los datos siguen guardados en Supabase y disponibles en el modal, en el
-     buscador (busca en toda la fila) y en el Excel descargado. */
-
-  /* Notas de Entrada (#tbNE), por posición de columna:
-     8ª = Fecha Límite · 9ª = Trámite Resuelto · 10ª = Fecha Resolución · 11ª = Responsable */
-  #tbNE th:nth-child(8),  #tbNE td:nth-child(8),
-  #tbNE th:nth-child(9),  #tbNE td:nth-child(9),
-  #tbNE th:nth-child(10), #tbNE td:nth-child(10),
-  #tbNE th:nth-child(11), #tbNE td:nth-child(11) { display: none; }
-
-  /* Expedientes (#tbEX), por posición de columna:
-     8ª = Devolución/Contestación · 9ª = Fecha Devolución · 10ª = Responsable */
-  #tbEX th:nth-child(8),  #tbEX td:nth-child(8),
-  #tbEX th:nth-child(9),  #tbEX td:nth-child(9),
-  #tbEX th:nth-child(10), #tbEX td:nth-child(10) { display: none; }
-
-  /* Ajuste SOLO para Expedientes (#tbEX) para evitar tener que hacer zoom */
-  #tbEX { font-size: .86rem; }
-  #tbEX thead th { padding: 8px 8px; font-size: .8rem; }
-  #tbEX tbody td { padding: 6px 8px; }
-  #tbEX td.text-center.text-nowrap { width: 92px; min-width: 92px; max-width: 92px; }
-
-  /* Limitar anchos de las columnas largas visibles (6ª, 7ª y 11ª = Observación) */
-  #tbEX th:nth-child(6), #tbEX td:nth-child(6),
-  #tbEX th:nth-child(7), #tbEX td:nth-child(7),
-  #tbEX th:nth-child(11), #tbEX td:nth-child(11) {
-    max-width: 170px;
-  }
-  #tbEX th:nth-child(6), #tbEX th:nth-child(7), #tbEX th:nth-child(11) {
-    white-space: nowrap;
-  }
-  #tbEX td:nth-child(6), #tbEX td:nth-child(7), #tbEX td:nth-child(11) {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  /* Mejorar el ancho del último encabezado/celda para que 'Acciones' no quede cortado */
-  #tbNS th:last-child, #tbNE th:last-child, #tbV th:last-child, #tbEX th:last-child, #tbL th:last-child, #tbSD th:last-child,
-  #bodyNS td:last-child, #bodyNE td:last-child, #bodyV td:last-child, #bodyEX td:last-child, #bodyL td:last-child, #bodySD td:last-child {
-    width: 140px;
-    min-width: 140px;
-  }
-  .btn-accion { line-height: 1; }
-  .table th, .table td { overflow: hidden; text-overflow: ellipsis; }
-  .btn-accion { background: none; border: none; padding: 3px 6px; border-radius: 5px; cursor: pointer; font-size: 1rem; }
-  .btn-accion.edit { color: var(--azul-med); } .btn-accion.edit:hover { background: var(--azul-claro); }
-  .btn-accion.del { color: #dc3545; } .btn-accion.del:hover { background: #fde; }
-  .btn-accion.pdf { color: #16a34a; } .btn-accion.pdf:hover { background: #dcfce7; }
-  .badge-estado { font-size:.72rem; padding:3px 9px; border-radius:20px; }
-  .estado-pendiente { background:#fef3c7; color:#92400e; }
-  .estado-resuelto  { background:#dcfce7; color:#166534; }
-  .estado-proceso   { background:#dbeafe; color:#1e40af; }
-
-  /* Cards inicio */
-  .card-stat { background: #fff; border-radius: 12px; padding: 22px; box-shadow: 0 2px 10px rgba(0,0,0,.06); border-top: 4px solid var(--azul-med); }
-  .card-stat .num { font-size: 2.2rem; font-weight: 700; color: var(--azul); }
-  .card-stat .lbl { font-size: .82rem; color: #778; }
-  .card-nav { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.06); cursor: pointer; transition: transform .15s, box-shadow .15s; text-align: center; }
-  .card-nav:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,.1); }
-  .card-nav i { font-size: 2rem; color: var(--azul-med); }
-  .card-nav p { margin: 8px 0 0; font-weight: 600; color: var(--azul); font-size: .9rem; }
-
-  /* PDF section */
-  .pdf-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #fff; border-radius: 8px; margin-bottom: 8px; box-shadow: 0 1px 5px rgba(0,0,0,.05); }
-  .pdf-item i { font-size: 1.5rem; color: #dc2626; }
-  .pdf-item .fname { flex:1; font-size:.9rem; }
-  .pdf-item .pdf-actions { display: flex; gap: 6px; }
-
-  /* Modal tweaks */
-  .modal-header { background: var(--azul); color: #fff; border-radius: 10px 10px 0 0; }
-  .modal-title { font-family:'Barlow Condensed',sans-serif; font-weight:700; }
-  .btn-close { filter: invert(1); }
-  .modal-content { border-radius: 10px; }
-
-  /* Google Drive config panel */
-  .gd-config { background: #fff; border-radius:10px; padding:20px; border:1px dashed #aac; }
-  .gd-config label { font-size:.82rem; color:#556; font-weight:600; }
-  .gd-config .note { font-size:.78rem; color:#888; margin-top:4px; }
-
-  @media(max-width:768px){
-    #sidebar { display: none; }
-    #mainContent { padding: 14px; }
-    .page-header { flex-direction: column; align-items: flex-start; }
-  }
+  #mainContent { padding: 14px; }
+  .page-header { flex-direction: column; align-items: stretch; }
+  .page-header .actions input[id^="buscar"] { flex: 1; width: auto !important; }
+  .table-responsive { max-height: none; }
+}
 </style>
 </head>
 <body>
@@ -224,7 +415,7 @@
       <input type="password" id="loginPass" class="form-control" placeholder="Ingrese contraseña" autocomplete="current-password">
     </div>
     <div class="login-err" id="loginErr"></div>
-    <button class="btn-login mt-2" onclick="doLogin()"><i class="bi bi-box-arrow-in-right me-2"></i>Ingresar</button>
+    <button class="btn-login mt-2" onclick="doLogin()"><span class="mi me-2" aria-hidden="true">login</span>Ingresar</button>
   </div>
 </div>
 
@@ -232,43 +423,44 @@
 <div id="appShell">
   <!-- Top bar -->
   <div id="topBar">
+    <button id="btnMenu" type="button" onclick="toggleMenu()" aria-label="Abrir menú"><span class="mi" aria-hidden="true">menu</span></button>
     <img src="logodt.png" alt="Logo" onerror="this.style.display='none'">
     <span class="sys-title">Sistema de Registro</span>
-    <span class="user-badge" id="badgeUser"><i class="bi bi-person-fill me-1"></i><span id="topUserName"></span></span>
-    <button class="btn-logout" onclick="doLogout()"><i class="bi bi-box-arrow-right me-1"></i>Salir</button>
+    <span class="user-badge" id="badgeUser"><span class="mi me-1" aria-hidden="true">person</span><span id="topUserName"></span></span>
+    <button class="btn-logout" onclick="doLogout()"><span class="mi me-1" aria-hidden="true">logout</span>Salir</button>
   </div>
 
   <div id="bodyWrap">
     <!-- Sidebar -->
     <nav id="sidebar">
       <div class="nav-section">Principal</div>
-      <div class="nav-item active" data-page="inicio" onclick="showPage('inicio',this)"><i class="bi bi-house-fill"></i> Inicio</div>
+      <div class="nav-item active" data-page="inicio" onclick="showPage('inicio',this)"><span class="mi" aria-hidden="true">home</span> Inicio</div>
 
       <div class="nav-section">Notas</div>
-      <div class="nav-item" data-page="notasEntrada" onclick="showPage('notasEntrada',this)"><i class="bi bi-envelope-arrow-down-fill"></i> Notas de Entrada</div>
-      <div class="nav-item" data-page="notasSalida" onclick="showPage('notasSalida',this)"><i class="bi bi-envelope-arrow-up-fill"></i> Notas de Salida</div>
+      <div class="nav-item" data-page="notasEntrada" onclick="showPage('notasEntrada',this)"><span class="mi" aria-hidden="true">move_to_inbox</span> Notas de Entrada</div>
+      <div class="nav-item" data-page="notasSalida" onclick="showPage('notasSalida',this)"><span class="mi" aria-hidden="true">outbox</span> Notas de Salida</div>
 
       <div class="nav-section">Archivos PDF</div>
-      <div class="nav-item" data-page="pdfEntrada" onclick="showPage('pdfEntrada',this)"><i class="bi bi-file-earmark-pdf-fill"></i> PDF – Entrada</div>
-      <div class="nav-item" data-page="pdfSalida" onclick="showPage('pdfSalida',this)"><i class="bi bi-file-earmark-pdf"></i> PDF – Salida</div>
-      <div class="nav-item" data-page="pdfDisposiciones" onclick="showPage('pdfDisposiciones',this)"><i class="bi bi-file-earmark-text"></i> Disposiciones</div>
-      <div class="nav-item" data-page="pdfCirculares" onclick="showPage('pdfCirculares',this)"><i class="bi bi-file-earmark-text"></i> Circulares</div>
-      <div class="nav-item" data-page="pdfAgenda" onclick="showPage('pdfAgenda',this)"><i class="bi bi-file-earmark-text"></i> Agenda - Modelo de Nota</div>
-      <div class="nav-item" data-page="pdfLeyes" onclick="showPage('pdfLeyes',this)"><i class="bi bi-file-earmark-text"></i> Leyes y Decretos</div>
-      <div class="nav-item" data-page="pdfResolucionTP" onclick="showPage('pdfResolucionTP',this)"><i class="bi bi-file-earmark-text"></i> Resoluciones - Modalidad Técnico Profesional</div>
-      <div class="nav-item" id="navResoluciones" data-page="pdfResoluciones" onclick="showPage('pdfResoluciones',this)"><i class="bi bi-file-earmark-text"></i> Resoluciones - Situaciones Complejas - Reubicaciones - Notificaciones</div>
+      <div class="nav-item" data-page="pdfEntrada" onclick="showPage('pdfEntrada',this)"><span class="mi" aria-hidden="true">picture_as_pdf</span> PDF – Entrada</div>
+      <div class="nav-item" data-page="pdfSalida" onclick="showPage('pdfSalida',this)"><span class="mi" aria-hidden="true">picture_as_pdf</span> PDF – Salida</div>
+      <div class="nav-item" data-page="pdfDisposiciones" onclick="showPage('pdfDisposiciones',this)"><span class="mi" aria-hidden="true">description</span> Disposiciones</div>
+      <div class="nav-item" data-page="pdfCirculares" onclick="showPage('pdfCirculares',this)"><span class="mi" aria-hidden="true">description</span> Circulares</div>
+      <div class="nav-item" data-page="pdfAgenda" onclick="showPage('pdfAgenda',this)"><span class="mi" aria-hidden="true">description</span> Agenda - Modelo de Nota</div>
+      <div class="nav-item" data-page="pdfLeyes" onclick="showPage('pdfLeyes',this)"><span class="mi" aria-hidden="true">description</span> Leyes y Decretos</div>
+      <div class="nav-item" data-page="pdfResolucionTP" onclick="showPage('pdfResolucionTP',this)"><span class="mi" aria-hidden="true">description</span> Resoluciones - Modalidad Técnico Profesional</div>
+      <div class="nav-item" id="navResoluciones" data-page="pdfResoluciones" onclick="showPage('pdfResoluciones',this)"><span class="mi" aria-hidden="true">description</span> Resoluciones - Situaciones Complejas - Reubicaciones - Notificaciones</div>
 
 
 
 
       <div class="nav-section">Gestión</div>
-      <div class="nav-item" data-page="viajes" onclick="showPage('viajes',this)"><i class="bi bi-bus-front-fill"></i> Viajes</div>
-      <div class="nav-item" data-page="expedientes" onclick="showPage('expedientes',this)"><i class="bi bi-folder2-open"></i> Expedientes</div>
-      <div class="nav-item" data-page="licencias" onclick="showPage('licencias',this)"><i class="bi bi-calendar2-check-fill"></i> Licencias</div>
-      <div class="nav-item" data-page="salidasDir" onclick="showPage('salidasDir',this)"><i class="bi bi-person-walking"></i> Salidas - Equipo de Dirección Técnica</div>
+      <div class="nav-item" data-page="viajes" onclick="showPage('viajes',this)"><span class="mi" aria-hidden="true">directions_bus</span> Viajes</div>
+      <div class="nav-item" data-page="expedientes" onclick="showPage('expedientes',this)"><span class="mi" aria-hidden="true">folder_open</span> Expedientes</div>
+      <div class="nav-item" data-page="licencias" onclick="showPage('licencias',this)"><span class="mi" aria-hidden="true">event_available</span> Licencias</div>
+      <div class="nav-item" data-page="salidasDir" onclick="showPage('salidasDir',this)"><span class="mi" aria-hidden="true">directions_walk</span> Salidas - Equipo de Dirección Técnica</div>
 
       <div class="nav-section admin-only">Administración</div>
-      <div class="nav-item admin-only" data-page="config" onclick="showPage('config',this)"><i class="bi bi-gear-fill"></i> Configuración</div>
+      <div class="nav-item admin-only" data-page="config" onclick="showPage('config',this)"><span class="mi" aria-hidden="true">settings</span> Configuración</div>
     </nav>
 
     <!-- Main -->
@@ -276,47 +468,49 @@
 
       <!-- ── INICIO ── -->
       <div class="page active" id="page-inicio">
-        <div class="page-header"><h2><i class="bi bi-house-fill me-2"></i>Inicio</h2></div>
+        <div class="page-header"><h2><span class="mi me-2" aria-hidden="true">home</span>Inicio</h2></div>
         <div class="row g-3 mb-4" id="statsRow">
           <div class="col-6 col-md-3"><div class="card-stat"><div class="num" id="stat0">0</div><div class="lbl">Notas de Entrada</div></div></div>
-          <div class="col-6 col-md-3"><div class="card-stat" style="border-color:#f0a500"><div class="num" id="stat1">0</div><div class="lbl">Notas de Salida</div></div></div>
-          <div class="col-6 col-md-3"><div class="card-stat" style="border-color:#16a34a"><div class="num" id="stat2">0</div><div class="lbl">Viajes</div></div></div>
-          <div class="col-6 col-md-3"><div class="card-stat" style="border-color:#7c3aed"><div class="num" id="stat3">0</div><div class="lbl">Expedientes</div></div></div>
+          <div class="col-6 col-md-3"><div class="card-stat" style="--c:#f0a500"><div class="num" id="stat1">0</div><div class="lbl">Notas de Salida</div></div></div>
+          <div class="col-6 col-md-3"><div class="card-stat" style="--c:#16a34a"><div class="num" id="stat2">0</div><div class="lbl">Viajes</div></div></div>
+          <div class="col-6 col-md-3"><div class="card-stat" style="--c:#7c3aed"><div class="num" id="stat3">0</div><div class="lbl">Expedientes</div></div></div>
         </div>
-        <div class="row g-3">
-          <div class="col-6 col-sm-4 col-md-3"><div class="card-nav" onclick="showPage('notasEntrada',document.querySelector('[data-page=notasEntrada]'))"><i class="bi bi-envelope-arrow-down-fill"></i><p>Notas Entrada</p></div></div>
-          <div class="col-6 col-sm-4 col-md-3"><div class="card-nav" onclick="showPage('notasSalida',document.querySelector('[data-page=notasSalida]'))"><i class="bi bi-envelope-arrow-up-fill"></i><p>Notas Salida</p></div></div>
-          <div class="col-6 col-sm-4 col-md-3"><div class="card-nav" onclick="showPage('pdfEntrada',document.querySelector('[data-page=pdfEntrada]'))"><i class="bi bi-file-earmark-pdf-fill"></i><p>PDF Entrada</p></div></div>
-          <div class="col-6 col-sm-4 col-md-3"><div class="card-nav" onclick="showPage('pdfSalida',document.querySelector('[data-page=pdfSalida]'))"><i class="bi bi-file-earmark-pdf"></i><p>PDF Salida</p></div></div>
-          <div class="col-6 col-sm-4 col-md-3"><div class="card-nav" onclick="showPage('viajes',document.querySelector('[data-page=viajes]'))"><i class="bi bi-bus-front-fill"></i><p>Viajes</p></div></div>
-          <div class="col-6 col-sm-4 col-md-3"><div class="card-nav" onclick="showPage('expedientes',document.querySelector('[data-page=expedientes]'))"><i class="bi bi-folder2-open"></i><p>Expedientes</p></div></div>
-          <div class="col-6 col-sm-4 col-md-3"><div class="card-nav" onclick="showPage('licencias',document.querySelector('[data-page=licencias]'))"><i class="bi bi-calendar2-check-fill"></i><p>Licencias</p></div></div>
-          <div class="col-6 col-sm-4 col-md-3"><div class="card-nav" onclick="showPage('salidasDir',document.querySelector('[data-page=salidasDir]'))"><i class="bi bi-person-walking"></i><p>Salidas - Equipo de Dirección Técnica</p></div></div>
-
-          <div class="col-6 col-sm-4 col-md-3"><div class="card-nav" onclick="abrirSime()"><i class="bi bi-globe2"></i><p>SIME</p></div></div>
-          <div class="col-6 col-sm-4 col-md-3"><div class="card-nav" onclick="abrirSide()"><i class="bi bi-building"></i><p>SInIDE</p></div></div>
-
-
-          <div class="col-6 col-sm-4 col-md-3"><div class="card-nav" onclick="showPage('pdfDisposiciones',document.querySelector('[data-page=pdfDisposiciones]'))"><i class="bi bi-file-earmark-text"></i><p>Disposiciones</p></div></div>
-          <div class="col-6 col-sm-4 col-md-3"><div class="card-nav" onclick="showPage('pdfCirculares',document.querySelector('[data-page=pdfCirculares]'))"><i class="bi bi-file-earmark-text"></i><p>Circulares</p></div></div>
-          <div class="col-6 col-sm-4 col-md-3"><div class="card-nav" onclick="showPage('pdfAgenda',document.querySelector('[data-page=pdfAgenda]'))"><i class="bi bi-calendar2-check-fill"></i><p>Agenda - Modelo de Nota</p></div></div>
-          <div class="col-6 col-sm-4 col-md-3"><div class="card-nav" onclick="showPage('pdfLeyes',document.querySelector('[data-page=pdfLeyes]'))"><i class="bi bi-file-earmark-text"></i><p>Leyes y Decretos</p></div></div>
-          <div class="col-6 col-sm-4 col-md-3"><div class="card-nav" onclick="showPage('pdfResolucionTP',document.querySelector('[data-page=pdfResolucionTP]'))"><i class="bi bi-file-earmark-text"></i><p>Resoluciones - Modalidad T&eacute;cnico Profesional</p></div></div>
-          <div class="col-6 col-sm-4 col-md-3"><div class="card-nav" onclick="showPage('pdfResoluciones',document.querySelector('[data-page=pdfResoluciones]'))"><i class="bi bi-file-earmark-text"></i><p>Resoluciones - Situaciones Complejas - Reubicaciones - Notificaciones</p></div></div>
-
-
+        <div class="inicio-subtitulo">Registros</div>
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('notasEntrada',document.querySelector('[data-page=notasEntrada]'))"><span class="mi" aria-hidden="true">move_to_inbox</span><p>Notas Entrada</p></div></div>
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('notasSalida',document.querySelector('[data-page=notasSalida]'))"><span class="mi" aria-hidden="true">outbox</span><p>Notas Salida</p></div></div>
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('viajes',document.querySelector('[data-page=viajes]'))"><span class="mi" aria-hidden="true">directions_bus</span><p>Viajes</p></div></div>
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('expedientes',document.querySelector('[data-page=expedientes]'))"><span class="mi" aria-hidden="true">folder_open</span><p>Expedientes</p></div></div>
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('licencias',document.querySelector('[data-page=licencias]'))"><span class="mi" aria-hidden="true">event_available</span><p>Licencias</p></div></div>
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('salidasDir',document.querySelector('[data-page=salidasDir]'))"><span class="mi" aria-hidden="true">directions_walk</span><p>Salidas - Equipo de Dirección Técnica</p></div></div>
+        </div>
+        <div class="inicio-subtitulo">Archivos</div>
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('pdfEntrada',document.querySelector('[data-page=pdfEntrada]'))"><span class="mi" aria-hidden="true">picture_as_pdf</span><p>PDF Entrada</p></div></div>
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('pdfSalida',document.querySelector('[data-page=pdfSalida]'))"><span class="mi" aria-hidden="true">picture_as_pdf</span><p>PDF Salida</p></div></div>
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('pdfDisposiciones',document.querySelector('[data-page=pdfDisposiciones]'))"><span class="mi" aria-hidden="true">description</span><p>Disposiciones</p></div></div>
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('pdfCirculares',document.querySelector('[data-page=pdfCirculares]'))"><span class="mi" aria-hidden="true">description</span><p>Circulares</p></div></div>
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('pdfAgenda',document.querySelector('[data-page=pdfAgenda]'))"><span class="mi" aria-hidden="true">event_available</span><p>Agenda - Modelo de Nota</p></div></div>
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('pdfLeyes',document.querySelector('[data-page=pdfLeyes]'))"><span class="mi" aria-hidden="true">description</span><p>Leyes y Decretos</p></div></div>
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('pdfResolucionTP',document.querySelector('[data-page=pdfResolucionTP]'))"><span class="mi" aria-hidden="true">description</span><p>Resoluciones - Modalidad T&eacute;cnico Profesional</p></div></div>
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('pdfResoluciones',document.querySelector('[data-page=pdfResoluciones]'))"><span class="mi" aria-hidden="true">description</span><p>Resoluciones - Situaciones Complejas - Reubicaciones - Notificaciones</p></div></div>
+        </div>
+        <div class="inicio-subtitulo">Sistemas externos</div>
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="abrirSime()"><span class="mi" aria-hidden="true">language</span><p>SIME</p></div></div>
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="abrirSide()"><span class="mi" aria-hidden="true">apartment</span><p>SInIDE</p></div></div>
         </div>
       </div>
 
       <!-- ── NOTAS DE ENTRADA ── -->
       <div class="page" id="page-notasEntrada">
         <div class="page-header">
-          <h2><i class="bi bi-envelope-arrow-down-fill me-2"></i>Notas de Entrada</h2>
+          <h2><span class="mi me-2" aria-hidden="true">move_to_inbox</span>Notas de Entrada</h2>
           <div class="actions">
-            <input type="text" id="buscarNE" class="form-control form-control-sm" placeholder="🔍 Buscar..." style="width:200px" oninput="filtrarTabla('tbNE','buscarNE')">
-            <button class="btn btn-sm btn-outline-success" title="Descargar Excel" onclick="exportarExcel('notasEntrada')"><i class="bi bi-file-earmark-excel-fill"></i></button>
-            <button class="btn btn-outline-warning btn-sm admin-only" title="Cargar una nota olvidada en el medio de la numeración" onclick="intercalarNE()"><i class="bi bi-arrow-down-up me-1"></i>Intercalar</button>
-            <button class="btn btn-primary btn-sm" onclick="agregarNE()"><i class="bi bi-plus-lg me-1"></i>Agregar</button>
+            <input type="text" id="buscarNE" class="form-control form-control-sm" placeholder="Buscar..." style="width:200px" oninput="filtrarTabla('tbNE','buscarNE')">
+            <button class="btn btn-sm btn-outline-success" title="Descargar Excel" onclick="exportarExcel('notasEntrada')"><span class="mi" aria-hidden="true">table_view</span></button>
+            <button class="btn btn-outline-warning btn-sm admin-only" title="Cargar una nota olvidada en el medio de la numeración" onclick="intercalarNE()"><span class="mi me-1" aria-hidden="true">swap_vert</span>Intercalar</button>
+            <button class="btn btn-primary btn-sm" onclick="agregarNE()"><span class="mi me-1" aria-hidden="true">add</span>Agregar</button>
           </div>
         </div>
         <div class="table-responsive">
@@ -335,12 +529,12 @@
       <!-- ── NOTAS DE SALIDA ── -->
       <div class="page" id="page-notasSalida">
         <div class="page-header">
-          <h2><i class="bi bi-envelope-arrow-up-fill me-2"></i>Notas de Salida</h2>
+          <h2><span class="mi me-2" aria-hidden="true">outbox</span>Notas de Salida</h2>
           <div class="actions">
-            <input type="text" id="buscarNS" class="form-control form-control-sm" placeholder="🔍 Buscar..." style="width:200px" oninput="filtrarTabla('tbNS','buscarNS')">
-            <button class="btn btn-sm btn-outline-success" title="Descargar Excel" onclick="exportarExcel('notasSalida')"><i class="bi bi-file-earmark-excel-fill"></i></button>
-            <button class="btn btn-outline-warning btn-sm admin-only" title="Cargar una nota olvidada en el medio de la numeración" onclick="intercalarNS()"><i class="bi bi-arrow-down-up me-1"></i>Intercalar</button>
-            <button class="btn btn-primary btn-sm" onclick="agregarNS()"><i class="bi bi-plus-lg me-1"></i>Agregar</button>
+            <input type="text" id="buscarNS" class="form-control form-control-sm" placeholder="Buscar..." style="width:200px" oninput="filtrarTabla('tbNS','buscarNS')">
+            <button class="btn btn-sm btn-outline-success" title="Descargar Excel" onclick="exportarExcel('notasSalida')"><span class="mi" aria-hidden="true">table_view</span></button>
+            <button class="btn btn-outline-warning btn-sm admin-only" title="Cargar una nota olvidada en el medio de la numeración" onclick="intercalarNS()"><span class="mi me-1" aria-hidden="true">swap_vert</span>Intercalar</button>
+            <button class="btn btn-primary btn-sm" onclick="agregarNS()"><span class="mi me-1" aria-hidden="true">add</span>Agregar</button>
           </div>
         </div>
         <div class="table-responsive">
@@ -356,14 +550,14 @@
       <!-- ── PDF ENTRADA ── -->
       <div class="page" id="page-pdfEntrada">
       <div class="page-header">
-        <h2><i class="bi bi-file-earmark-pdf-fill me-2"></i>Archivos PDF – Entrada</h2>
+        <h2><span class="mi me-2" aria-hidden="true">picture_as_pdf</span>Archivos PDF – Entrada</h2>
         <div class="actions">
-          <input type="text" id="buscarPDFEnt" class="form-control form-control-sm" placeholder="🔍 Buscar PDF..." style="width:220px" oninput="filtrarPDFs('listaPdfEntrada','buscarPDFEnt')">
-          <button class="btn btn-success btn-sm" onclick="abrirModalPDF('entrada')"><i class="bi bi-upload me-1"></i>Subir PDF</button>
+          <input type="text" id="buscarPDFEnt" class="form-control form-control-sm" placeholder="Buscar PDF..." style="width:220px" oninput="filtrarPDFs('listaPdfEntrada','buscarPDFEnt')">
+          <button class="btn btn-success btn-sm" onclick="abrirModalPDF('entrada')"><span class="mi me-1" aria-hidden="true">upload</span>Subir PDF</button>
         </div>
       </div>
         <div class="gd-config mb-3">
-          <i class="bi bi-google me-2 text-primary"></i><strong>Google Drive vinculado</strong>
+          <span class="mi me-2 text-primary" aria-hidden="true">cloud</span><strong>Google Drive vinculado</strong>
           <span class="ms-2 text-muted" style="font-size:.82rem">Carpeta ID:</span>
           <code id="gdFolderEntrada" style="font-size:.8rem"> 1ey0iqIzX387xaXahTEXTwTpEOoFpZk_2</code>
           <span class="note d-block mt-1">Los archivos se visualizan desde Google Drive. Para cambiar la carpeta, ir a Configuración.</span>
@@ -374,14 +568,14 @@
       <!-- ── PDF SALIDA ── -->
       <div class="page" id="page-pdfSalida">
         <div class="page-header">
-          <h2><i class="bi bi-file-earmark-pdf me-2"></i>Archivos PDF – Salida</h2>
+          <h2><span class="mi me-2" aria-hidden="true">picture_as_pdf</span>Archivos PDF – Salida</h2>
           <div class="actions">
-            <input type="text" id="buscarPDFSal" class="form-control form-control-sm" placeholder="🔍 Buscar PDF..." style="width:220px" oninput="filtrarPDFs('listaPdfSalida','buscarPDFSal')">
-            <button class="btn btn-success btn-sm" onclick="abrirModalPDF('salida')"><i class="bi bi-upload me-1"></i>Subir PDF</button>
+            <input type="text" id="buscarPDFSal" class="form-control form-control-sm" placeholder="Buscar PDF..." style="width:220px" oninput="filtrarPDFs('listaPdfSalida','buscarPDFSal')">
+            <button class="btn btn-success btn-sm" onclick="abrirModalPDF('salida')"><span class="mi me-1" aria-hidden="true">upload</span>Subir PDF</button>
           </div>
         </div>
         <div class="gd-config mb-3">
-          <i class="bi bi-google me-2 text-primary"></i><strong>Google Drive vinculado</strong>
+          <span class="mi me-2 text-primary" aria-hidden="true">cloud</span><strong>Google Drive vinculado</strong>
           <span class="ms-2 text-muted" style="font-size:.82rem">Carpeta ID:</span>
           <code id="gdFolderSalida" style="font-size:.8rem"> 1y7oJEdLVixIYSMMmTW4Wr3oy1KZ4zcQ6</code>
           <span class="note d-block mt-1">Los archivos se visualizan desde Google Drive. Para cambiar la carpeta, ir a Configuración.</span>
@@ -392,14 +586,14 @@
       <!-- ── PDF DISPOSICIONES ── -->
       <div class="page" id="page-pdfDisposiciones">
         <div class="page-header">
-          <h2><i class="bi bi-file-earmark-text me-2"></i>Archivos PDF – Disposiciones</h2>
+          <h2><span class="mi me-2" aria-hidden="true">description</span>Archivos PDF – Disposiciones</h2>
           <div class="actions">
-            <input type="text" id="buscarPDFDisp" class="form-control form-control-sm" placeholder="🔍 Buscar PDF..." style="width:220px" oninput="filtrarPDFs('listaPdfDisposiciones','buscarPDFDisp')">
-            <button class="btn btn-success btn-sm" onclick="abrirModalPDF('disposiciones')"><i class="bi bi-upload me-1"></i>Subir PDF</button>
+            <input type="text" id="buscarPDFDisp" class="form-control form-control-sm" placeholder="Buscar PDF..." style="width:220px" oninput="filtrarPDFs('listaPdfDisposiciones','buscarPDFDisp')">
+            <button class="btn btn-success btn-sm" onclick="abrirModalPDF('disposiciones')"><span class="mi me-1" aria-hidden="true">upload</span>Subir PDF</button>
           </div>
         </div>
         <div class="gd-config mb-3">
-          <i class="bi bi-google me-2 text-primary"></i><strong>Google Drive vinculado</strong>
+          <span class="mi me-2 text-primary" aria-hidden="true">cloud</span><strong>Google Drive vinculado</strong>
           <span class="ms-2 text-muted" style="font-size:.82rem">Carpeta ID:</span>
           <code id="gdFolderDisposiciones" style="font-size:.8rem"> 1Fphjwh65P6NPX3IjIc-gC8rm7CvB__Fe</code>
           <span class="note d-block mt-1">Los archivos se visualizan desde Google Drive. Para cambiar la carpeta, ir a Configuración.</span>
@@ -411,14 +605,14 @@
       <div class="page" id="page-pdfCirculares">
 
         <div class="page-header">
-          <h2><i class="bi bi-file-earmark-text me-2"></i>Archivos PDF – Circulares</h2>
+          <h2><span class="mi me-2" aria-hidden="true">description</span>Archivos PDF – Circulares</h2>
           <div class="actions">
-            <input type="text" id="buscarPDFCirc" class="form-control form-control-sm" placeholder="🔍 Buscar PDF..." style="width:220px" oninput="filtrarPDFs('listaPdfCirculares','buscarPDFCirc')">
-            <button class="btn btn-success btn-sm" onclick="abrirModalPDF('circulares')"><i class="bi bi-upload me-1"></i>Subir PDF</button>
+            <input type="text" id="buscarPDFCirc" class="form-control form-control-sm" placeholder="Buscar PDF..." style="width:220px" oninput="filtrarPDFs('listaPdfCirculares','buscarPDFCirc')">
+            <button class="btn btn-success btn-sm" onclick="abrirModalPDF('circulares')"><span class="mi me-1" aria-hidden="true">upload</span>Subir PDF</button>
           </div>
         </div>
         <div class="gd-config mb-3">
-          <i class="bi bi-google me-2 text-primary"></i><strong>Google Drive vinculado</strong>
+          <span class="mi me-2 text-primary" aria-hidden="true">cloud</span><strong>Google Drive vinculado</strong>
           <span class="ms-2 text-muted" style="font-size:.82rem">Carpeta ID:</span>
           <code id="gdFolderCirculares" style="font-size:.8rem"> 1JUIyusJ5UXVCzT47333CPghg4DdHX_bK</code>
           <span class="note d-block mt-1">Los archivos se visualizan desde Google Drive. Para cambiar la carpeta, ir a Configuración.</span>
@@ -430,14 +624,14 @@
       <!-- ── PDF AGENDA (ARCHIVOS PDF) ── -->
       <div class="page" id="page-pdfAgenda">
         <div class="page-header">
-          <h2><i class="bi bi-file-earmark-text me-2"></i>Archivos PDF – Agenda - Modelo de Nota</h2>
+          <h2><span class="mi me-2" aria-hidden="true">description</span>Archivos PDF – Agenda - Modelo de Nota</h2>
           <div class="actions">
-            <input type="text" id="buscarPDFAgen" class="form-control form-control-sm" placeholder="🔍 Buscar (PDF/Excel/DOC)..." style="width:220px" oninput="filtrarPDFs('listaPdfAgenda','buscarPDFAgen')">
-            <button class="btn btn-success btn-sm" onclick="abrirModalPDF('agenda')"><i class="bi bi-upload me-1"></i>Subir PDF</button>
+            <input type="text" id="buscarPDFAgen" class="form-control form-control-sm" placeholder="Buscar (PDF/Excel/DOC)..." style="width:220px" oninput="filtrarPDFs('listaPdfAgenda','buscarPDFAgen')">
+            <button class="btn btn-success btn-sm" onclick="abrirModalPDF('agenda')"><span class="mi me-1" aria-hidden="true">upload</span>Subir PDF</button>
           </div>
         </div>
         <div class="gd-config mb-3">
-          <i class="bi bi-google me-2 text-primary"></i><strong>Google Drive vinculado</strong>
+          <span class="mi me-2 text-primary" aria-hidden="true">cloud</span><strong>Google Drive vinculado</strong>
           <span class="ms-2 text-muted" style="font-size:.82rem">Carpeta ID:</span>
           <code id="gdFolderAgenda" style="font-size:.8rem"> 1OWuavy_S-BS1Qf3aftgZdtg3uD5LFbxG</code>
           <span class="note d-block mt-1">Los archivos se visualizan desde Google Drive. Para cambiar la carpeta, ir a Configuración.</span>
@@ -448,14 +642,14 @@
       <!-- ── PDF LEYES Y DECRETOS (ARCHIVOS PDF) ── -->
       <div class="page" id="page-pdfLeyes">
         <div class="page-header">
-          <h2><i class="bi bi-file-earmark-text me-2"></i>Archivos PDF – Leyes y Decretos</h2>
+          <h2><span class="mi me-2" aria-hidden="true">description</span>Archivos PDF – Leyes y Decretos</h2>
           <div class="actions">
-            <input type="text" id="buscarPDfLey" class="form-control form-control-sm" placeholder="🔍 Buscar PDF..." style="width:220px" oninput="filtrarPDFs('listaPdfLeyes','buscarPDfLey')">
-            <button class="btn btn-success btn-sm" onclick="abrirModalPDF('leyes')"><i class="bi bi-upload me-1"></i>Subir PDF</button>
+            <input type="text" id="buscarPDfLey" class="form-control form-control-sm" placeholder="Buscar PDF..." style="width:220px" oninput="filtrarPDFs('listaPdfLeyes','buscarPDfLey')">
+            <button class="btn btn-success btn-sm" onclick="abrirModalPDF('leyes')"><span class="mi me-1" aria-hidden="true">upload</span>Subir PDF</button>
           </div>
         </div>
         <div class="gd-config mb-3">
-          <i class="bi bi-google me-2 text-primary"></i><strong>Google Drive vinculado</strong>
+          <span class="mi me-2 text-primary" aria-hidden="true">cloud</span><strong>Google Drive vinculado</strong>
           <span class="ms-2 text-muted" style="font-size:.82rem">Carpeta ID:</span>
           <code id="gdFolderLeyes" style="font-size:.8rem"> 1jJIoBualbo8Smc__KCpLHHsH1Iqewsp-</code>
           <span class="note d-block mt-1">Los archivos se visualizan desde Google Drive. Para cambiar la carpeta, ir a Configuración.</span>
@@ -466,14 +660,14 @@
       <!-- ── PDF RESOLUCIONES (MODALIDAD TÉCNICO PROFESIONAL) ── -->
       <div class="page" id="page-pdfResolucionTP">
         <div class="page-header">
-          <h2><i class="bi bi-file-earmark-text me-2"></i>Archivos PDF – Resoluciones - Modalidad Técnico Profesional</h2>
+          <h2><span class="mi me-2" aria-hidden="true">description</span>Archivos PDF – Resoluciones - Modalidad Técnico Profesional</h2>
           <div class="actions">
-            <input type="text" id="buscarPDFRTP" class="form-control form-control-sm" placeholder="🔍 Buscar PDF..." style="width:220px" oninput="filtrarPDFs('listaPdfResolucionTP','buscarPDFRTP')">
-            <button class="btn btn-success btn-sm" onclick="abrirModalPDF('resTP')"><i class="bi bi-upload me-1"></i>Subir PDF</button>
+            <input type="text" id="buscarPDFRTP" class="form-control form-control-sm" placeholder="Buscar PDF..." style="width:220px" oninput="filtrarPDFs('listaPdfResolucionTP','buscarPDFRTP')">
+            <button class="btn btn-success btn-sm" onclick="abrirModalPDF('resTP')"><span class="mi me-1" aria-hidden="true">upload</span>Subir PDF</button>
           </div>
         </div>
         <div class="gd-config mb-3">
-          <i class="bi bi-google me-2 text-primary"></i><strong>Google Drive vinculado</strong>
+          <span class="mi me-2 text-primary" aria-hidden="true">cloud</span><strong>Google Drive vinculado</strong>
           <span class="ms-2 text-muted" style="font-size:.82rem">Carpeta ID:</span>
           <code id="gdFolderResolucionTP" style="font-size:.8rem"> 1C1hYQFYER_zTYDL4CFleULUbzJcZ9gMR</code>
           <span class="note d-block mt-1">Los archivos se visualizan desde Google Drive. Para cambiar la carpeta, ir a Configuración.</span>
@@ -485,16 +679,16 @@
 
       <div class="page" id="page-pdfResoluciones">
         <div class="page-header">
-          <h2><i class="bi bi-file-earmark-text me-2"></i>Resoluciones - Situaciones Complejas - Reubicaciones - Notificaciones</h2>
+          <h2><span class="mi me-2" aria-hidden="true">description</span>Resoluciones - Situaciones Complejas - Reubicaciones - Notificaciones</h2>
           <div class="actions" style="display:none;"></div>
         </div>
         <div class="gd-config mb-3" id="resolucionesLockBox">
-          <strong><i class="bi bi-shield-lock me-2"></i>Sección protegida</strong>
+          <strong><span class="mi me-2" aria-hidden="true">lock</span>Sección protegida</strong>
           <div class="note d-block mt-1">Para ver el contenido, ingrese credenciales.</div>
         </div>
         <div class="table-responsive" style="display:none" id="resolucionesContenido">
           <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-            <input type="text" id="buscarPDFRes" class="form-control form-control-sm" placeholder="🔍 Buscar PDF..." style="width:220px" oninput="filtrarPDFs('listaPdfResoluciones','buscarPDFRes')">
+            <input type="text" id="buscarPDFRes" class="form-control form-control-sm" placeholder="Buscar PDF..." style="width:220px" oninput="filtrarPDFs('listaPdfResoluciones','buscarPDFRes')">
           </div>
           <div id="listaPdfResoluciones"><p class="text-muted">Sin datos.</p></div>
         </div>
@@ -503,11 +697,11 @@
       <!-- ── VIAJES ── -->
       <div class="page" id="page-viajes">
         <div class="page-header">
-          <h2><i class="bi bi-bus-front-fill me-2"></i>Viajes</h2>
+          <h2><span class="mi me-2" aria-hidden="true">directions_bus</span>Viajes</h2>
           <div class="actions">
-            <input type="text" id="buscarV" class="form-control form-control-sm" placeholder="🔍 Buscar..." style="width:200px" oninput="filtrarTabla('tbV','buscarV')">
-            <button class="btn btn-sm btn-outline-success" title="Descargar Excel" onclick="exportarExcel('viajes')"><i class="bi bi-file-earmark-excel-fill"></i></button>
-            <button class="btn btn-primary btn-sm" onclick="abrirModal('modalV')"><i class="bi bi-plus-lg me-1"></i>Agregar</button>
+            <input type="text" id="buscarV" class="form-control form-control-sm" placeholder="Buscar..." style="width:200px" oninput="filtrarTabla('tbV','buscarV')">
+            <button class="btn btn-sm btn-outline-success" title="Descargar Excel" onclick="exportarExcel('viajes')"><span class="mi" aria-hidden="true">table_view</span></button>
+            <button class="btn btn-primary btn-sm" onclick="abrirModal('modalV')"><span class="mi me-1" aria-hidden="true">add</span>Agregar</button>
           </div>
         </div>
         <div class="table-responsive">
@@ -524,11 +718,11 @@
       <!-- ── EXPEDIENTES ── -->
       <div class="page" id="page-expedientes">
         <div class="page-header">
-          <h2><i class="bi bi-folder2-open me-2"></i>Expedientes</h2>
+          <h2><span class="mi me-2" aria-hidden="true">folder_open</span>Expedientes</h2>
           <div class="actions">
-            <input type="text" id="buscarEX" class="form-control form-control-sm" placeholder="🔍 Buscar..." style="width:200px" oninput="filtrarTabla('tbEX','buscarEX')">
-            <button class="btn btn-sm btn-outline-success" title="Descargar Excel" onclick="exportarExcel('expedientes')"><i class="bi bi-file-earmark-excel-fill"></i></button>
-            <button class="btn btn-primary btn-sm" onclick="abrirModal('modalEX')"><i class="bi bi-plus-lg me-1"></i>Agregar</button>
+            <input type="text" id="buscarEX" class="form-control form-control-sm" placeholder="Buscar..." style="width:200px" oninput="filtrarTabla('tbEX','buscarEX')">
+            <button class="btn btn-sm btn-outline-success" title="Descargar Excel" onclick="exportarExcel('expedientes')"><span class="mi" aria-hidden="true">table_view</span></button>
+            <button class="btn btn-primary btn-sm" onclick="abrirModal('modalEX')"><span class="mi me-1" aria-hidden="true">add</span>Agregar</button>
           </div>
         </div>
         <div class="table-responsive">
@@ -546,10 +740,10 @@
       <!-- ── LICENCIAS ── -->
       <div class="page" id="page-licencias">
         <div class="page-header">
-          <h2><i class="bi bi-calendar2-check-fill me-2"></i>Licencias</h2>
+          <h2><span class="mi me-2" aria-hidden="true">event_available</span>Licencias</h2>
           <div class="actions">
-            <input type="text" id="buscarL" class="form-control form-control-sm" placeholder="🔍 Buscar..." style="width:200px" oninput="filtrarTabla('tbL','buscarL')">
-            <button class="btn btn-primary btn-sm" onclick="abrirModal('modalL')"><i class="bi bi-plus-lg me-1"></i>Agregar</button>
+            <input type="text" id="buscarL" class="form-control form-control-sm" placeholder="Buscar..." style="width:200px" oninput="filtrarTabla('tbL','buscarL')">
+            <button class="btn btn-primary btn-sm" onclick="abrirModal('modalL')"><span class="mi me-1" aria-hidden="true">add</span>Agregar</button>
           </div>
         </div>
         <div class="table-responsive">
@@ -566,10 +760,10 @@
       <!-- ── SALIDAS DIRECTORES ── -->
       <div class="page" id="page-salidasDir">
         <div class="page-header">
-          <h2><i class="bi bi-person-walking me-2"></i>Salidas - Equipo de Dirección Técnica</h2>
+          <h2><span class="mi me-2" aria-hidden="true">directions_walk</span>Salidas - Equipo de Dirección Técnica</h2>
           <div class="actions">
-            <input type="text" id="buscarSD" class="form-control form-control-sm" placeholder="🔍 Buscar..." style="width:200px" oninput="filtrarTabla('tbSD','buscarSD')">
-            <button class="btn btn-primary btn-sm" onclick="abrirModal('modalSD')"><i class="bi bi-plus-lg me-1"></i>Agregar</button>
+            <input type="text" id="buscarSD" class="form-control form-control-sm" placeholder="Buscar..." style="width:200px" oninput="filtrarTabla('tbSD','buscarSD')">
+            <button class="btn btn-primary btn-sm" onclick="abrirModal('modalSD')"><span class="mi me-1" aria-hidden="true">add</span>Agregar</button>
           </div>
         </div>
         <div class="table-responsive">
@@ -584,11 +778,11 @@
 
       <!-- ── CONFIGURACIÓN ── -->
       <div class="page" id="page-config">
-        <div class="page-header"><h2><i class="bi bi-gear-fill me-2"></i>Configuración</h2></div>
+        <div class="page-header"><h2><span class="mi me-2" aria-hidden="true">settings</span>Configuración</h2></div>
         <div class="row g-3">
           <div class="col-md-6">
             <div class="card p-3">
-              <h6 class="fw-bold mb-3"><i class="bi bi-google me-2 text-primary"></i>Google Drive – IDs de Carpetas</h6>
+              <h6 class="fw-bold mb-3"><span class="mi me-2 text-primary" aria-hidden="true">cloud</span>Google Drive – IDs de Carpetas</h6>
               <div class="mb-2">
                 <label class="form-label" style="font-size:.82rem">Carpeta PDF Entrada</label>
                 <input type="text" class="form-control form-control-sm" id="cfgFolderEnt" placeholder="ID de carpeta Drive">
@@ -619,30 +813,30 @@
               </div>
 
 
-              <button class="btn btn-primary btn-sm mt-1" onclick="guardarConfigDrive()"><i class="bi bi-save me-1"></i>Guardar</button>
+              <button class="btn btn-primary btn-sm mt-1" onclick="guardarConfigDrive()"><span class="mi me-1" aria-hidden="true">save</span>Guardar</button>
 
             </div>
           </div>
           <div class="col-md-6">
             <div class="card p-3">
-              <h6 class="fw-bold mb-3"><i class="bi bi-people-fill me-2"></i>Usuarios del Sistema</h6>
+              <h6 class="fw-bold mb-3"><span class="mi me-2" aria-hidden="true">group</span>Usuarios del Sistema</h6>
               <div class="table-responsive">
                 <table class="table table-sm" id="tbUsers">
                   <thead><tr><th>Usuario</th><th>Rol</th><th></th></tr></thead>
                   <tbody id="bodyUsers"></tbody>
                 </table>
               </div>
-              <button class="btn btn-outline-primary btn-sm mt-1" onclick="abrirModal('modalUser')"><i class="bi bi-person-plus me-1"></i>Nuevo usuario</button>
+              <button class="btn btn-outline-primary btn-sm mt-1" onclick="abrirModal('modalUser')"><span class="mi me-1" aria-hidden="true">person_add</span>Nuevo usuario</button>
             </div>
           </div>
           <div class="col-md-6">
             <div class="card p-3">
-              <h6 class="fw-bold mb-3"><i class="bi bi-database-fill me-2"></i>Datos (JSON local)</h6>
+              <h6 class="fw-bold mb-3"><span class="mi me-2" aria-hidden="true">database</span>Datos (JSON local)</h6>
               <p style="font-size:.82rem;color:#556">Exportá o importá los datos del sistema como archivo JSON para respaldo.</p>
               <div class="d-flex gap-2">
-                <button class="btn btn-outline-secondary btn-sm" onclick="exportarDatos()"><i class="bi bi-download me-1"></i>Exportar</button>
+                <button class="btn btn-outline-secondary btn-sm" onclick="exportarDatos()"><span class="mi me-1" aria-hidden="true">download</span>Exportar</button>
                 <label class="btn btn-outline-secondary btn-sm mb-0">
-                  <i class="bi bi-upload me-1"></i>Importar
+                  <span class="mi me-1" aria-hidden="true">upload</span>Importar
                   <input type="file" accept=".json" style="display:none" onchange="importarDatos(this)">
                 </label>
               </div>
@@ -667,7 +861,7 @@
       <div id="ne_intercalarBox" class="alert alert-warning py-2 mb-3" style="display:none">
         <div class="row g-2 align-items-end">
           <div class="col-sm-4">
-            <label class="form-label form-label-sm fw-semibold mb-1"><i class="bi bi-arrow-down-up me-1"></i>Número donde va</label>
+            <label class="form-label form-label-sm fw-semibold mb-1"><span class="mi me-1" aria-hidden="true">swap_vert</span>Número donde va</label>
             <input type="number" min="1" step="1" class="form-control form-control-sm" id="ne_posicion" placeholder="Ej: 150" oninput="actualizarInfoIntercalar('notasEntrada','ne')">
           </div>
           <div class="col-sm-8" style="font-size:.82rem" id="ne_intercalarInfo">Indicá el número que tiene que tener la nota olvidada.</div>
@@ -815,7 +1009,7 @@
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
-      <button class="btn btn-primary btn-sm" onclick="guardarNE()"><i class="bi bi-save me-1"></i>Guardar</button>
+      <button class="btn btn-primary btn-sm" onclick="guardarNE()"><span class="mi me-1" aria-hidden="true">save</span>Guardar</button>
     </div>
   </div></div>
 </div>
@@ -830,7 +1024,7 @@
       <div id="ns_intercalarBox" class="alert alert-warning py-2 mb-3" style="display:none">
         <div class="row g-2 align-items-end">
           <div class="col-sm-4">
-            <label class="form-label form-label-sm fw-semibold mb-1"><i class="bi bi-arrow-down-up me-1"></i>Número donde va</label>
+            <label class="form-label form-label-sm fw-semibold mb-1"><span class="mi me-1" aria-hidden="true">swap_vert</span>Número donde va</label>
             <input type="number" min="1" step="1" class="form-control form-control-sm" id="ns_posicion" placeholder="Ej: 150" oninput="actualizarInfoIntercalar('notasSalida','ns')">
           </div>
           <div class="col-sm-8" style="font-size:.82rem" id="ns_intercalarInfo">Indicá el número que tiene que tener la nota olvidada.</div>
@@ -848,7 +1042,7 @@
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
-      <button class="btn btn-primary btn-sm" onclick="guardarNS()"><i class="bi bi-save me-1"></i>Guardar</button>
+      <button class="btn btn-primary btn-sm" onclick="guardarNS()"><span class="mi me-1" aria-hidden="true">save</span>Guardar</button>
     </div>
   </div></div>
 </div>
@@ -874,7 +1068,7 @@
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
-      <button class="btn btn-primary btn-sm" onclick="guardarV()"><i class="bi bi-save me-1"></i>Guardar</button>
+      <button class="btn btn-primary btn-sm" onclick="guardarV()"><span class="mi me-1" aria-hidden="true">save</span>Guardar</button>
     </div>
   </div></div>
 </div>
@@ -900,7 +1094,7 @@
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
-      <button class="btn btn-primary btn-sm" onclick="guardarEX()"><i class="bi bi-save me-1"></i>Guardar</button>
+      <button class="btn btn-primary btn-sm" onclick="guardarEX()"><span class="mi me-1" aria-hidden="true">save</span>Guardar</button>
     </div>
   </div></div>
 </div>
@@ -938,7 +1132,7 @@
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
-      <button class="btn btn-primary btn-sm" onclick="guardarL()"><i class="bi bi-save me-1"></i>Guardar</button>
+      <button class="btn btn-primary btn-sm" onclick="guardarL()"><span class="mi me-1" aria-hidden="true">save</span>Guardar</button>
     </div>
   </div></div>
 </div>
@@ -965,7 +1159,7 @@
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
-      <button class="btn btn-primary btn-sm" onclick="guardarSD()"><i class="bi bi-save me-1"></i>Guardar</button>
+      <button class="btn btn-primary btn-sm" onclick="guardarSD()"><span class="mi me-1" aria-hidden="true">save</span>Guardar</button>
     </div>
   </div></div>
 </div>
@@ -980,7 +1174,7 @@
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
-      <button class="btn btn-primary btn-sm" onclick="validarAccesoResoluciones()"><i class="bi bi-lock me-1"></i>Ingresar</button>
+      <button class="btn btn-primary btn-sm" onclick="validarAccesoResoluciones()"><span class="mi me-1" aria-hidden="true">lock</span>Ingresar</button>
     </div>
   </div></div>
 </div>
@@ -1000,13 +1194,13 @@
         <input type="file" class="form-control form-control-sm" id="pdf_file" accept=".pdf">
       </div>
       <div class="alert alert-info" style="font-size:.8rem">
-        <i class="bi bi-info-circle me-1"></i>
+        <span class="mi me-1" aria-hidden="true">info</span>
         El archivo se guardará localmente en este sistema. Para integrarlo con Google Drive, configure el ID de carpeta en la sección <strong>Configuración</strong> y utilice el enlace de Drive correspondiente.
       </div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
-      <button class="btn btn-success btn-sm" onclick="subirPDF()"><i class="bi bi-upload me-1"></i>Subir</button>
+      <button class="btn btn-success btn-sm" onclick="subirPDF()"><span class="mi me-1" aria-hidden="true">upload</span>Subir</button>
     </div>
   </div></div>
 </div>
@@ -1014,7 +1208,7 @@
 <!-- MODAL CONFIRMAR BORRAR -->
 <div class="modal fade" id="modalBorrar" tabindex="-1">
   <div class="modal-dialog modal-sm"><div class="modal-content">
-    <div class="modal-header bg-danger text-white"><h5 class="modal-title">Confirmar eliminación</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+    <div class="modal-header modal-header-danger"><h5 class="modal-title">Confirmar eliminación</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body"><p class="mb-0">¿Desea eliminar el registro seleccionado? Esta acción no se puede deshacer.</p></div>
     <div class="modal-footer">
       <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
@@ -1443,7 +1637,7 @@ function mostrarCargando(visible) {
       text-align:center;padding:6px;font-size:.82rem;
       transition:opacity .3s;
     `;
-    el.innerHTML = '<i class="bi bi-arrow-repeat me-2" style="animation:spin 1s linear infinite"></i>Sincronizando...';
+    el.innerHTML = '<span class="mi me-2 mi-spin" aria-hidden="true">sync</span>Sincronizando...';
     document.body.prepend(el);
     const style = document.createElement('style');
     style.textContent = '@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}';
@@ -1882,7 +2076,18 @@ function doLogout() {
 }
 
 // ── NAVEGACIÓN ─────────────────────────────────────────────────
+function toggleMenu(forzar) {
+  document.body.classList.toggle('menu-abierto', forzar);
+}
+
+document.addEventListener('click', e => {
+  if (!document.body.classList.contains('menu-abierto')) return;
+  if (e.target.closest('#sidebar') || e.target.closest('#btnMenu')) return;
+  toggleMenu(false);
+});
+
 function showPage(id, el) {
+  toggleMenu(false); // en celular, cerrar el menú al elegir una sección
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
 
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -2038,13 +2243,13 @@ function renderNE() {
 
     tr.innerHTML = `
       <td>${r.id}</td><td>${r.procedencia||''}</td><td>${r.asunto||''}</td><td>${r.area||''}</td>
-      <td>${r.recibe||''}</td><td>${fmtFecha(r.fechaing)}</td><td>${horaFmt}</td><td>${fmtFecha(r.fechalim)}</td>
-      <td>${r.tramiteRes||''}</td><td>${fmtFecha(r.fechares)}</td><td>${r.respon||''}</td>
-      <td>${badgeEstado(r.estado)}</td><td>${r.observacion||''}</td>
+      <td>${r.recibe||''}</td><td class="nw">${fmtFecha(r.fechaing)}</td><td class="nw">${horaFmt}</td><td class="nw">${fmtFecha(r.fechalim)}</td>
+      <td>${r.tramiteRes||''}</td><td class="nw">${fmtFecha(r.fechares)}</td><td>${r.respon||''}</td>
+      <td class="col-estado">${badgeEstado(r.estado)}</td><td>${r.observacion||''}</td>
       <td class="text-center text-nowrap">
-        ${isAdmin?`<button class="btn-accion edit" title="Editar" onclick="editarNE('${r.id}')"><i class="bi bi-pencil-square"></i></button>
-        <button class="btn-accion del" title="Eliminar" onclick="confirmarBorrar(()=>borrarNE('${r.id}'))"><i class="bi bi-trash"></i></button>`:
-        `<button class="btn-accion edit" title="Ver" onclick="editarNE('${r.id}')"><i class="bi bi-eye"></i></button>`}
+        ${isAdmin?`<button class="btn-accion edit" title="Editar" onclick="editarNE('${r.id}')"><span class="mi" aria-hidden="true">edit</span></button>
+        <button class="btn-accion del" title="Eliminar" onclick="confirmarBorrar(()=>borrarNE('${r.id}'))"><span class="mi" aria-hidden="true">delete</span></button>`:
+        `<button class="btn-accion edit" title="Ver" onclick="editarNE('${r.id}')"><span class="mi" aria-hidden="true">visibility</span></button>`}
       </td>`;
     tb.appendChild(tr);
   });
@@ -2114,12 +2319,12 @@ function renderNS() {
     const tr = document.createElement('tr');
     const horaFmt = formatHoraES(r.hora1);
     tr.innerHTML=`<td>${r.id}</td><td>${r.destino||''}</td><td>${r.entrega||''}</td>
-      <td>${fmtFecha(r.fechasal)}</td><td>${horaFmt}</td><td>${r.asunto1||''}</td><td>${r.area1||''}</td>
+      <td class="nw">${fmtFecha(r.fechasal)}</td><td class="nw">${horaFmt}</td><td>${r.asunto1||''}</td><td>${r.area1||''}</td>
       <td class="text-center text-nowrap">
 
-        ${isAdmin?`<button class="btn-accion edit" onclick="editarNS('${r.id}')"><i class="bi bi-pencil-square"></i></button>
-        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarNS('${r.id}'))"><i class="bi bi-trash"></i></button>`:
-        `<button class="btn-accion edit" onclick="editarNS('${r.id}')"><i class="bi bi-eye"></i></button>`}
+        ${isAdmin?`<button class="btn-accion edit" onclick="editarNS('${r.id}')"><span class="mi" aria-hidden="true">edit</span></button>
+        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarNS('${r.id}'))"><span class="mi" aria-hidden="true">delete</span></button>`:
+        `<button class="btn-accion edit" onclick="editarNS('${r.id}')"><span class="mi" aria-hidden="true">visibility</span></button>`}
       </td>`;
     tb.appendChild(tr);
   });
@@ -2278,13 +2483,13 @@ function renderV() {
   const isAdmin=currentUser&&currentUser.rol==='admin';
   ordenarRecientes(viajes).forEach(r=>{
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td>${r.id}</td><td>${fmtFecha(r.fechaing)}</td><td>${r.destino||''}</td><td>${r.escuela||''}</td>
-      <td>${fmtFecha(r.fechasal)}</td><td>${fmtFecha(r.fechareg)}</td><td>${r.revisada||''}</td><td>${r.autorizada||''}</td>
+    tr.innerHTML=`<td>${r.id}</td><td class="nw">${fmtFecha(r.fechaing)}</td><td>${r.destino||''}</td><td>${r.escuela||''}</td>
+      <td class="nw">${fmtFecha(r.fechasal)}</td><td class="nw">${fmtFecha(r.fechareg)}</td><td>${r.revisada||''}</td><td>${r.autorizada||''}</td>
       <td>${r.observacion||''}</td>
       <td class="text-center text-nowrap">
-        ${isAdmin?`<button class="btn-accion edit" onclick="editarV('${r.id}')"><i class="bi bi-pencil-square"></i></button>
-        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarV('${r.id}'))"><i class="bi bi-trash"></i></button>`:
-        `<button class="btn-accion edit" onclick="editarV('${r.id}')"><i class="bi bi-eye"></i></button>`}
+        ${isAdmin?`<button class="btn-accion edit" onclick="editarV('${r.id}')"><span class="mi" aria-hidden="true">edit</span></button>
+        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarV('${r.id}'))"><span class="mi" aria-hidden="true">delete</span></button>`:
+        `<button class="btn-accion edit" onclick="editarV('${r.id}')"><span class="mi" aria-hidden="true">visibility</span></button>`}
       </td>`;
     tb.appendChild(tr);
   });
@@ -2323,13 +2528,13 @@ function renderEX(){
   // Se muestra primero el último expediente cargado (Nº de Orden / ID de mayor a menor)
   ordenarRecientes(expedient).forEach(r=>{
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td>${r.id}</td><td>${fmtFecha(r.fechaing)}</td><td>${r.expediente||''}</td><td>${r.escuela||''}</td>
+    tr.innerHTML=`<td>${r.id}</td><td class="nw">${fmtFecha(r.fechaing)}</td><td>${r.expediente||''}</td><td>${r.escuela||''}</td>
       <td>${r.fojas||''}</td><td>${r.asunto||''}</td><td>${r.cuerpo||''}</td><td>${r.devolucion||''}</td>
-      <td>${fmtFecha(r.fechdev)}</td><td>${r.responsable||''}</td><td>${r.observacion||''}</td>
+      <td class="nw">${fmtFecha(r.fechdev)}</td><td>${r.responsable||''}</td><td>${r.observacion||''}</td>
       <td class="text-center text-nowrap">
-        ${isAdmin?`<button class="btn-accion edit" onclick="editarEX('${r.id}')"><i class="bi bi-pencil-square"></i></button>
-        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarEX('${r.id}'))"><i class="bi bi-trash"></i></button>`:
-        `<button class="btn-accion edit" onclick="editarEX('${r.id}')"><i class="bi bi-eye"></i></button>`}
+        ${isAdmin?`<button class="btn-accion edit" onclick="editarEX('${r.id}')"><span class="mi" aria-hidden="true">edit</span></button>
+        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarEX('${r.id}'))"><span class="mi" aria-hidden="true">delete</span></button>`:
+        `<button class="btn-accion edit" onclick="editarEX('${r.id}')"><span class="mi" aria-hidden="true">visibility</span></button>`}
       </td>`;
     tb.appendChild(tr);
   });
@@ -2369,11 +2574,11 @@ function renderL(){
   ordenarRecientes(licencias).forEach(r=>{
     const tr=document.createElement('tr');
     tr.innerHTML=`<td>${r.id}</td><td>${r.director||''}</td><td>${r.escuela||''}</td><td>${r.articulo||''}</td>
-      <td>${r.asunto||''}</td><td>${fmtFecha(r.desde)}</td><td>${fmtFecha(r.hasta)}</td><td>${r.firmado||''}</td>
+      <td>${r.asunto||''}</td><td class="nw">${fmtFecha(r.desde)}</td><td class="nw">${fmtFecha(r.hasta)}</td><td>${r.firmado||''}</td>
       <td class="text-center text-nowrap">
-        ${isAdmin?`<button class="btn-accion edit" onclick="editarL('${r.id}')"><i class="bi bi-pencil-square"></i></button>
-        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarL('${r.id}'))"><i class="bi bi-trash"></i></button>`:
-        `<button class="btn-accion edit" onclick="editarL('${r.id}')"><i class="bi bi-eye"></i></button>`}
+        ${isAdmin?`<button class="btn-accion edit" onclick="editarL('${r.id}')"><span class="mi" aria-hidden="true">edit</span></button>
+        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarL('${r.id}'))"><span class="mi" aria-hidden="true">delete</span></button>`:
+        `<button class="btn-accion edit" onclick="editarL('${r.id}')"><span class="mi" aria-hidden="true">visibility</span></button>`}
       </td>`;
     tb.appendChild(tr);
   });
@@ -2410,12 +2615,12 @@ function renderSD(){
   const isAdmin=currentUser&&currentUser.rol==='admin';
   ordenarRecientes(salidasD).forEach(r=>{
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td>${r.id}</td><td>${fmtFecha(r.fecha)}</td><td>${r.turno||''}</td><td>${r.escuela||''}</td>
+    tr.innerHTML=`<td>${r.id}</td><td class="nw">${fmtFecha(r.fecha)}</td><td>${r.turno||''}</td><td>${r.escuela||''}</td>
       <td>${r.director||''}</td><td>${r.info||''}</td>
       <td class="text-center text-nowrap">
-        ${isAdmin?`<button class="btn-accion edit" onclick="editarSD('${r.id}')"><i class="bi bi-pencil-square"></i></button>
-        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarSD('${r.id}'))"><i class="bi bi-trash"></i></button>`:
-        `<button class="btn-accion edit" onclick="editarSD('${r.id}')"><i class="bi bi-eye"></i></button>`}
+        ${isAdmin?`<button class="btn-accion edit" onclick="editarSD('${r.id}')"><span class="mi" aria-hidden="true">edit</span></button>
+        <button class="btn-accion del" onclick="confirmarBorrar(()=>borrarSD('${r.id}'))"><span class="mi" aria-hidden="true">delete</span></button>`:
+        `<button class="btn-accion edit" onclick="editarSD('${r.id}')"><span class="mi" aria-hidden="true">visibility</span></button>`}
       </td>`;
     tb.appendChild(tr);
   });
@@ -2492,10 +2697,10 @@ if (config.folderDisposiciones) listarPDFsDesdeDrive('listaPdfDisposiciones', co
 
 function tipoArchivoIcon_(extOrName){
   const n = (extOrName || '').toLowerCase();
-  if(n.endsWith('.pdf')) return 'bi-file-earmark-pdf-fill';
-  if(n.endsWith('.xlsx') || n.endsWith('.xls')) return 'bi-file-earmark-excel-fill';
-  if(n.endsWith('.docx') || n.endsWith('.doc')) return 'bi-file-earmark-word-fill';
-  return 'bi-file-earmark-text-fill';
+  if(n.endsWith('.pdf')) return 'picture_as_pdf';
+  if(n.endsWith('.xlsx') || n.endsWith('.xls')) return 'table_view';
+  if(n.endsWith('.docx') || n.endsWith('.doc')) return 'article';
+  return 'draft';
 }
 
 // Render genérico (PDF / Excel / Word) usando arr[{id,nombre,url}] + icon según extensión
@@ -2516,11 +2721,11 @@ function renderFilesList(containerId, arr, tipo){
 
     return `
       <div class="pdf-item" data-pdf-nombre="${escapeAttr(nombre)}">
-        <i class="bi ${icon}"></i>
+        <span class="mi ${icon==='picture_as_pdf'?'mi-pdf':icon==='table_view'?'mi-xls':icon==='article'?'mi-doc':''}" aria-hidden="true">${icon}</span>
         <span class="fname">${escapeAttr(nombre)}</span>
         <div class="pdf-actions">
-          ${url?`<a href="${escapeAttr(url)}" target="_blank" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i> Ver</a>`:''}
-          ${isAdmin && typeof id !== 'undefined' ? ` <button class="btn btn-sm btn-outline-danger" onclick="borrarPDF('${tipo}',${id})"><i class="bi bi-trash"></i></button>` : ''}
+          ${url?`<a href="${escapeAttr(url)}" target="_blank" class="btn btn-sm btn-outline-primary"><span class="mi" aria-hidden="true">visibility</span> Ver</a>`:''}
+          ${isAdmin && typeof id !== 'undefined' ? ` <button class="btn btn-sm btn-outline-danger" onclick="borrarPDF('${tipo}',${id})"><span class="mi" aria-hidden="true">delete</span></button>` : ''}
         </div>
       </div>`;
   }).join('');
@@ -2552,7 +2757,7 @@ function listarDisposicionesDesdeDrive(){
     return;
   }
 
-  container.innerHTML = '<p class="text-muted"><i class="bi bi-arrow-repeat me-2" style="animation:spin 1s linear infinite"></i>Listando carpetas y PDFs...</p>';
+  container.innerHTML = '<p class="text-muted"><span class="mi me-2 mi-spin" aria-hidden="true">sync</span>Listando carpetas y PDFs...</p>';
 
   const url = APPS_PDF_LIST_URL + '?action=listPdfFolderTree&folderId=' + encodeURIComponent(folderId);
 
@@ -2618,11 +2823,11 @@ function renderDisposicionesPlanas_(files, isAdmin){
 
     return `
       <div class="pdf-item" data-pdf-nombre="${escapeAttr(f.name||'PDF')}">
-        <i class="bi bi-file-earmark-pdf-fill"></i>
+        <span class="mi" aria-hidden="true">picture_as_pdf</span>
         <span class="fname">${escapeAttr(f.name||'PDF')}</span>
         <div class="pdf-actions">
-          ${url ? `<a href="${url}" target="_blank" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i> Ver</a>` : ''}
-          ${showDelete ? `<button class="btn btn-sm btn-outline-danger" onclick="borrarPDF('disposiciones',${id})"><i class="bi bi-trash"></i></button>` : ''}
+          ${url ? `<a href="${url}" target="_blank" class="btn btn-sm btn-outline-primary"><span class="mi" aria-hidden="true">visibility</span> Ver</a>` : ''}
+          ${showDelete ? `<button class="btn btn-sm btn-outline-danger" onclick="borrarPDF('disposiciones',${id})"><span class="mi" aria-hidden="true">delete</span></button>` : ''}
         </div>
       </div>`;
   }).join('');
@@ -2641,18 +2846,18 @@ function renderDisposicionesNodo_(node, depth, isAdmin){
 
     return `
       <div class="pdf-item" style="margin-left:${folderIndent+14}px" data-pdf-nombre="${escapeAttr(f.name||'PDF')}">
-        <i class="bi bi-file-earmark-pdf-fill"></i>
+        <span class="mi" aria-hidden="true">picture_as_pdf</span>
         <span class="fname">${escapeAttr(f.name||'PDF')}</span>
         <div class="pdf-actions">
-          ${url ? `<a href="${url}" target="_blank" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i> Ver</a>` : ''}
-          ${showDelete ? `<button class="btn btn-sm btn-outline-danger" onclick="borrarPDF('disposiciones',${id})"><i class="bi bi-trash"></i></button>` : ''}
+          ${url ? `<a href="${url}" target="_blank" class="btn btn-sm btn-outline-primary"><span class="mi" aria-hidden="true">visibility</span> Ver</a>` : ''}
+          ${showDelete ? `<button class="btn btn-sm btn-outline-danger" onclick="borrarPDF('disposiciones',${id})"><span class="mi" aria-hidden="true">delete</span></button>` : ''}
         </div>
       </div>`;
   }).join('');
 
   return `
     <div class="pdf-item" style="margin-left:${folderIndent}px;background:#f8fafc;border:1px solid #e5e7eb;">
-      <i class="bi bi-folder2-open" style="color:#2563a8"></i>
+      <span class="mi mi-folder" aria-hidden="true">folder_open</span>
       <span class="fname" style="font-weight:700">${escapeAttr(name)}</span>
     </div>
     ${htmlPdfs}
@@ -2765,7 +2970,7 @@ function listarPDFsDesdeDrive(containerId, folderId, tipo){
 
   // Aplica listado plano (sin subcarpetas)
   c.innerHTML = `
-    <p class="text-muted"><i class="bi bi-arrow-repeat me-2" style="animation:spin 1s linear infinite"></i>Listando PDFs desde Google Drive...</p>
+    <p class="text-muted"><span class="mi me-2 mi-spin" aria-hidden="true">sync</span>Listando PDFs desde Google Drive...</p>
     <div class="small text-muted mt-2">Folder ID: <code>${escapeAttr(folderId)}</code></div>
   `;
 
@@ -2803,11 +3008,11 @@ function listarPDFsDesdeDrive(containerId, folderId, tipo){
       if(!items || items.length === 0){
         c.innerHTML = `
           <div class="alert alert-info" style="font-size:.85rem">
-            <div class="fw-bold"><i class="bi bi-info-circle me-2"></i>No se encontraron PDFs en el listing.</div>
+            <div class="fw-bold"><span class="mi me-2" aria-hidden="true">info</span>No se encontraron PDFs en el listing.</div>
             <div class="mt-1 text-muted">Podés abrir la carpeta manualmente.</div>
           </div>
           <a href="${folderWebUrl}" target="_blank" class="btn btn-sm btn-outline-primary">
-            <i class="bi bi-folder2-open me-1"></i>Abrir carpeta
+            <span class="mi me-1" aria-hidden="true">folder_open</span>Abrir carpeta
           </a>
         `;
       }
@@ -2815,11 +3020,11 @@ function listarPDFsDesdeDrive(containerId, folderId, tipo){
     .catch(err=>{
       c.innerHTML = `
         <div class="alert alert-warning" style="font-size:.85rem">
-          <div class="fw-bold"><i class="bi bi-exclamation-triangle-fill me-2"></i>No se pudo listar PDFs</div>
+          <div class="fw-bold"><span class="mi me-2" aria-hidden="true">warning</span>No se pudo listar PDFs</div>
           <div class="mt-1"><span class="text-muted">Error:</span> <code>${escapeAttr(err && err.message ? err.message : String(err))}</code></div>
         </div>
         <a href="${folderWebUrl}" target="_blank" class="btn btn-sm btn-outline-primary">
-          <i class="bi bi-folder2-open me-1"></i>Abrir carpeta
+          <span class="mi me-1" aria-hidden="true">folder_open</span>Abrir carpeta
         </a>
       `;
       console.error('listarPDFsDesdeDrive error:', err);
@@ -2926,7 +3131,7 @@ function renderUsers(){
   users.forEach(u=>{
     const tr=document.createElement('tr');
     tr.innerHTML=`<td>${u.user}</td><td><span class="badge ${u.rol==='admin'?'bg-primary':'bg-secondary'}">${u.rol}</span></td>
-      <td>${u.user!=='admin'?`<button class="btn btn-sm btn-outline-danger py-0" onclick="eliminarUsuario('${u.user}')"><i class="bi bi-trash"></i></button>`:''}</td>`;
+      <td>${u.user!=='admin'?`<button class="btn btn-sm btn-outline-danger py-0" onclick="eliminarUsuario('${u.user}')"><span class="mi" aria-hidden="true">delete</span></button>`:''}</td>`;
     tb.appendChild(tr);
   });
 }
