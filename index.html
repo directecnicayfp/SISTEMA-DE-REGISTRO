@@ -396,6 +396,167 @@ input[id^="buscar"] {
   .page-header .actions input[id^="buscar"] { flex: 1; width: auto !important; }
   .table-responsive { max-height: none; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   SALIDAS DEL EQUIPO
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --eq-visita: #2563a8;
+  --eq-evento: #d97706;
+  --eq-viaje:  #15803d;
+  --eq-otro:   #64748b;
+}
+.eq-layout { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 20px; align-items: start; }
+.eq-side { display: flex; flex-direction: column; gap: 16px; position: sticky; top: calc(var(--header-h) + 16px); }
+.eq-card, .eq-cal { background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; }
+
+/* ── Calendario (disposición de la captura) ── */
+.eq-cal { padding: 4px 0 10px; user-select: none; }
+.cal-top { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--borde); }
+.cal-top-fecha { font-size: .95rem; color: var(--texto); }
+.cal-mes { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 6px; }
+.cal-mes-nombre { font-weight: 700; color: var(--texto); font-size: .95rem; }
+.cal-flechas { display: flex; gap: 2px; }
+.cal-btn {
+  background: none; border: 1px solid transparent; border-radius: 6px; width: 30px; height: 28px; padding: 0;
+  color: var(--texto-sec); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.cal-btn:hover { background: var(--fondo); color: var(--azul); }
+.cal-btn.borde { border-color: var(--borde-fuerte); }
+.cal-btn .mi { font-size: 1.4rem; vertical-align: 0; }
+.cal-dias, .cal-semana { display: grid; grid-template-columns: repeat(7, 1fr); padding: 0 8px; }
+.cal-dias span { text-align: center; font-size: .72rem; font-weight: 700; color: var(--texto); padding: 8px 0 4px; letter-spacing: .03em; }
+.cal-semana { border-radius: 10px; margin: 1px 6px; padding: 0 2px; }
+.cal-semana.sel { background: var(--azul-claro); }
+.cal-dia {
+  position: relative; background: none; border: none; height: 40px; padding: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; color: var(--texto); font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+.cal-dia .num { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background .1s; }
+.cal-dia:hover .num { background: rgba(37, 99, 168, .10); }
+.cal-dia.fuera { color: #a3acb9; }
+.cal-dia.hoy .num { background: var(--azul-med); color: #fff; font-weight: 700; }
+.cal-dia.elegido:not(.hoy) .num { box-shadow: inset 0 0 0 2px var(--azul-med); font-weight: 700; color: var(--azul); }
+.cal-dia .puntos { position: absolute; bottom: 1px; left: 0; right: 0; display: flex; justify-content: center; gap: 2px; }
+.cal-dia .puntos i { width: 5px; height: 5px; border-radius: 50%; background: var(--eq-visita); }
+.cal-dia.hoy .puntos { bottom: 0; }
+.cal-ref { display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 16px 0; font-size: .72rem; color: var(--texto-sec); border-top: 1px solid var(--borde); margin-top: 8px; }
+.cal-ref i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: 0; }
+.eq-cal.plegado .cal-cuerpo { display: none; }
+
+/* Colores por tipo */
+.t-Visita { --tc: var(--eq-visita); } .t-Evento { --tc: var(--eq-evento); }
+.t-Viaje  { --tc: var(--eq-viaje);  } .t-Otro   { --tc: var(--eq-otro);   }
+.cal-dia .puntos i[class^="t-"], .cal-ref i[class^="t-"] { background: var(--tc); }
+
+/* ── Rotación ── */
+.eq-card { padding: 12px 14px 8px; }
+.eq-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; color: var(--azul); }
+.eq-card-head .mi { color: var(--azul-med); }
+.eq-card-head select { width: auto; min-height: 30px; font-size: .78rem; font-weight: 500; }
+.eq-hint { font-size: .76rem; color: var(--texto-sec); margin: 4px 0 8px; }
+.eq-rot {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center;
+  padding: 7px 8px; border-radius: 8px; cursor: pointer;
+}
+.eq-rot:hover { background: var(--fondo); }
+.eq-rot .nom { font-size: .86rem; font-weight: 600; color: var(--texto); display: flex; align-items: center; gap: 6px; min-width: 0; }
+.eq-rot .nom span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eq-rot .cant { font-size: .95rem; font-weight: 700; color: var(--azul); font-variant-numeric: tabular-nums; text-align: right; }
+.eq-rot .barra { height: 4px; background: var(--fondo); border-radius: 4px; overflow: hidden; }
+.eq-rot .barra i { display: block; height: 100%; background: #9db8dc; border-radius: 4px; }
+.eq-rot .cuando { font-size: .72rem; color: var(--texto-sec); text-align: right; white-space: nowrap; }
+.eq-rot.siguen .barra i { background: var(--acento); }
+.eq-rot.fuera-rot { opacity: .5; }
+.pill-sigue { font-style: normal; font-size: .64rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; background: #fff3d1; color: #92400e; border-radius: 999px; padding: 1px 7px; flex-shrink: 0; }
+
+/* ── Semana ── */
+.eq-week-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.eq-icon-btn {
+  background: var(--superficie); border: 1px solid var(--borde-fuerte); border-radius: 8px; width: 34px; height: 34px; padding: 0;
+  color: var(--azul); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.eq-icon-btn:hover { background: var(--azul-claro); }
+.eq-icon-btn .mi { vertical-align: 0; }
+.eq-week-title { font-size: 1.05rem; font-weight: 700; color: var(--azul); }
+.eq-week-sub { font-size: .8rem; color: var(--texto-sec); }
+.eq-dia-grupo { margin-bottom: 14px; }
+.eq-dia-head { display: flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--texto-sec); margin: 0 2px 6px; }
+.eq-dia-head .tag-hoy { background: var(--azul-med); color: #fff; border-radius: 999px; padding: 1px 8px; font-size: .66rem; }
+.eq-dia-head .eq-add-dia { margin-left: auto; background: none; border: none; color: var(--azul-med); font-size: .78rem; font-weight: 600; cursor: pointer; padding: 2px 6px; border-radius: 6px; text-transform: none; letter-spacing: 0; display: inline-flex; align-items: center; gap: 2px; }
+.eq-dia-head .eq-add-dia:hover { background: var(--azul-claro); }
+.eq-item {
+  display: flex; gap: 12px; align-items: flex-start; background: var(--superficie);
+  border: 1px solid var(--borde); border-left: 4px solid var(--tc, var(--eq-visita)); border-radius: 10px;
+  padding: 11px 12px 11px 14px; margin-bottom: 8px; transition: box-shadow .2s, border-color .2s;
+}
+.eq-item:hover { border-color: var(--borde-fuerte); border-left-color: var(--tc); }
+.eq-item.nuevo { box-shadow: 0 0 0 3px rgba(240, 165, 0, .45); }
+.eq-item-main { flex: 1; min-width: 0; }
+.eq-item-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 2px; }
+.eq-tipo { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--tc); }
+.eq-rango { font-size: .76rem; color: var(--texto-sec); }
+.eq-destino { font-weight: 700; color: var(--texto); font-size: .95rem; overflow-wrap: anywhere; }
+.eq-motivo { font-size: .86rem; color: #475569; margin-top: 2px; overflow-wrap: anywhere; white-space: pre-line; }
+.eq-quienes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.eq-quien { display: inline-flex; align-items: center; gap: 4px; background: var(--fondo); border: 1px solid var(--borde); border-radius: 999px; padding: 2px 10px 2px 3px; font-size: .8rem; color: var(--texto); }
+.eq-ini { width: 22px; height: 22px; border-radius: 50%; background: var(--azul-claro); color: var(--azul); font-size: .64rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.eq-item-acc { display: flex; gap: 2px; flex-shrink: 0; }
+.eq-vacio { text-align: center; padding: 40px 20px; color: var(--texto-sec); background: var(--superficie); border: 1px dashed var(--borde-fuerte); border-radius: 12px; }
+.eq-vacio .mi { font-size: 2rem; color: #a3acb9; display: block; margin: 0 auto 6px; }
+
+/* ── Formulario ── */
+.eq-seg { display: flex; border: 1px solid var(--borde-fuerte); border-radius: 6px; overflow: hidden; }
+.eq-seg button { flex: 1; background: var(--superficie); border: none; border-right: 1px solid var(--borde); padding: 0 4px; min-height: 32px; font-size: .8rem; color: var(--texto); cursor: pointer; }
+.eq-seg button:last-child { border-right: none; }
+.eq-seg button:hover { background: var(--fondo); }
+.eq-seg button.on { background: var(--azul-med); color: #fff; font-weight: 600; }
+.eq-form-hint { font-size: .76rem; color: var(--texto-sec); margin-top: 4px; }
+.eq-form-hint.aviso { color: #92400e; }
+.eq-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
+.eq-chip {
+  display: flex; align-items: center; gap: 8px; text-align: left; background: var(--superficie);
+  border: 1px solid var(--borde-fuerte); border-radius: 8px; padding: 6px 8px; cursor: pointer; font-size: .84rem; color: var(--texto); line-height: 1.2;
+}
+.eq-chip:hover { border-color: var(--azul-med); }
+.eq-chip .n { margin-left: auto; font-weight: 700; color: var(--azul); font-variant-numeric: tabular-nums; }
+.eq-chip small { display: block; font-size: .7rem; color: var(--texto-sec); }
+.eq-chip.on { background: var(--azul-claro); border-color: var(--azul-med); box-shadow: inset 0 0 0 1px var(--azul-med); }
+.eq-chip.on .eq-ini { background: var(--azul-med); color: #fff; }
+.eq-chip.ocupado small { color: #b45309; }
+.eq-chip.sugerido:not(.on) { border-color: var(--acento); }
+.eq-sugerencia { font-size: .8rem; color: #78350f; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.eq-sugerencia button { background: #fff7e0; border: 1px solid var(--acento); color: #78350f; border-radius: 6px; padding: 2px 10px; font-size: .78rem; font-weight: 600; cursor: pointer; }
+.eq-sugerencia button:hover { background: #ffefc2; }
+
+/* ── Equipo / historial ── */
+.eq-persona-row { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--borde); }
+.eq-persona-row:last-child { border-bottom: none; }
+.eq-persona-row input[type=text] { flex: 1; min-width: 0; }
+.eq-persona-row .form-switch { margin: 0; white-space: nowrap; font-size: .78rem; color: var(--texto-sec); }
+.eq-persona-row .cnt { font-size: .76rem; color: var(--texto-sec); white-space: nowrap; width: 70px; text-align: right; }
+.eq-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.eq-stats div { background: var(--fondo); border-radius: 10px; padding: 10px 12px; }
+.eq-stats b { display: block; font-size: 1.35rem; color: var(--azul); }
+.eq-stats span { font-size: .76rem; color: var(--texto-sec); }
+
+.eq-anterior { margin-top: 28px; }
+.eq-anterior summary { cursor: pointer; font-size: .84rem; color: var(--texto-sec); }
+.eq-anterior .table-responsive { max-height: 420px; }
+
+@media (max-width: 1100px) {
+  .eq-layout { grid-template-columns: 1fr; }
+  .eq-side { position: static; display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); align-items: start; }
+}
+@media (max-width: 700px) {
+  /* En el celular: calendario → salidas de la semana → rotación */
+  .eq-layout { display: flex; flex-direction: column; align-items: stretch; }
+  .eq-side { display: contents; }
+  .eq-cal { order: 1; } .eq-main { order: 2; } .eq-side .eq-card { order: 3; }
+  .eq-stats { grid-template-columns: 1fr 1fr 1fr; }
+  #buscarEQ { width: 100% !important; }
+}
 </style>
 </head>
 <body>
@@ -757,23 +918,68 @@ input[id^="buscar"] {
         </div>
       </div>
 
-      <!-- ── SALIDAS DIRECTORES ── -->
+      <!-- ── SALIDAS DEL EQUIPO DE DIRECCIÓN TÉCNICA ── -->
       <div class="page" id="page-salidasDir">
         <div class="page-header">
           <h2><span class="mi me-2" aria-hidden="true">directions_walk</span>Salidas - Equipo de Dirección Técnica</h2>
           <div class="actions">
-            <input type="text" id="buscarSD" class="form-control form-control-sm" placeholder="Buscar..." style="width:200px" oninput="filtrarTabla('tbSD','buscarSD')">
-            <button class="btn btn-primary btn-sm" onclick="abrirModal('modalSD')"><span class="mi me-1" aria-hidden="true">add</span>Agregar</button>
+            <input type="text" id="buscarEQ" class="form-control form-control-sm" placeholder="Buscar destino, motivo o persona..." style="width:260px" oninput="eqRenderLista()">
+            <button class="btn btn-outline-secondary btn-sm" onclick="eqAbrirEquipo()"><span class="mi" aria-hidden="true">group</span>Equipo</button>
+            <button class="btn btn-outline-success btn-sm" onclick="eqExportarExcel()"><span class="mi" aria-hidden="true">table_view</span>Excel</button>
+            <button class="btn btn-primary btn-sm" onclick="eqNuevaSalida()"><span class="mi" aria-hidden="true">add</span>Nueva salida</button>
           </div>
         </div>
-        <div class="table-responsive">
-          <table class="table table-hover" id="tbSD">
-            <thead><tr>
-              <th>#</th><th>Fecha</th><th>Turno</th><th>Escuela</th><th>Director</th><th>Salidas - Equipo de Dirección Técnica</th><th>Acciones</th>
-            </tr></thead>
-            <tbody id="bodySD"></tbody>
-          </table>
+
+        <div id="eqAviso" class="alert alert-warning py-2" style="display:none"></div>
+
+        <div class="eq-layout">
+          <aside class="eq-side">
+            <div class="eq-cal" id="eqCal"></div>
+
+            <div class="eq-card">
+              <div class="eq-card-head">
+                <span><span class="mi" aria-hidden="true">balance</span> Rotación</span>
+                <select id="eqPeriodo" class="form-select form-select-sm" onchange="eqRenderRotacion()" title="Período que se cuenta">
+                  <option value="mes">Este mes</option>
+                  <option value="3m">Últimos 3 meses</option>
+                  <option value="anio" selected>Este año</option>
+                  <option value="todo">Todo</option>
+                </select>
+              </div>
+              <div class="eq-hint">De quien menos salió a quien más. Los primeros son los que siguen.</div>
+              <div id="eqRotacion"></div>
+            </div>
+          </aside>
+
+          <section class="eq-main">
+            <div class="eq-week-head">
+              <button class="eq-icon-btn" onclick="eqMoverSemana(-1)" title="Semana anterior" aria-label="Semana anterior"><span class="mi" aria-hidden="true">chevron_left</span></button>
+              <div class="eq-week-text">
+                <div class="eq-week-title" id="eqSemanaTitulo"></div>
+                <div class="eq-week-sub" id="eqSemanaSub"></div>
+              </div>
+              <button class="eq-icon-btn" onclick="eqMoverSemana(1)" title="Semana siguiente" aria-label="Semana siguiente"><span class="mi" aria-hidden="true">chevron_right</span></button>
+              <button class="btn btn-outline-secondary btn-sm ms-auto" onclick="eqIrHoy()">Hoy</button>
+            </div>
+            <div id="eqLista"></div>
+          </section>
         </div>
+
+        <details class="eq-anterior">
+          <summary>Registro anterior (tabla de Salidas de Directores)</summary>
+          <div class="d-flex justify-content-end gap-2 my-2">
+            <input type="text" id="buscarSD" class="form-control form-control-sm" placeholder="Buscar..." style="width:200px" oninput="filtrarTabla('tbSD','buscarSD')">
+            <button class="btn btn-outline-secondary btn-sm" onclick="abrirModal('modalSD')"><span class="mi" aria-hidden="true">add</span>Agregar</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover" id="tbSD">
+              <thead><tr>
+                <th>#</th><th>Fecha</th><th>Turno</th><th>Escuela</th><th>Director</th><th>Informa salida a</th><th>Acciones</th>
+              </tr></thead>
+              <tbody id="bodySD"></tbody>
+            </table>
+          </div>
+        </details>
       </div>
 
       <!-- ── CONFIGURACIÓN ── -->
@@ -1134,6 +1340,85 @@ input[id^="buscar"] {
       <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
       <button class="btn btn-primary btn-sm" onclick="guardarL()"><span class="mi me-1" aria-hidden="true">save</span>Guardar</button>
     </div>
+  </div></div>
+</div>
+
+<!-- MODAL SALIDA DEL EQUIPO -->
+<div class="modal fade" id="modalEQ" tabindex="-1">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="tituloModalEQ">Nueva salida</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="eq_id">
+      <div class="row g-3">
+        <div class="col-sm-4">
+          <label class="form-label" for="eq_fecha">Fecha</label>
+          <input type="date" class="form-control form-control-sm" id="eq_fecha" onchange="eqActualizarFormulario()">
+        </div>
+        <div class="col-sm-4">
+          <label class="form-label" for="eq_hasta">Hasta <span class="text-muted fw-normal">(sólo si dura varios días)</span></label>
+          <input type="date" class="form-control form-control-sm" id="eq_hasta" onchange="eqActualizarFormulario()">
+        </div>
+        <div class="col-sm-4">
+          <label class="form-label">Tipo</label>
+          <div class="eq-seg" id="eq_tipo" role="radiogroup">
+            <button type="button" data-v="Visita">Visita</button>
+            <button type="button" data-v="Evento">Evento</button>
+            <button type="button" data-v="Viaje">Viaje</button>
+            <button type="button" data-v="Otro">Otro</button>
+          </div>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="eq_destino">¿A dónde?</label>
+          <input type="text" class="form-control form-control-sm" id="eq_destino" list="eqListaDestinos" placeholder="Escuela, institución, evento o ciudad" oninput="eqActualizarFormulario()">
+          <datalist id="eqListaDestinos"></datalist>
+          <div class="eq-form-hint" id="eq_destinoInfo"></div>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="eq_motivo">¿De qué se trata?</label>
+          <textarea class="form-control form-control-sm" id="eq_motivo" rows="2" placeholder="Ej: visita de supervisión, acto de colación, capacitación..."></textarea>
+        </div>
+        <div class="col-12">
+          <div class="d-flex align-items-baseline justify-content-between flex-wrap gap-2">
+            <label class="form-label mb-1">¿Quiénes van? <span class="text-muted fw-normal" id="eq_selCount"></span></label>
+            <div class="eq-sugerencia" id="eq_sugerencia"></div>
+          </div>
+          <div class="eq-chips" id="eq_personas"></div>
+          <div class="eq-form-hint">Tocá para elegir. Lo habitual es una dupla. El número es cuántas veces salió en el período de la rotación.</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+      <button class="btn btn-primary btn-sm" id="eq_btnGuardar" onclick="eqGuardar()"><span class="mi" aria-hidden="true">save</span>Guardar</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- MODAL EQUIPO (compañeros con categoría territorial) -->
+<div class="modal fade" id="modalEQEquipo" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">Equipo territorial</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <div class="d-flex gap-2 mb-3">
+        <input type="text" class="form-control form-control-sm" id="eq_nuevaPersona" placeholder="Nombre y apellido" onkeydown="if(event.key==='Enter') eqAgregarPersona()">
+        <button class="btn btn-primary btn-sm" onclick="eqAgregarPersona()"><span class="mi" aria-hidden="true">person_add</span>Agregar</button>
+      </div>
+      <div class="eq-form-hint mb-2">Quien no está "en rotación" no aparece en las sugerencias (licencia, cambio de función, etc.). Sus salidas anteriores se conservan.</div>
+      <div id="eq_listaEquipo"></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button></div>
+  </div></div>
+</div>
+
+<!-- MODAL HISTORIAL DE UNA PERSONA -->
+<div class="modal fade" id="modalEQPersona" tabindex="-1">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="tituloModalEQPersona">Historial</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <div class="eq-stats" id="eq_personaStats"></div>
+      <div id="eq_personaLista"></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button></div>
   </div></div>
 </div>
 
@@ -1824,6 +2109,10 @@ async function iniciarRealtime() {
       () => recargarDebounced(seccion)
     );
   });
+  // Salidas del equipo
+  [EQ_T_PERSONAS, EQ_T_SALIDAS].forEach(t => canalRealtime.on(
+    'postgres_changes', { event: '*', schema: 'public', table: t }, () => eqCargarDebounced()
+  ));
   canalRealtime.subscribe(status => {
     if (status === 'SUBSCRIBED') console.log('Realtime conectado.');
   });
@@ -2047,6 +2336,7 @@ async function doLogin() {
   });
 
   // Cargar datos desde Supabase
+  eqCargar(); // salidas del equipo (tablas propias)
   cargarDesdeSupabase().then(() => {
     iniciarRealtime();
     actualizarEstadisticas();
@@ -2098,7 +2388,7 @@ function showPage(id, el) {
   if(id==='viajes') renderV();
   if(id==='expedientes') renderEX();
   if(id==='licencias') renderL();
-  if(id==='salidasDir') renderSD();
+  if(id==='salidasDir') { renderSD(); eqRender(); }
   if(id==='inicio') actualizarEstadisticas();
   if(id==='config') { renderUsers(); loadConfigDrive(); }
   if(id==='pdfResoluciones') {
@@ -2645,6 +2935,571 @@ function editarSD(id){
 }
 async function borrarSD(id){
   await borrarRegistro('salidasDir', id);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  SALIDAS DEL EQUIPO DE DIRECCIÓN TÉCNICA
+//  Tablas: equipo_personas, equipo_salidas (ver salidas_equipo.sql)
+//  · Calendario mensual (lunes a domingo) con puntos por día.
+//  · Semana elegida, con lo más reciente primero.
+//  · Rotación: quién salió menos en el período → sigue en la lista.
+//  · Dupla sugerida: el que menos salió + el compañero con quien
+//    menos veces fue (para rotar también las parejas).
+// ══════════════════════════════════════════════════════════════
+const EQ_T_PERSONAS = 'equipo_personas';
+const EQ_T_SALIDAS  = 'equipo_salidas';
+const EQ_TIPOS = ['Visita', 'Evento', 'Viaje', 'Otro'];
+
+const EQ = {
+  personas: [],          // {id, nombre, en_rotacion}
+  salidas: [],           // {id, fecha, fecha_hasta, tipo, destino, motivo, personas[], cargado_por, created_at}
+  cargado: false,
+  sel: null,             // día elegido 'YYYY-MM-DD'
+  mes: null,             // primer día del mes que muestra el calendario
+  plegado: false,
+  form: { tipo: 'Visita', personas: new Set() },
+  resaltar: null,        // id recién guardado
+  timer: null,
+};
+
+// ── Utilidades de fecha (siempre fecha local, sin horas) ──────
+function eqISO(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function eqDate(s) { const [y, m, d] = String(s).slice(0, 10).split('-').map(Number); return new Date(y, m - 1, d); }
+function eqHoy() { return eqISO(new Date()); }
+function eqSumar(s, dias) { const d = eqDate(s); d.setDate(d.getDate() + dias); return eqISO(d); }
+function eqLunes(s) { const d = eqDate(s); const dow = (d.getDay() + 6) % 7; d.setDate(d.getDate() - dow); return eqISO(d); }
+function eqDiasEntre(a, b) { return Math.round((eqDate(b) - eqDate(a)) / 864e5); }
+function eqFmt(s) { if (!s) return '—'; const [y, m, d] = s.slice(0, 10).split('-'); return `${d}/${m}/${y}`; }
+function eqFmtCorto(s) { const [, m, d] = s.slice(0, 10).split('-'); return `${d}/${m}`; }
+function eqLargo(s, opts) { return eqDate(s).toLocaleDateString('es-AR', opts); }
+function eqCap(t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
+function eqFin(s) { return s.fecha_hasta || s.fecha; }
+function eqEsc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function eqIniciales(nombre) { return String(nombre || '?').trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase(); }
+function eqPersona(id) { return EQ.personas.find(p => Number(p.id) === Number(id)); }
+function eqNombre(id) { const p = eqPersona(id); return p ? p.nombre : '(sin nombre)'; }
+function eqTipo(t) { return EQ_TIPOS.includes(t) ? t : 'Otro'; }
+
+// ── Carga desde Supabase ──────────────────────────────────────
+async function eqLeerTodo(tabla, orden, asc) {
+  const filas = [];
+  for (let desde = 0; ; desde += 1000) {
+    const { data, error } = await sb.from(tabla).select('*').order(orden, { ascending: asc }).range(desde, desde + 999);
+    if (error) throw error;
+    filas.push(...(data || []));
+    if (!data || data.length < 1000) break;
+  }
+  return filas;
+}
+
+async function eqCargar() {
+  try {
+    const [personas, salidas] = await Promise.all([
+      eqLeerTodo(EQ_T_PERSONAS, 'nombre', true),
+      eqLeerTodo(EQ_T_SALIDAS, 'fecha', false),
+    ]);
+    EQ.personas = personas;
+    EQ.salidas = salidas.map(s => Object.assign({}, s, {
+      fecha: String(s.fecha).slice(0, 10),
+      fecha_hasta: s.fecha_hasta ? String(s.fecha_hasta).slice(0, 10) : null,
+      personas: (s.personas || []).map(Number),
+    }));
+    EQ.cargado = true;
+    eqAviso('');
+  } catch (err) {
+    console.error('Salidas del equipo:', err);
+    const msg = String(err.message || err);
+    eqAviso(/does not exist|Could not find|schema cache|42P01|PGRST205/i.test(msg + (err.code || ''))
+      ? 'Faltan las tablas de salidas del equipo. Ejecutá salidas_equipo.sql en Supabase.'
+      : 'No se pudieron cargar las salidas del equipo: ' + msg);
+  }
+  eqRender();
+}
+function eqCargarDebounced() { clearTimeout(EQ.timer); EQ.timer = setTimeout(eqCargar, 300); }
+function eqAviso(txt) {
+  const el = document.getElementById('eqAviso');
+  if (!el) return;
+  el.textContent = txt;
+  el.style.display = txt ? '' : 'none';
+}
+
+// ── Conteos para la rotación ──────────────────────────────────
+function eqDesdePeriodo() {
+  const per = (document.getElementById('eqPeriodo') || {}).value || 'anio';
+  const hoy = new Date();
+  if (per === 'mes')  return eqISO(new Date(hoy.getFullYear(), hoy.getMonth(), 1));
+  if (per === '3m')   return eqSumar(eqHoy(), -90);
+  if (per === 'anio') return hoy.getFullYear() + '-01-01';
+  return '0000-01-01';
+}
+function eqEstadisticas() {
+  const desde = eqDesdePeriodo(), hoy = eqHoy();
+  const est = {};
+  EQ.personas.forEach(p => { est[p.id] = { n: 0, ultima: null, proxima: null }; });
+  EQ.salidas.forEach(s => s.personas.forEach(pid => {
+    const e = est[pid]; if (!e) return;
+    if (s.fecha >= desde) e.n++;
+    if (s.fecha <= hoy) { if (!e.ultima || eqFin(s) > e.ultima) e.ultima = eqFin(s) > hoy ? hoy : eqFin(s); }
+    else if (!e.proxima || s.fecha < e.proxima) e.proxima = s.fecha;
+  }));
+  return est;
+}
+// De quién "le toca" primero: menos salidas, después el que hace más que no sale
+function eqOrdenRotacion(est) {
+  return EQ.personas.slice().sort((a, b) =>
+    (b.en_rotacion !== false) - (a.en_rotacion !== false) ||
+    est[a.id].n - est[b.id].n ||
+    (est[a.id].ultima || '') .localeCompare(est[b.id].ultima || '') ||
+    a.nombre.localeCompare(b.nombre));
+}
+function eqVecesJuntos(a, b) { return EQ.salidas.filter(s => s.personas.includes(Number(a)) && s.personas.includes(Number(b))).length; }
+// Personas que ya tienen una salida que se superpone con [desde, hasta]
+function eqOcupados(desde, hasta, exceptoId) {
+  const r = new Set();
+  if (!desde) return r;
+  hasta = hasta || desde;
+  EQ.salidas.forEach(s => {
+    if (exceptoId && Number(s.id) === Number(exceptoId)) return;
+    if (s.fecha <= hasta && eqFin(s) >= desde) s.personas.forEach(pid => r.add(pid));
+  });
+  return r;
+}
+function eqSugerir(desde, hasta, exceptoId, elegidos) {
+  const est = eqEstadisticas();
+  const ocup = eqOcupados(desde, hasta, exceptoId);
+  const libres = eqOrdenRotacion(est).filter(p => p.en_rotacion !== false && !ocup.has(Number(p.id)));
+  const ya = [...(elegidos || [])].map(Number);
+  if (ya.length === 1) {
+    const a = ya[0];
+    const comp = libres.filter(p => Number(p.id) !== a).sort((x, y) =>
+      est[x.id].n - est[y.id].n || eqVecesJuntos(a, x.id) - eqVecesJuntos(a, y.id) ||
+      (est[x.id].ultima || '').localeCompare(est[y.id].ultima || ''))[0];
+    return comp ? [a, Number(comp.id)] : [];
+  }
+  if (!libres.length) return [];
+  const a = Number(libres[0].id);
+  const comp = libres.slice(1).sort((x, y) =>
+    est[x.id].n - est[y.id].n || eqVecesJuntos(a, x.id) - eqVecesJuntos(a, y.id) ||
+    (est[x.id].ultima || '').localeCompare(est[y.id].ultima || ''))[0];
+  return comp ? [a, Number(comp.id)] : [a];
+}
+function eqHace(ultima, proxima) {
+  if (!ultima) return proxima ? 'programada ' + eqFmtCorto(proxima) : 'sin salidas';
+  const d = eqDiasEntre(ultima, eqHoy());
+  return d <= 0 ? 'hoy' : d === 1 ? 'ayer' : `hace ${d} días`;
+}
+
+// ── Render general ────────────────────────────────────────────
+function eqRender() {
+  if (!document.getElementById('eqCal')) return;
+  if (!EQ.sel) EQ.sel = eqHoy();
+  if (!EQ.mes) EQ.mes = EQ.sel.slice(0, 8) + '01';
+  eqRenderCal();
+  eqRenderRotacion();
+  eqRenderLista();
+}
+
+// ── Calendario ────────────────────────────────────────────────
+function eqRenderCal() {
+  const cont = document.getElementById('eqCal');
+  const hoy = eqHoy();
+  const semSel = eqLunes(EQ.sel);
+  const porDia = {};
+  EQ.salidas.forEach(s => {
+    for (let d = s.fecha, i = 0; d <= eqFin(s) && i < 60; d = eqSumar(d, 1), i++) (porDia[d] = porDia[d] || []).push(eqTipo(s.tipo));
+  });
+  const mesD = eqDate(EQ.mes);
+  let dia = eqLunes(EQ.mes);
+  let filas = '';
+  for (let w = 0; w < 6; w++) {
+    const lunes = dia;
+    let celdas = '';
+    for (let i = 0; i < 7; i++) {
+      const dd = eqDate(dia);
+      const cls = ['cal-dia'];
+      if (dd.getMonth() !== mesD.getMonth()) cls.push('fuera');
+      if (dia === hoy) cls.push('hoy');
+      if (dia === EQ.sel) cls.push('elegido');
+      const tipos = porDia[dia] || [];
+      const puntos = tipos.slice(0, 3).map(t => `<i class="t-${t}"></i>`).join('');
+      const titulo = eqCap(eqLargo(dia, { weekday: 'long', day: 'numeric', month: 'long' })) + (tipos.length ? ` · ${tipos.length} salida${tipos.length > 1 ? 's' : ''}` : '');
+      celdas += `<button type="button" class="${cls.join(' ')}" onclick="eqElegirDia('${dia}')" title="${eqEsc(titulo)}"><span class="num">${dd.getDate()}</span>${puntos ? `<span class="puntos">${puntos}</span>` : ''}</button>`;
+      dia = eqSumar(dia, 1);
+    }
+    filas += `<div class="cal-semana${lunes === semSel ? ' sel' : ''}">${celdas}</div>`;
+    if (w >= 4 && eqDate(dia).getMonth() !== mesD.getMonth()) break;
+  }
+  cont.classList.toggle('plegado', EQ.plegado);
+  cont.innerHTML = `
+    <div class="cal-top">
+      <span class="cal-top-fecha">${eqEsc(eqLargo(EQ.sel, { weekday: 'long', day: 'numeric', month: 'long' }))}</span>
+      <button type="button" class="cal-btn borde" onclick="eqPlegar()" title="${EQ.plegado ? 'Mostrar' : 'Ocultar'} calendario" aria-label="Mostrar u ocultar calendario"><span class="mi" aria-hidden="true">${EQ.plegado ? 'expand_more' : 'expand_less'}</span></button>
+    </div>
+    <div class="cal-cuerpo">
+      <div class="cal-mes">
+        <span class="cal-mes-nombre">${eqEsc(eqLargo(EQ.mes, { month: 'long', year: 'numeric' }))}</span>
+        <span class="cal-flechas">
+          <button type="button" class="cal-btn" onclick="eqMoverMes(-1)" title="Mes anterior" aria-label="Mes anterior"><span class="mi" aria-hidden="true">arrow_drop_up</span></button>
+          <button type="button" class="cal-btn" onclick="eqMoverMes(1)" title="Mes siguiente" aria-label="Mes siguiente"><span class="mi" aria-hidden="true">arrow_drop_down</span></button>
+        </span>
+      </div>
+      <div class="cal-dias"><span>LU</span><span>MA</span><span>MI</span><span>JU</span><span>VI</span><span>SA</span><span>DO</span></div>
+      ${filas}
+      <div class="cal-ref">${EQ_TIPOS.map(t => `<span><i class="t-${t}"></i>${t}</span>`).join('')}</div>
+    </div>`;
+}
+function eqElegirDia(dia) {
+  EQ.sel = dia;
+  EQ.mes = dia.slice(0, 8) + '01';
+  const b = document.getElementById('buscarEQ'); if (b) b.value = '';
+  eqRenderCal(); eqRenderLista();
+  const g = document.getElementById('eqDia-' + dia);
+  if (g) g.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function eqMoverMes(n) { const d = eqDate(EQ.mes); d.setMonth(d.getMonth() + n); EQ.mes = eqISO(d); eqRenderCal(); }
+function eqMoverSemana(n) { eqElegirDia(eqSumar(EQ.sel, 7 * n)); }
+function eqIrHoy() { eqElegirDia(eqHoy()); }
+function eqPlegar() { EQ.plegado = !EQ.plegado; eqRenderCal(); }
+
+// ── Panel de rotación ─────────────────────────────────────────
+function eqRenderRotacion() {
+  const cont = document.getElementById('eqRotacion');
+  if (!cont) return;
+  if (!EQ.personas.length) {
+    cont.innerHTML = `<div class="eq-hint">Todavía no hay compañeros cargados. Usá el botón <b>Equipo</b>.</div>`;
+    return;
+  }
+  const est = eqEstadisticas();
+  const orden = eqOrdenRotacion(est);
+  const max = Math.max(1, ...orden.map(p => est[p.id].n));
+  const siguen = new Set(eqSugerir(eqHoy(), null, null, []));
+  cont.innerHTML = orden.map(p => {
+    const e = est[p.id];
+    const enRot = p.en_rotacion !== false;
+    const sig = enRot && siguen.has(Number(p.id));
+    return `<div class="eq-rot${sig ? ' siguen' : ''}${enRot ? '' : ' fuera-rot'}" onclick="eqVerPersona(${Number(p.id)})" title="Ver salidas de ${eqEsc(p.nombre)}">
+      <div class="nom"><span>${eqEsc(p.nombre)}</span>${sig ? '<em class="pill-sigue">Sigue</em>' : ''}</div>
+      <div class="cant">${e.n}</div>
+      <div class="barra"><i style="width:${Math.round(e.n / max * 100)}%"></i></div>
+      <div class="cuando">${enRot ? eqHace(e.ultima, e.proxima) : 'fuera de rotación'}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── Lista de la semana (o resultados de búsqueda) ─────────────
+function eqTarjeta(s) {
+  const t = eqTipo(s.tipo);
+  const dias = s.fecha_hasta ? eqDiasEntre(s.fecha, s.fecha_hasta) + 1 : 1;
+  const rango = dias > 1 ? `${eqFmtCorto(s.fecha)} al ${eqFmtCorto(s.fecha_hasta)} · ${dias} días` : '';
+  const quienes = s.personas.map(pid => `<span class="eq-quien"><span class="eq-ini">${eqEsc(eqIniciales(eqNombre(pid)))}</span>${eqEsc(eqNombre(pid))}</span>`).join('')
+    || '<span class="eq-rango">Sin compañeros asignados</span>';
+  return `<div class="eq-item t-${t}${Number(s.id) === Number(EQ.resaltar) ? ' nuevo' : ''}" id="eqItem-${Number(s.id)}">
+    <div class="eq-item-main">
+      <div class="eq-item-top"><span class="eq-tipo">${t}</span>${rango ? `<span class="eq-rango">${rango}</span>` : ''}</div>
+      <div class="eq-destino">${eqEsc(s.destino)}</div>
+      ${s.motivo ? `<div class="eq-motivo">${eqEsc(s.motivo)}</div>` : ''}
+      <div class="eq-quienes">${quienes}</div>
+    </div>
+    <div class="eq-item-acc">
+      <button class="btn-accion edit" onclick="eqEditar(${Number(s.id)})" title="Modificar" aria-label="Modificar"><span class="mi" aria-hidden="true">edit</span></button>
+      <button class="btn-accion del" onclick="confirmarBorrar(()=>eqBorrar(${Number(s.id)}))" title="Borrar" aria-label="Borrar"><span class="mi" aria-hidden="true">delete</span></button>
+    </div>
+  </div>`;
+}
+function eqOrdenRecientes(a, b) { return b.fecha.localeCompare(a.fecha) || Number(b.id) - Number(a.id); }
+
+function eqRenderLista() {
+  const cont = document.getElementById('eqLista');
+  if (!cont) return;
+  const tit = document.getElementById('eqSemanaTitulo'), sub = document.getElementById('eqSemanaSub');
+  const q = ((document.getElementById('buscarEQ') || {}).value || '').trim().toLowerCase();
+
+  if (q) {
+    const res = EQ.salidas.filter(s =>
+      [s.destino, s.motivo, s.tipo, s.personas.map(eqNombre).join(' ')].join(' ').toLowerCase().includes(q)
+    ).sort(eqOrdenRecientes);
+    tit.textContent = `Búsqueda: "${q}"`;
+    sub.textContent = `${res.length} salida${res.length === 1 ? '' : 's'} encontrada${res.length === 1 ? '' : 's'}, de la más reciente a la más antigua`;
+    cont.innerHTML = res.length ? res.map(s =>
+      `<div class="eq-dia-head">${eqEsc(eqCap(eqLargo(s.fecha, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })))}</div>${eqTarjeta(s)}`).join('')
+      : `<div class="eq-vacio"><span class="mi" aria-hidden="true">search_off</span>No hay salidas que coincidan.</div>`;
+    return;
+  }
+
+  const lun = eqLunes(EQ.sel), dom = eqSumar(lun, 6), hoy = eqHoy();
+  const enSemana = EQ.salidas.filter(s => s.fecha <= dom && eqFin(s) >= lun).sort(eqOrdenRecientes);
+  const mismoMes = lun.slice(5, 7) === dom.slice(5, 7);
+  tit.textContent = 'Semana del ' + (mismoMes
+    ? `${eqDate(lun).getDate()} al ${eqLargo(dom, { day: 'numeric', month: 'long' })}`
+    : `${eqLargo(lun, { day: 'numeric', month: 'long' })} al ${eqLargo(dom, { day: 'numeric', month: 'long' })}`);
+  const gente = new Set(); enSemana.forEach(s => s.personas.forEach(p => gente.add(p)));
+  sub.textContent = (lun === eqLunes(hoy) ? 'Esta semana · ' : '') +
+    (enSemana.length ? `${enSemana.length} salida${enSemana.length > 1 ? 's' : ''} · ${gente.size} compañero${gente.size === 1 ? '' : 's'}` : 'Sin salidas cargadas');
+
+  if (!EQ.cargado && !enSemana.length) { cont.innerHTML = `<div class="eq-vacio">Cargando salidas…</div>`; return; }
+  if (!enSemana.length) {
+    cont.innerHTML = `<div class="eq-vacio"><span class="mi" aria-hidden="true">event_available</span>No hay salidas cargadas en esta semana.<br>
+      <button class="btn btn-primary btn-sm mt-3" onclick="eqNuevaSalida('${EQ.sel}')"><span class="mi" aria-hidden="true">add</span>Cargar salida</button></div>`;
+    return;
+  }
+  // Agrupar por día de inicio (los viajes que empezaron antes aparecen el lunes)
+  const grupos = new Map();
+  enSemana.forEach(s => { const k = s.fecha < lun ? lun : s.fecha; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(s); });
+  cont.innerHTML = [...grupos.entries()].sort((a, b) => b[0].localeCompare(a[0])).map(([dia, lista]) => `
+    <div class="eq-dia-grupo" id="eqDia-${dia}">
+      <div class="eq-dia-head">${eqEsc(eqCap(eqLargo(dia, { weekday: 'long', day: 'numeric', month: 'long' })))}
+        ${dia === hoy ? '<span class="tag-hoy">Hoy</span>' : ''}
+        <button class="eq-add-dia" onclick="eqNuevaSalida('${dia}')"><span class="mi" aria-hidden="true">add</span>Agregar</button>
+      </div>
+      ${lista.map(eqTarjeta).join('')}
+    </div>`).join('');
+}
+
+// ── Formulario de salida ──────────────────────────────────────
+function eqSetTipo(t) {
+  EQ.form.tipo = eqTipo(t);
+  document.querySelectorAll('#eq_tipo button').forEach(b => {
+    const on = b.dataset.v === EQ.form.tipo;
+    b.classList.toggle('on', on); b.setAttribute('aria-checked', on);
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('#eq_tipo button'); if (b) eqSetTipo(b.dataset.v);
+  const c = e.target.closest('#eq_personas .eq-chip'); if (c) eqTogglePersona(Number(c.dataset.id));
+});
+
+function eqLlenarDestinos() {
+  const dl = document.getElementById('eqListaDestinos');
+  const set = new Set(EQ.salidas.map(s => (s.destino || '').trim()).filter(Boolean));
+  document.querySelectorAll('#listProcedencia option').forEach(o => set.add(o.value.trim()));
+  dl.innerHTML = [...set].sort((a, b) => a.localeCompare(b)).map(d => `<option value="${eqEsc(d)}">`).join('');
+}
+
+function eqNuevaSalida(fecha) {
+  if (!EQ.cargado) { mostrarToast('Todavía se están cargando las salidas del equipo', 'warning'); return; }
+  document.getElementById('tituloModalEQ').textContent = 'Nueva salida';
+  document.getElementById('eq_id').value = '';
+  document.getElementById('eq_fecha').value = fecha || (EQ.sel && EQ.sel !== eqHoy() ? EQ.sel : eqHoy());
+  document.getElementById('eq_hasta').value = '';
+  document.getElementById('eq_destino').value = '';
+  document.getElementById('eq_motivo').value = '';
+  EQ.form.personas = new Set();
+  eqSetTipo('Visita');
+  eqLlenarDestinos();
+  eqActualizarFormulario();
+  abrirModal('modalEQ');
+  setTimeout(() => document.getElementById('eq_destino').focus(), 300);
+}
+
+function eqEditar(id) {
+  const s = EQ.salidas.find(x => Number(x.id) === Number(id));
+  if (!s) return;
+  document.getElementById('tituloModalEQ').textContent = 'Modificar salida';
+  document.getElementById('eq_id').value = s.id;
+  document.getElementById('eq_fecha').value = s.fecha;
+  document.getElementById('eq_hasta').value = s.fecha_hasta || '';
+  document.getElementById('eq_destino').value = s.destino || '';
+  document.getElementById('eq_motivo').value = s.motivo || '';
+  EQ.form.personas = new Set(s.personas.map(Number));
+  eqSetTipo(s.tipo);
+  eqLlenarDestinos();
+  eqActualizarFormulario();
+  abrirModal('modalEQ');
+}
+
+function eqTogglePersona(id) {
+  if (EQ.form.personas.has(id)) EQ.form.personas.delete(id); else EQ.form.personas.add(id);
+  eqActualizarFormulario();
+}
+function eqUsarSugerencia(ids) { ids.forEach(id => EQ.form.personas.add(Number(id))); eqActualizarFormulario(); }
+
+function eqActualizarFormulario() {
+  const id = document.getElementById('eq_id').value || null;
+  const fecha = document.getElementById('eq_fecha').value;
+  let hasta = document.getElementById('eq_hasta').value;
+  if (hasta && fecha && hasta <= fecha) hasta = '';
+  const est = eqEstadisticas();
+  const ocup = eqOcupados(fecha, hasta, id);
+  const sug = EQ.form.personas.size >= 2 ? [] : eqSugerir(fecha, hasta, id, EQ.form.personas);
+  const sugNuevos = sug.filter(x => !EQ.form.personas.has(x));
+
+  // Compañeros: orden fijo de rotación (no se reacomodan al tocar)
+  const visibles = eqOrdenRotacion(est).filter(p => p.en_rotacion !== false || EQ.form.personas.has(Number(p.id)));
+  document.getElementById('eq_personas').innerHTML = visibles.map(p => {
+    const pid = Number(p.id), e = est[p.id];
+    const cls = ['eq-chip'];
+    if (EQ.form.personas.has(pid)) cls.push('on');
+    if (ocup.has(pid)) cls.push('ocupado');
+    if (sugNuevos.includes(pid)) cls.push('sugerido');
+    const detalle = ocup.has(pid) ? 'ya tiene otra salida ese día' : eqHace(e.ultima, e.proxima);
+    return `<button type="button" class="${cls.join(' ')}" data-id="${pid}" aria-pressed="${EQ.form.personas.has(pid)}">
+      <span class="eq-ini">${eqEsc(eqIniciales(p.nombre))}</span>
+      <span>${eqEsc(p.nombre)}<small>${eqEsc(detalle)}</small></span>
+      <span class="n" title="Salidas en el período">${e.n}</span></button>`;
+  }).join('') || '<div class="eq-form-hint">No hay compañeros en rotación. Agregalos con el botón Equipo.</div>';
+
+  const n = EQ.form.personas.size;
+  document.getElementById('eq_selCount').textContent = n ? `· ${n} elegido${n > 1 ? 's' : ''}` : '';
+
+  const sg = document.getElementById('eq_sugerencia');
+  if (sugNuevos.length && n < 2) {
+    const nombres = sugNuevos.map(eqNombre).join(' y ');
+    sg.innerHTML = `<span class="mi" aria-hidden="true">tips_and_updates</span><span>${n ? 'Compañero sugerido' : 'Dupla sugerida'}: <b>${eqEsc(nombres)}</b></span>
+      <button type="button" onclick="eqUsarSugerencia([${sugNuevos.join(',')}])">Usar</button>`;
+  } else sg.innerHTML = '';
+
+  // Última visita al mismo destino
+  const dest = document.getElementById('eq_destino').value.trim().toLowerCase();
+  const info = document.getElementById('eq_destinoInfo');
+  info.classList.remove('aviso');
+  if (dest) {
+    const prev = EQ.salidas.filter(s => Number(s.id) !== Number(id) && (s.destino || '').trim().toLowerCase() === dest).sort(eqOrdenRecientes);
+    if (prev.length) {
+      const u = prev[0];
+      const dias = fecha ? eqDiasEntre(u.fecha, fecha) : null;
+      info.textContent = `Última vez: ${eqFmt(u.fecha)} (${u.personas.map(eqNombre).join(' y ') || 'sin compañeros'}) · ${prev.length} visita${prev.length > 1 ? 's' : ''} en total.`;
+      if (dias !== null && Math.abs(dias) < 14) info.classList.add('aviso');
+    } else info.textContent = 'Primera salida a este destino.';
+  } else info.textContent = '';
+}
+
+async function eqGuardar() {
+  const id = document.getElementById('eq_id').value || null;
+  const fecha = document.getElementById('eq_fecha').value;
+  let hasta = document.getElementById('eq_hasta').value || null;
+  const destino = document.getElementById('eq_destino').value.trim();
+  const motivo = document.getElementById('eq_motivo').value.trim();
+  const personas = [...EQ.form.personas];
+  if (!fecha) { mostrarToast('Indicá la fecha de la salida', 'warning'); return; }
+  if (!destino) { mostrarToast('Indicá a dónde es la salida', 'warning'); return; }
+  if (!personas.length) { mostrarToast('Elegí al menos un compañero', 'warning'); return; }
+  if (hasta && hasta < fecha) { mostrarToast('La fecha "hasta" no puede ser anterior a la de salida', 'warning'); return; }
+  if (hasta === fecha) hasta = null;
+  const ocup = eqOcupados(fecha, hasta, id);
+  const choque = personas.filter(p => ocup.has(p));
+  if (choque.length && !confirm(`${choque.map(eqNombre).join(' y ')} ya ${choque.length > 1 ? 'tienen' : 'tiene'} otra salida en esa fecha.\n\n¿Guardar igual?`)) return;
+
+  const fila = { fecha, fecha_hasta: hasta, tipo: EQ.form.tipo, destino, motivo: motivo || null, personas };
+  const btn = document.getElementById('eq_btnGuardar');
+  btn.disabled = true;
+  try {
+    let res;
+    if (id) res = await sb.from(EQ_T_SALIDAS).update(fila).eq('id', id).select().single();
+    else    res = await sb.from(EQ_T_SALIDAS).insert(Object.assign({ cargado_por: currentUser ? currentUser.user : null }, fila)).select().single();
+    if (res.error) throw res.error;
+    EQ.resaltar = res.data && res.data.id;
+    EQ.sel = fecha; EQ.mes = fecha.slice(0, 8) + '01';
+    const b = document.getElementById('buscarEQ'); if (b) b.value = '';
+    cerrarModal('modalEQ');
+    mostrarToast(id ? 'Salida modificada' : 'Salida guardada');
+    await eqCargar();
+    const el = document.getElementById('eqItem-' + EQ.resaltar);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => { EQ.resaltar = null; document.querySelectorAll('.eq-item.nuevo').forEach(x => x.classList.remove('nuevo')); }, 2500);
+  } catch (err) {
+    console.error(err);
+    mostrarToast('No se pudo guardar: ' + (err.message || err), 'danger');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function eqBorrar(id) {
+  const { error } = await sb.from(EQ_T_SALIDAS).delete().eq('id', id);
+  if (error) { mostrarToast('No se pudo borrar: ' + error.message, 'danger'); return; }
+  mostrarToast('Salida borrada');
+  await eqCargar();
+}
+
+// ── Equipo ────────────────────────────────────────────────────
+function eqAbrirEquipo() { eqRenderEquipo(); abrirModal('modalEQEquipo'); }
+function eqRenderEquipo() {
+  const total = {};
+  EQ.salidas.forEach(s => s.personas.forEach(p => { total[p] = (total[p] || 0) + 1; }));
+  document.getElementById('eq_listaEquipo').innerHTML = EQ.personas.map(p => {
+    const pid = Number(p.id), n = total[pid] || 0;
+    return `<div class="eq-persona-row">
+      <input type="text" class="form-control form-control-sm" value="${eqEsc(p.nombre)}" onchange="eqRenombrar(${pid}, this.value)" aria-label="Nombre">
+      <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="eqRot${pid}" ${p.en_rotacion !== false ? 'checked' : ''} onchange="eqCambiarRotacion(${pid}, this.checked)"><label class="form-check-label" for="eqRot${pid}">En rotación</label></div>
+      <span class="cnt">${n} salida${n === 1 ? '' : 's'}</span>
+      ${n ? `<span style="width:30px"></span>` : `<button class="btn-accion del" onclick="eqBorrarPersona(${pid})" title="Quitar" aria-label="Quitar"><span class="mi" aria-hidden="true">delete</span></button>`}
+    </div>`;
+  }).join('') || '<div class="eq-form-hint">Todavía no hay compañeros cargados.</div>';
+}
+async function eqPersonaOp(promesa, okMsg) {
+  const { error } = await promesa;
+  if (error) {
+    mostrarToast(/duplicate|23505/i.test(error.message + error.code) ? 'Ya hay alguien con ese nombre' : 'Error: ' + error.message, 'danger');
+    return false;
+  }
+  if (okMsg) mostrarToast(okMsg);
+  await eqCargar(); eqRenderEquipo();
+  return true;
+}
+async function eqAgregarPersona() {
+  const inp = document.getElementById('eq_nuevaPersona');
+  const nombre = inp.value.trim().replace(/\s+/g, ' ');
+  if (!nombre) return;
+  if (await eqPersonaOp(sb.from(EQ_T_PERSONAS).insert({ nombre }), 'Compañero agregado')) { inp.value = ''; inp.focus(); }
+}
+async function eqRenombrar(id, nombre) {
+  nombre = String(nombre || '').trim().replace(/\s+/g, ' ');
+  if (!nombre) { eqRenderEquipo(); return; }
+  await eqPersonaOp(sb.from(EQ_T_PERSONAS).update({ nombre }).eq('id', id), 'Nombre actualizado');
+}
+async function eqCambiarRotacion(id, en) { await eqPersonaOp(sb.from(EQ_T_PERSONAS).update({ en_rotacion: en }).eq('id', id)); }
+async function eqBorrarPersona(id) {
+  if (EQ.salidas.some(s => s.personas.includes(Number(id)))) { mostrarToast('Tiene salidas cargadas: sacala de la rotación en vez de borrarla', 'warning'); return; }
+  if (!confirm(`¿Quitar a ${eqNombre(id)} del equipo?`)) return;
+  await eqPersonaOp(sb.from(EQ_T_PERSONAS).delete().eq('id', id), 'Compañero quitado');
+}
+
+// ── Historial de una persona ──────────────────────────────────
+function eqVerPersona(id) {
+  const p = eqPersona(id); if (!p) return;
+  const lista = EQ.salidas.filter(s => s.personas.includes(Number(id))).sort(eqOrdenRecientes);
+  const est = eqEstadisticas()[id];
+  const anio = new Date().getFullYear() + '';
+  document.getElementById('tituloModalEQPersona').textContent = p.nombre;
+  document.getElementById('eq_personaStats').innerHTML = `
+    <div><b>${lista.length}</b><span>salidas en total</span></div>
+    <div><b>${lista.filter(s => s.fecha.startsWith(anio)).length}</b><span>en ${anio}</span></div>
+    <div><b>${est && est.ultima ? eqFmtCorto(est.ultima) : '—'}</b><span>última salida</span></div>`;
+  document.getElementById('eq_personaLista').innerHTML = lista.length ? `
+    <div class="table-responsive" style="max-height:50vh"><table class="table table-hover">
+      <thead><tr><th>Fecha</th><th>Tipo</th><th>Destino</th><th>Con</th><th>De qué se trata</th></tr></thead>
+      <tbody>${lista.map(s => `<tr>
+        <td class="nw">${eqFmt(s.fecha)}${s.fecha_hasta ? ' al ' + eqFmtCorto(s.fecha_hasta) : ''}</td>
+        <td class="nw">${eqTipo(s.tipo)}</td><td>${eqEsc(s.destino)}</td>
+        <td>${eqEsc(s.personas.filter(x => x !== Number(id)).map(eqNombre).join(', ') || 'Sola/o')}</td>
+        <td>${eqEsc(s.motivo || '')}</td></tr>`).join('')}</tbody>
+    </table></div>` : '<div class="eq-vacio">Todavía no tiene salidas cargadas.</div>';
+  abrirModal('modalEQPersona');
+}
+
+// ── Excel ─────────────────────────────────────────────────────
+function eqExportarExcel() {
+  if (typeof XLSX === 'undefined') { mostrarToast('No se pudo cargar la librería de Excel. Revisá la conexión.', 'danger'); return; }
+  if (!EQ.salidas.length) { mostrarToast('No hay salidas para exportar', 'warning'); return; }
+  const filas = EQ.salidas.slice().sort(eqOrdenRecientes).map(s => ({
+    'Fecha': eqFmt(s.fecha), 'Hasta': s.fecha_hasta ? eqFmt(s.fecha_hasta) : '', 'Tipo': eqTipo(s.tipo),
+    'Destino': s.destino, 'De qué se trata': s.motivo || '', 'Quiénes': s.personas.map(eqNombre).join(' y '),
+    'Cargado por': s.cargado_por || '',
+  }));
+  const est = eqEstadisticas();
+  const resumen = eqOrdenRotacion(est).map(p => ({
+    'Compañero': p.nombre, 'Salidas (período)': est[p.id].n,
+    'Salidas (total)': EQ.salidas.filter(s => s.personas.includes(Number(p.id))).length,
+    'Última salida': est[p.id].ultima ? eqFmt(est[p.id].ultima) : '', 'En rotación': p.en_rotacion !== false ? 'Sí' : 'No',
+  }));
+  const wb = XLSX.utils.book_new();
+  const h1 = XLSX.utils.json_to_sheet(filas);
+  h1['!cols'] = [{ wch: 11 }, { wch: 11 }, { wch: 8 }, { wch: 45 }, { wch: 45 }, { wch: 40 }, { wch: 14 }];
+  XLSX.utils.book_append_sheet(wb, h1, 'Salidas');
+  const h2 = XLSX.utils.json_to_sheet(resumen);
+  h2['!cols'] = [{ wch: 25 }, { wch: 17 }, { wch: 15 }, { wch: 14 }, { wch: 12 }];
+  XLSX.utils.book_append_sheet(wb, h2, 'Rotación');
+  XLSX.writeFile(wb, `Salidas_Equipo_${eqHoy()}.xlsx`);
 }
 
 // ══════════════════════════════════════════════════
