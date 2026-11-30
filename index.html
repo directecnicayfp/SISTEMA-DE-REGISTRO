@@ -308,6 +308,13 @@ input[id^="buscar"] {
   background: var(--superficie); border: 1px solid var(--borde);
   border-left: 4px solid var(--c, var(--azul-med)); border-radius: 10px; padding: 16px 18px;
 }
+.card-stat { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; transition: box-shadow .12s, border-color .12s; }
+.card-stat:hover { box-shadow: 0 4px 14px rgba(15, 23, 42, .07); border-color: var(--borde-fuerte); border-left-color: var(--c, var(--azul-med)); }
+.card-stat > .mi {
+  font-size: 1.6rem; width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; vertical-align: 0;
+  color: var(--c, var(--azul-med)); background: color-mix(in srgb, var(--c, var(--azul-med)) 12%, white);
+}
 .card-stat .num { font-size: 1.9rem; font-weight: 700; color: var(--azul); line-height: 1.1; font-variant-numeric: tabular-nums; }
 .card-stat .lbl { font-size: .8rem; color: var(--texto-sec); margin-top: 2px; }
 .card-nav {
@@ -557,6 +564,99 @@ input[id^="buscar"] {
   .eq-stats { grid-template-columns: 1fr 1fr 1fr; }
   #buscarEQ { width: 100% !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   ARCHIVO DE NOTAS (años anteriores)
+   ═══════════════════════════════════════════════════════════════ */
+.ar-seg { min-width: 160px; }
+.ar-seg button { padding: 0 12px; }
+.ar-cierre {
+  display: flex; align-items: center; gap: 12px; background: var(--superficie); border: 1px solid var(--borde);
+  border-radius: 10px; padding: 12px 16px; margin-bottom: 14px;
+}
+.ar-cierre > .mi { font-size: 1.6rem; color: var(--azul-med); }
+.ar-cierre b { color: var(--azul); }
+.ar-cierre-txt { font-size: .82rem; color: var(--texto-sec); }
+.ar-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .86rem; color: var(--texto-sec); margin: 0 2px 10px; }
+.ar-info b { color: var(--azul); }
+.ar-info .ar-solo-lectura { background: var(--fondo); border: 1px solid var(--borde); border-radius: 999px; padding: 1px 10px; font-size: .74rem; display: inline-flex; align-items: center; gap: 4px; }
+.ar-info .ar-devolver { margin-left: auto; background: none; border: none; color: var(--texto-sec); font-size: .78rem; text-decoration: underline; cursor: pointer; }
+.ar-info .ar-devolver:hover { color: #b91c1c; }
+#tbArch thead th:last-child, #tbArch tbody td:last-child { position: static; box-shadow: none; }
+.ar-aviso {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: #fffaeb; border: 1px solid #fde7a7;
+  color: #78350f; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: .86rem;
+}
+.ar-aviso .mi { font-size: 1.4rem; color: var(--acento); }
+.ar-aviso span.txt { flex: 1; min-width: 220px; }
+.ar-resumen { padding-left: 18px; margin-bottom: 12px; font-size: .9rem; }
+.ar-resumen li { margin-bottom: 4px; }
+
+/* ═══════════════════════════════════════════════════════════════
+   ACTAS DE DETyFP
+   ═══════════════════════════════════════════════════════════════ */
+.ac-todos { display: inline-flex; align-items: center; gap: 5px; font-size: .8rem; color: var(--texto-sec); white-space: nowrap; cursor: pointer; }
+.ac-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; align-items: start; }
+.ac-libros {
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; padding: 10px;
+  position: sticky; top: calc(var(--header-h) + 16px); max-height: calc(100vh - var(--header-h) - 40px); overflow-y: auto;
+}
+.ac-libros-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 10px; font-weight: 700; color: var(--azul); }
+.ac-libro {
+  display: block; width: 100%; text-align: left; background: none; border: 1px solid transparent; border-radius: 10px;
+  padding: 9px 10px; margin-bottom: 4px; cursor: pointer; color: var(--texto);
+}
+.ac-libro:hover { background: var(--fondo); }
+.ac-libro.on { background: var(--azul-claro); border-color: #c9daf3; }
+.ac-libro-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ac-num { font-weight: 700; color: var(--azul); }
+.ac-cnt { font-size: .72rem; color: var(--texto-sec); white-space: nowrap; }
+.ac-libro-nom { font-size: .8rem; color: #475569; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-prog { height: 5px; background: #e9eef5; border-radius: 5px; overflow: hidden; margin: 7px 0 3px; }
+.ac-prog i { display: block; height: 100%; background: var(--azul-med); border-radius: 5px; }
+.ac-prog.casi i { background: var(--acento); }
+.ac-prog.lleno i { background: #dc2626; }
+.ac-libro-fol { font-size: .7rem; color: var(--texto-sec); }
+.ac-vacio-libros { font-size: .82rem; color: var(--texto-sec); padding: 10px 6px; }
+
+.ac-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+.ac-head h3 { font-size: 1.1rem; font-weight: 700; color: var(--azul); margin: 0; }
+.ac-head h3 small { font-weight: 500; color: #475569; font-size: .95rem; }
+.ac-head .ac-stats { display: flex; gap: 6px; flex-wrap: wrap; font-size: .76rem; }
+.ac-head .ac-stats span { background: var(--superficie); border: 1px solid var(--borde); border-radius: 999px; padding: 2px 10px; color: #475569; }
+.ac-head .ac-stats span.alerta { background: #fffaeb; border-color: #fde7a7; color: #92400e; }
+.ac-head .ms-auto { margin-left: auto; }
+.ac-head-obs { width: 100%; font-size: .78rem; color: var(--texto-sec); margin-top: -6px; }
+
+#tbAC td.ac-folios { white-space: nowrap; font-weight: 700; color: var(--azul); font-variant-numeric: tabular-nums; }
+#tbAC td.ac-folios small { display: block; font-weight: 500; color: var(--texto-sec); font-size: .72rem; }
+#tbAC td.ac-desc { white-space: pre-line; min-width: 16rem; }
+#tbAC td.ac-libro-col { white-space: nowrap; color: var(--azul); font-weight: 600; }
+#tbAC tbody td:first-child { color: var(--azul); }
+#tbAC td.ac-pdf { white-space: nowrap; }
+.ac-btn-pdf {
+  display: inline-flex; align-items: center; gap: 4px; border-radius: 6px; padding: 3px 10px; font-size: .78rem; font-weight: 600;
+  cursor: pointer; border: 1px solid; min-height: 28px; text-decoration: none;
+}
+.ac-btn-pdf.ver { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+.ac-btn-pdf.ver:hover { background: #fee2e2; }
+.ac-btn-pdf.subir { background: var(--superficie); border-color: var(--borde-fuerte); color: var(--azul-med); }
+.ac-btn-pdf.subir:hover { background: var(--azul-claro); border-color: var(--azul-med); }
+.ac-btn-pdf[disabled] { opacity: .7; cursor: wait; }
+.ac-btn-pdf .mi { vertical-align: 0; font-size: 1.05rem; }
+.ac-btn-reemplazar { background: none; border: none; color: var(--texto-sec); padding: 0 4px; cursor: pointer; vertical-align: middle; }
+.ac-btn-reemplazar:hover { color: var(--azul-med); }
+.ac-folio-info { font-size: .8rem; color: var(--texto-sec); line-height: 1.4; }
+.ac-folio-info .aviso { color: #92400e; display: block; }
+.ac-folio-info .error { color: #b91c1c; display: block; }
+.ac-pdf-actual { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .84rem; background: var(--fondo); border-radius: 8px; padding: 6px 10px; margin-bottom: 6px; }
+.ac-pdf-actual button { background: none; border: none; padding: 0; color: var(--azul-med); text-decoration: underline; cursor: pointer; font-size: .8rem; }
+.ac-pdf-actual button.quitar { color: #b91c1c; }
+
+@media (max-width: 900px) {
+  .ac-layout { grid-template-columns: 1fr; }
+  .ac-libros { position: static; max-height: 260px; }
+}
 </style>
 </head>
 <body>
@@ -600,6 +700,7 @@ input[id^="buscar"] {
       <div class="nav-section">Notas</div>
       <div class="nav-item" data-page="notasEntrada" onclick="showPage('notasEntrada',this)"><span class="mi" aria-hidden="true">move_to_inbox</span> Notas de Entrada</div>
       <div class="nav-item" data-page="notasSalida" onclick="showPage('notasSalida',this)"><span class="mi" aria-hidden="true">outbox</span> Notas de Salida</div>
+      <div class="nav-item" data-page="archivoNotas" onclick="showPage('archivoNotas',this)"><span class="mi" aria-hidden="true">inventory_2</span> Archivo de notas (años anteriores)</div>
 
       <div class="nav-section">Archivos PDF</div>
       <div class="nav-item" data-page="pdfEntrada" onclick="showPage('pdfEntrada',this)"><span class="mi" aria-hidden="true">picture_as_pdf</span> PDF – Entrada</div>
@@ -615,7 +716,7 @@ input[id^="buscar"] {
 
 
       <div class="nav-section">Gestión</div>
-      <div class="nav-item" data-page="viajes" onclick="showPage('viajes',this)"><span class="mi" aria-hidden="true">directions_bus</span> Viajes</div>
+      <div class="nav-item" data-page="actas" onclick="showPage('actas',this)"><span class="mi" aria-hidden="true">menu_book</span> Actas de DETyFP</div>
       <div class="nav-item" data-page="expedientes" onclick="showPage('expedientes',this)"><span class="mi" aria-hidden="true">folder_open</span> Expedientes</div>
       <div class="nav-item" data-page="licencias" onclick="showPage('licencias',this)"><span class="mi" aria-hidden="true">event_available</span> Licencias</div>
       <div class="nav-item" data-page="salidasDir" onclick="showPage('salidasDir',this)"><span class="mi" aria-hidden="true">directions_walk</span> Salidas - Equipo de Dirección Técnica</div>
@@ -631,16 +732,19 @@ input[id^="buscar"] {
       <div class="page active" id="page-inicio">
         <div class="page-header"><h2><span class="mi me-2" aria-hidden="true">home</span>Inicio</h2></div>
         <div class="row g-3 mb-4" id="statsRow">
-          <div class="col-6 col-md-3"><div class="card-stat"><div class="num" id="stat0">0</div><div class="lbl">Notas de Entrada</div></div></div>
-          <div class="col-6 col-md-3"><div class="card-stat" style="--c:#f0a500"><div class="num" id="stat1">0</div><div class="lbl">Notas de Salida</div></div></div>
-          <div class="col-6 col-md-3"><div class="card-stat" style="--c:#16a34a"><div class="num" id="stat2">0</div><div class="lbl">Viajes</div></div></div>
-          <div class="col-6 col-md-3"><div class="card-stat" style="--c:#7c3aed"><div class="num" id="stat3">0</div><div class="lbl">Expedientes</div></div></div>
+          <div class="col-12 col-md-4"><div class="card-stat" role="button" tabindex="0" onclick="showPage('notasEntrada',document.querySelector('[data-page=notasEntrada]'))">
+            <div><div class="num" id="stat0">0</div><div class="lbl">Notas de Entrada</div></div><span class="mi" aria-hidden="true">move_to_inbox</span></div></div>
+          <div class="col-12 col-md-4"><div class="card-stat" style="--c:#f0a500" role="button" tabindex="0" onclick="showPage('notasSalida',document.querySelector('[data-page=notasSalida]'))">
+            <div><div class="num" id="stat1">0</div><div class="lbl">Notas de Salida</div></div><span class="mi" aria-hidden="true">outbox</span></div></div>
+          <div class="col-12 col-md-4"><div class="card-stat" style="--c:#7c3aed" role="button" tabindex="0" onclick="showPage('expedientes',document.querySelector('[data-page=expedientes]'))">
+            <div><div class="num" id="stat3">0</div><div class="lbl">Expedientes</div></div><span class="mi" aria-hidden="true">folder_open</span></div></div>
         </div>
         <div class="inicio-subtitulo">Registros</div>
         <div class="row g-3 mb-4">
           <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('notasEntrada',document.querySelector('[data-page=notasEntrada]'))"><span class="mi" aria-hidden="true">move_to_inbox</span><p>Notas Entrada</p></div></div>
           <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('notasSalida',document.querySelector('[data-page=notasSalida]'))"><span class="mi" aria-hidden="true">outbox</span><p>Notas Salida</p></div></div>
-          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('viajes',document.querySelector('[data-page=viajes]'))"><span class="mi" aria-hidden="true">directions_bus</span><p>Viajes</p></div></div>
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('archivoNotas',document.querySelector('[data-page=archivoNotas]'))"><span class="mi" aria-hidden="true">inventory_2</span><p>Archivo de notas</p></div></div>
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('actas',document.querySelector('[data-page=actas]'))"><span class="mi" aria-hidden="true">menu_book</span><p>Actas de DETyFP</p></div></div>
           <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('expedientes',document.querySelector('[data-page=expedientes]'))"><span class="mi" aria-hidden="true">folder_open</span><p>Expedientes</p></div></div>
           <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('licencias',document.querySelector('[data-page=licencias]'))"><span class="mi" aria-hidden="true">event_available</span><p>Licencias</p></div></div>
           <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('salidasDir',document.querySelector('[data-page=salidasDir]'))"><span class="mi" aria-hidden="true">directions_walk</span><p>Salidas - Equipo de Dirección Técnica</p></div></div>
@@ -674,6 +778,7 @@ input[id^="buscar"] {
             <button class="btn btn-primary btn-sm" onclick="agregarNE()"><span class="mi me-1" aria-hidden="true">add</span>Agregar</button>
           </div>
         </div>
+        <div class="ar-aviso" id="avisoAnioNE" style="display:none"></div>
         <div class="table-responsive">
           <table class="table table-hover" id="tbNE">
             <thead><tr>
@@ -698,12 +803,48 @@ input[id^="buscar"] {
             <button class="btn btn-primary btn-sm" onclick="agregarNS()"><span class="mi me-1" aria-hidden="true">add</span>Agregar</button>
           </div>
         </div>
+        <div class="ar-aviso" id="avisoAnioNS" style="display:none"></div>
         <div class="table-responsive">
           <table class="table table-hover" id="tbNS">
             <thead><tr>
               <th>#</th><th>Destino</th><th>Entrega</th><th>Fecha Salida</th><th>Hora</th><th>Asunto</th><th>Área</th><th>Acciones</th>
             </tr></thead>
             <tbody id="bodyNS"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── ARCHIVO DE NOTAS (AÑOS ANTERIORES) ── -->
+      <div class="page" id="page-archivoNotas">
+        <div class="page-header">
+          <h2><span class="mi me-2" aria-hidden="true">inventory_2</span>Archivo de notas</h2>
+          <div class="actions">
+            <select id="arAnio" class="form-select form-select-sm" style="width:auto;min-width:110px" onchange="arElegirAnio(this.value)" aria-label="Año"></select>
+            <div class="eq-seg ar-seg" id="arSeg" role="radiogroup" aria-label="Tipo de nota">
+              <button type="button" data-s="notasEntrada">Entrada</button>
+              <button type="button" data-s="notasSalida">Salida</button>
+            </div>
+            <input type="text" id="buscarArch" class="form-control form-control-sm" placeholder="Buscar..." style="width:200px" oninput="filtrarTabla('tbArch','buscarArch')">
+            <button class="btn btn-sm btn-outline-success" title="Descargar Excel del año" onclick="arExcel()"><span class="mi" aria-hidden="true">table_view</span></button>
+          </div>
+        </div>
+
+        <div id="arAviso" class="alert alert-warning py-2" style="display:none"></div>
+
+        <div class="ar-cierre admin-only">
+          <span class="mi" aria-hidden="true">event_repeat</span>
+          <div class="flex-grow-1">
+            <b>Año nuevo</b>
+            <div class="ar-cierre-txt">Pasa las notas de entrada y de salida actuales a este archivo y deja las dos tablas vacías, con la numeración desde el Nº 1.</div>
+          </div>
+          <button class="btn btn-outline-primary btn-sm" onclick="arAbrirCerrar()"><span class="mi" aria-hidden="true">restart_alt</span>Comenzar año nuevo</button>
+        </div>
+
+        <div class="ar-info" id="arInfo"></div>
+        <div class="table-responsive" id="arTablaWrap">
+          <table class="table table-hover" id="tbArch">
+            <thead id="arHead"></thead>
+            <tbody id="arBody"></tbody>
           </table>
         </div>
       </div>
@@ -855,25 +996,39 @@ input[id^="buscar"] {
         </div>
       </div>
 
-      <!-- ── VIAJES ── -->
-      <div class="page" id="page-viajes">
+      <!-- ── ACTAS DE DETyFP ── -->
+      <div class="page" id="page-actas">
         <div class="page-header">
-          <h2><span class="mi me-2" aria-hidden="true">directions_bus</span>Viajes</h2>
+          <h2><span class="mi me-2" aria-hidden="true">menu_book</span>Actas de DETyFP</h2>
           <div class="actions">
-            <input type="text" id="buscarV" class="form-control form-control-sm" placeholder="Buscar..." style="width:200px" oninput="filtrarTabla('tbV','buscarV')">
-            <button class="btn btn-sm btn-outline-success" title="Descargar Excel" onclick="exportarExcel('viajes')"><span class="mi" aria-hidden="true">table_view</span></button>
-            <button class="btn btn-primary btn-sm" onclick="abrirModal('modalV')"><span class="mi me-1" aria-hidden="true">add</span>Agregar</button>
+            <input type="text" id="buscarAC" class="form-control form-control-sm" placeholder="Buscar descripción o Nº de folio..." title="Escribí un número para encontrar el acta que contiene ese folio" style="width:270px" oninput="acRenderActas()">
+            <label class="ac-todos"><input type="checkbox" id="acBuscarTodos" onchange="acRenderActas()"> en todos los libros</label>
+            <button class="btn btn-sm btn-outline-success" title="Descargar Excel de todas las actas" onclick="acExcel()"><span class="mi" aria-hidden="true">table_view</span></button>
+            <button class="btn btn-primary btn-sm" onclick="acNuevaActa()"><span class="mi" aria-hidden="true">add</span>Nueva acta</button>
           </div>
         </div>
-        <div class="table-responsive">
-          <table class="table table-hover" id="tbV">
-            <thead><tr>
-              <th>#</th><th>Fecha Ingreso</th><th>Destino</th><th>Escuela</th><th>F. Salida</th>
-              <th>F. Regreso</th><th>Revisada</th><th>Autorizada</th><th>Observación</th><th>Acciones</th>
-            </tr></thead>
-            <tbody id="bodyV"></tbody>
-          </table>
+
+        <div id="acAviso" class="alert alert-warning py-2" style="display:none"></div>
+
+        <div class="ac-layout">
+          <aside class="ac-libros">
+            <div class="ac-libros-head">
+              <span>Libros</span>
+              <button class="btn btn-outline-primary btn-sm" onclick="acNuevoLibro()"><span class="mi" aria-hidden="true">add</span>Libro</button>
+            </div>
+            <div id="acListaLibros"></div>
+          </aside>
+          <section class="ac-main">
+            <div id="acLibroHead"></div>
+            <div class="table-responsive">
+              <table class="table table-hover" id="tbAC">
+                <thead id="headAC"></thead>
+                <tbody id="bodyAC"></tbody>
+              </table>
+            </div>
+          </section>
         </div>
+        <input type="file" id="acArchivo" accept="application/pdf,.pdf" style="display:none" onchange="acArchivoElegido(this)">
       </div>
 
       <!-- ── EXPEDIENTES ── -->
@@ -1253,28 +1408,79 @@ input[id^="buscar"] {
   </div></div>
 </div>
 
-<!-- MODAL VIAJES -->
-<div class="modal fade" id="modalV" tabindex="-1">
-  <div class="modal-dialog"><div class="modal-content">
-    <div class="modal-header"><h5 class="modal-title" id="tituloModalV">Nuevo Viaje</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+<!-- MODAL ACTA -->
+<div class="modal fade" id="modalAC" tabindex="-1">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="tituloModalAC">Nueva acta</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body">
-      <input type="hidden" id="v_id">
-      <div class="row g-2">
-        <div class="col-md-6"><label class="form-label form-label-sm">Fecha Ingreso</label><input type="date" class="form-control form-control-sm" id="v_fechaing"></div>
-        <div class="col-md-6"><label class="form-label form-label-sm">Destino</label><input type="text" class="form-control form-control-sm" id="v_destino" placeholder="Destino del viaje"></div>
-        <div class="col-md-6"><label class="form-label form-label-sm">Escuela</label><input type="text" class="form-control form-control-sm" id="v_escuela" placeholder="Escuela solicitante"></div>
-        <div class="col-md-6"><label class="form-label form-label-sm">Fecha Salida</label><input type="date" class="form-control form-control-sm" id="v_fechasal"></div>
-        <div class="col-md-6"><label class="form-label form-label-sm">Fecha Regreso</label><input type="date" class="form-control form-control-sm" id="v_fechareg"></div>
-        <div class="col-md-3"><label class="form-label form-label-sm">Revisada</label>
-          <select class="form-select form-select-sm" id="v_revisada"><option value="">--</option><option>Sí</option><option>No</option></select></div>
-        <div class="col-md-3"><label class="form-label form-label-sm">Autorizada</label>
-          <select class="form-select form-select-sm" id="v_autorizada"><option value="">--</option><option>Sí</option><option>No</option></select></div>
-        <div class="col-12"><label class="form-label form-label-sm">Observación</label><textarea class="form-control form-control-sm" id="v_observacion" rows="2"></textarea></div>
+      <input type="hidden" id="ac_id">
+      <div class="row g-3">
+        <div class="col-sm-6">
+          <label class="form-label" for="ac_libro">Libro</label>
+          <select class="form-select form-select-sm" id="ac_libro" onchange="acCambioLibro()"></select>
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label" for="ac_fecha">Fecha del acta</label>
+          <input type="date" class="form-control form-control-sm" id="ac_fecha">
+        </div>
+        <div class="col-6 col-sm-3">
+          <label class="form-label" for="ac_desde">Folio desde</label>
+          <input type="number" min="1" step="1" class="form-control form-control-sm" id="ac_desde" oninput="acCambioDesde()">
+        </div>
+        <div class="col-6 col-sm-3">
+          <label class="form-label" for="ac_hasta">Folio hasta</label>
+          <input type="number" min="1" step="1" class="form-control form-control-sm" id="ac_hasta" oninput="acActualizarFolios()">
+        </div>
+        <div class="col-sm-6 d-flex align-items-end">
+          <div class="ac-folio-info" id="ac_folioInfo"></div>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="ac_desc">Descripción</label>
+          <textarea class="form-control form-control-sm" id="ac_desc" rows="3" placeholder="Breve descripción para identificar el acta (tema, escuela, personas, resolución...)"></textarea>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="ac_pdf">PDF escaneado <span class="text-muted fw-normal">(opcional, se puede subir después)</span></label>
+          <div id="ac_pdfActual" class="ac-pdf-actual" style="display:none"></div>
+          <input type="file" class="form-control form-control-sm" id="ac_pdf" accept="application/pdf,.pdf">
+        </div>
       </div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
-      <button class="btn btn-primary btn-sm" onclick="guardarV()"><span class="mi me-1" aria-hidden="true">save</span>Guardar</button>
+      <button class="btn btn-primary btn-sm" id="ac_btnGuardar" onclick="acGuardarActa()"><span class="mi" aria-hidden="true">save</span>Guardar</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- MODAL LIBRO DE ACTAS -->
+<div class="modal fade" id="modalACLibro" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="tituloModalACLibro">Nuevo libro</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="acl_id">
+      <div class="row g-3">
+        <div class="col-5">
+          <label class="form-label" for="acl_numero">Número de libro</label>
+          <input type="number" min="1" step="1" class="form-control form-control-sm" id="acl_numero">
+        </div>
+        <div class="col-7">
+          <label class="form-label" for="acl_folios">Cantidad de folios</label>
+          <input type="number" min="1" step="1" class="form-control form-control-sm" id="acl_folios" value="200">
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="acl_nombre">Nombre <span class="text-muted fw-normal">(opcional)</span></label>
+          <input type="text" class="form-control form-control-sm" id="acl_nombre" placeholder="Ej: Libro de Supervisión, Libro de Reuniones...">
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="acl_obs">Observación <span class="text-muted fw-normal">(opcional)</span></label>
+          <input type="text" class="form-control form-control-sm" id="acl_obs" placeholder="Ej: rubricado por..., guardado en...">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline-danger btn-sm me-auto" id="acl_btnBorrar" onclick="acBorrarLibro()" style="display:none"><span class="mi" aria-hidden="true">delete</span>Borrar libro</button>
+      <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+      <button class="btn btn-primary btn-sm" onclick="acGuardarLibro()"><span class="mi" aria-hidden="true">save</span>Guardar</button>
     </div>
   </div></div>
 </div>
@@ -1339,6 +1545,27 @@ input[id^="buscar"] {
     <div class="modal-footer">
       <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
       <button class="btn btn-primary btn-sm" onclick="guardarL()"><span class="mi me-1" aria-hidden="true">save</span>Guardar</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- MODAL COMENZAR AÑO NUEVO -->
+<div class="modal fade" id="modalCerrarAnio" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">Comenzar año nuevo</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <div class="mb-3" style="max-width:180px">
+        <label class="form-label" for="ar_anio">Año que se archiva</label>
+        <input type="number" id="ar_anio" class="form-control form-control-sm" min="2000" max="2100" oninput="arActualizarModal()">
+      </div>
+      <ul class="ar-resumen" id="ar_resumen"></ul>
+      <div class="alert alert-warning py-2" id="ar_alerta" style="font-size:.84rem"></div>
+      <label class="form-label" for="ar_confirma">Para confirmar, escribí el año <b id="ar_anioTxt"></b></label>
+      <input type="text" id="ar_confirma" class="form-control form-control-sm" inputmode="numeric" autocomplete="off" oninput="arActualizarModal()" onkeydown="if(event.key==='Enter' && !document.getElementById('ar_btn').disabled) arCerrar()">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+      <button class="btn btn-primary btn-sm" id="ar_btn" onclick="arCerrar()" disabled><span class="mi" aria-hidden="true">inventory_2</span>Archivar y empezar de nuevo</button>
     </div>
   </div></div>
 </div>
@@ -2113,6 +2340,10 @@ async function iniciarRealtime() {
   [EQ_T_PERSONAS, EQ_T_SALIDAS].forEach(t => canalRealtime.on(
     'postgres_changes', { event: '*', schema: 'public', table: t }, () => eqCargarDebounced()
   ));
+  // Actas de DETyFP
+  [AC_T_LIBROS, AC_T_ACTAS].forEach(t => canalRealtime.on(
+    'postgres_changes', { event: '*', schema: 'public', table: t }, () => acCargarDebounced()
+  ));
   canalRealtime.subscribe(status => {
     if (status === 'SUBSCRIBED') console.log('Realtime conectado.');
   });
@@ -2207,6 +2438,12 @@ function datosDeSeccion(seccion) {
 }
 
 function exportarExcel(seccion) {
+  exportarExcelDatos(seccion, datosDeSeccion(seccion), '');
+}
+
+// Genera el Excel de una sección con los registros que se le pasen
+// (los actuales, o los de un año del archivo).
+function exportarExcelDatos(seccion, datos, sufijo) {
   const cfg = COLUMNAS_EXCEL[seccion];
   if (!cfg) { mostrarToast('Sección desconocida', 'warning'); return; }
 
@@ -2215,7 +2452,7 @@ function exportarExcel(seccion) {
     return;
   }
 
-  let arr = [...datosDeSeccion(seccion)];
+  let arr = [...(datos || [])];
   if (!arr.length) { mostrarToast('No hay registros para exportar', 'warning'); return; }
 
   arr = ordenarRecientes(arr); // siempre el último cargado primero
@@ -2251,7 +2488,7 @@ function exportarExcel(seccion) {
 
   const hoy = new Date();
   const sello = `${String(hoy.getDate()).padStart(2,'0')}-${String(hoy.getMonth()+1).padStart(2,'0')}-${hoy.getFullYear()}`;
-  XLSX.writeFile(libro, `${cfg.archivo}_${sello}.xlsx`);
+  XLSX.writeFile(libro, `${cfg.archivo}${sufijo || ''}_${sello}.xlsx`);
 
   mostrarToast(`Excel generado: ${filas.length} registros`);
 }
@@ -2337,6 +2574,7 @@ async function doLogin() {
 
   // Cargar datos desde Supabase
   eqCargar(); // salidas del equipo (tablas propias)
+  acCargar(); // actas de DETyFP
   cargarDesdeSupabase().then(() => {
     iniciarRealtime();
     actualizarEstadisticas();
@@ -2389,6 +2627,8 @@ function showPage(id, el) {
   if(id==='expedientes') renderEX();
   if(id==='licencias') renderL();
   if(id==='salidasDir') { renderSD(); eqRender(); }
+  if(id==='archivoNotas') arMostrar();
+  if(id==='actas') acRender();
   if(id==='inicio') actualizarEstadisticas();
   if(id==='config') { renderUsers(); loadConfigDrive(); }
   if(id==='pdfResoluciones') {
@@ -2412,7 +2652,6 @@ function showPage(id, el) {
 function actualizarEstadisticas() {
   document.getElementById('stat0').textContent = notasEnt.length;
   document.getElementById('stat1').textContent = notasSal.length;
-  document.getElementById('stat2').textContent = viajes.length;
   document.getElementById('stat3').textContent = expedient.length;
 }
 
@@ -2523,6 +2762,7 @@ function formatHoraES(h) {
 }
 
 function renderNE() {
+  arActualizarAvisos();
   const tb = document.getElementById('bodyNE');
   tb.innerHTML='';
   const isAdmin = currentUser && currentUser.rol==='admin';
@@ -2602,6 +2842,7 @@ async function borrarNE(id) {
 //  NOTAS DE SALIDA
 // ══════════════════════════════════════════════════
 function renderNS() {
+  arActualizarAvisos();
   const tb = document.getElementById('bodyNS');
   tb.innerHTML='';
   const isAdmin = currentUser && currentUser.rol==='admin';
@@ -2769,7 +3010,8 @@ async function guardarIntercalado(seccion, px, reg, modalId) {
 //  VIAJES
 // ══════════════════════════════════════════════════
 function renderV() {
-  const tb=document.getElementById('bodyV');tb.innerHTML='';
+  // La sección Viajes fue reemplazada por Actas de DETyFP (la tabla sigue en Supabase).
+  const tb=document.getElementById('bodyV'); if(!tb) return; tb.innerHTML='';
   const isAdmin=currentUser&&currentUser.rol==='admin';
   ordenarRecientes(viajes).forEach(r=>{
     const tr=document.createElement('tr');
@@ -3502,6 +3744,690 @@ function eqExportarExcel() {
   XLSX.writeFile(wb, `Salidas_Equipo_${eqHoy()}.xlsx`);
 }
 
+// ══════════════════════════════════════════════════════════════
+//  ARCHIVO DE NOTAS (años anteriores)
+//  "Comenzar año nuevo" pasa las notas de entrada y de salida al
+//  archivo con su año (función cerrar_anio_notas en Supabase), deja
+//  las tablas vacías y la numeración vuelve a 1.
+//  Ver archivo_anual.sql.
+// ══════════════════════════════════════════════════════════════
+const AR = { anios: [], anio: null, seccion: 'notasEntrada', filas: [], cargado: false, error: '' };
+const AR_TABLA = { notasEntrada: 'Regtec_archivo', notasSalida: 'Salidas_archivo' };
+const AR_FECHA = { notasEntrada: 'fechaing', notasSalida: 'fechasal' };
+const AR_NOMBRE = { notasEntrada: 'notas de entrada', notasSalida: 'notas de salida' };
+// Columnas que se ven en pantalla (el Excel del año lleva todas)
+const AR_COLS = {
+  notasEntrada: ['id', 'fechaing', 'hora', 'procedencia', 'asunto', 'area', 'recibe', 'estado', 'observacion'],
+  notasSalida:  ['id', 'fechasal', 'hora1', 'destino', 'entrega', 'asunto1', 'area1'],
+};
+
+function arEsAdmin() { return !!(currentUser && currentUser.rol === 'admin'); }
+function arAnioActual() { return new Date().getFullYear(); }
+
+// Año al que pertenecen las notas cargadas (el más repetido en sus fechas)
+function arAniosDeNotas(seccion) {
+  const cuenta = {};
+  datosDeSeccion(seccion).forEach(r => {
+    const f = fechaInput(r[AR_FECHA[seccion]]);
+    if (f && /^\d{4}/.test(f)) { const y = Number(f.slice(0, 4)); cuenta[y] = (cuenta[y] || 0) + 1; }
+  });
+  return cuenta;
+}
+function arAnioDeNotas() {
+  const c = {};
+  ['notasEntrada', 'notasSalida'].forEach(sec => Object.entries(arAniosDeNotas(sec)).forEach(([y, n]) => { c[y] = (c[y] || 0) + n; }));
+  const mejor = Object.entries(c).sort((a, b) => b[1] - a[1])[0];
+  return mejor ? Number(mejor[0]) : null;
+}
+
+// Aviso en Notas de Entrada / Salida cuando ya empezó otro año
+function arActualizarAvisos() {
+  const anioNotas = arAnioDeNotas();
+  const mostrar = arEsAdmin() && anioNotas && anioNotas < arAnioActual() &&
+                  (notasEnt.length + notasSal.length) > 0;
+  ['NE', 'NS'].forEach(px => {
+    const el = document.getElementById('avisoAnio' + px);
+    if (!el) return;
+    if (!mostrar) { el.style.display = 'none'; el.innerHTML = ''; return; }
+    el.style.display = '';
+    el.innerHTML = `<span class="mi" aria-hidden="true">event_repeat</span>
+      <span class="txt">Las notas cargadas son de <b>${anioNotas}</b> y ya estamos en <b>${arAnioActual()}</b>.
+      Cuando termines de cargar las de ${anioNotas}, archivalas para empezar ${arAnioActual()} desde el Nº 1.</span>
+      <button class="btn btn-outline-primary btn-sm" onclick="arAbrirCerrar()"><span class="mi" aria-hidden="true">restart_alt</span>Comenzar año nuevo</button>`;
+  });
+}
+
+// ── Consulta ──────────────────────────────────────────────────
+async function arCargarAnios() {
+  const { data, error } = await sb.rpc('anios_archivados');
+  if (error) {
+    AR.error = /anios_archivados|find|exist|schema cache/i.test(error.message || '')
+      ? 'Falta ejecutar archivo_anual.sql en Supabase para usar el archivo de notas.'
+      : 'No se pudo leer el archivo: ' + error.message;
+    AR.anios = [];
+    return;
+  }
+  AR.error = '';
+  AR.anios = (data || []).map(r => ({ anio: Number(r.anio), entradas: Number(r.entradas), salidas: Number(r.salidas) }));
+  if (!AR.anios.some(a => a.anio === Number(AR.anio))) AR.anio = AR.anios.length ? AR.anios[0].anio : null;
+}
+
+async function arCargarFilas() {
+  AR.filas = [];
+  if (!AR.anio) return;
+  await asegurarEsquema();
+  const tabla = AR_TABLA[AR.seccion];
+  for (let desde = 0; ; desde += 1000) {
+    const { data, error } = await sb.from(tabla).select('*').eq('anio', AR.anio)
+      .order('id', { ascending: false }).range(desde, desde + 999);
+    if (error) throw error;
+    AR.filas.push(...(data || []).map(f => fromDB(AR.seccion, f)));
+    if (!data || data.length < 1000) break;
+  }
+}
+
+async function arMostrar() {
+  document.getElementById('arInfo').textContent = 'Cargando…';
+  document.getElementById('arBody').innerHTML = '';
+  try {
+    await arCargarAnios();
+    await arCargarFilas();
+  } catch (err) {
+    console.error('Archivo de notas:', err);
+    AR.error = 'No se pudo leer el archivo: ' + (err.message || err);
+  }
+  arRender();
+}
+async function arElegirAnio(v) { AR.anio = Number(v) || null; await arMostrar(); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('#arSeg button');
+  if (b && b.dataset.s !== AR.seccion) { AR.seccion = b.dataset.s; arMostrar(); }
+});
+
+function arCelda(campo, tipo, r) {
+  const v = r[campo];
+  if (campo === 'estado') return `<td class="col-estado">${badgeEstado(v)}</td>`;
+  if (tipo === 'fecha') return `<td class="nw">${eqEsc(fmtFecha(v))}</td>`;
+  if (tipo === 'hora')  return `<td class="nw">${eqEsc(formatHoraES(v))}</td>`;
+  return `<td>${eqEsc(v)}</td>`;
+}
+
+function arRender() {
+  const aviso = document.getElementById('arAviso');
+  aviso.textContent = AR.error; aviso.style.display = AR.error ? '' : 'none';
+
+  const sel = document.getElementById('arAnio');
+  sel.innerHTML = AR.anios.length
+    ? AR.anios.map(a => `<option value="${a.anio}" ${a.anio === Number(AR.anio) ? 'selected' : ''}>${a.anio}</option>`).join('')
+    : '<option value="">Sin años</option>';
+  sel.disabled = !AR.anios.length;
+  document.querySelectorAll('#arSeg button').forEach(b => {
+    const on = b.dataset.s === AR.seccion; b.classList.toggle('on', on); b.setAttribute('aria-checked', on);
+  });
+
+  const info = document.getElementById('arInfo');
+  const wrap = document.getElementById('arTablaWrap');
+  if (!AR.anio) {
+    info.innerHTML = '';
+    wrap.style.display = '';
+    document.getElementById('arHead').innerHTML = '';
+    document.getElementById('arBody').innerHTML = AR.error ? '' :
+      `<tr><td style="text-align:center;padding:40px;color:var(--texto-sec)">Todavía no hay años archivados.<br>Cuando termine el año, usá <b>Comenzar año nuevo</b> y las notas quedan guardadas acá.</td></tr>`;
+    return;
+  }
+
+  const cfg = COLUMNAS_EXCEL[AR.seccion].cols;
+  const cols = AR_COLS[AR.seccion].map(c => cfg.find(x => x[1] === c)).filter(Boolean);
+  const datosAnio = AR.anios.find(a => a.anio === Number(AR.anio)) || {};
+  info.innerHTML = `<span><b>${AR.filas.length}</b> ${AR_NOMBRE[AR.seccion]} de <b>${AR.anio}</b>
+      ${AR.seccion === 'notasEntrada' ? `· ${datosAnio.salidas || 0} notas de salida` : `· ${datosAnio.entradas || 0} notas de entrada`}</span>
+    <span class="ar-solo-lectura"><span class="mi" aria-hidden="true">lock</span>Sólo consulta</span>
+    ${arEsAdmin() && AR.anios.length && AR.anio === AR.anios[0].anio ? `<button class="ar-devolver" onclick="arReabrir(${Number(AR.anio)})" title="Por si se cerró el año por error">Devolver ${AR.anio} a las tablas actuales</button>` : ''}`;
+
+  document.getElementById('arHead').innerHTML = '<tr>' + cols.map(c => `<th>${eqEsc(c[0])}</th>`).join('') + '</tr>';
+  const body = document.getElementById('arBody');
+  body.innerHTML = ordenarRecientes(AR.filas).map(r => '<tr>' + cols.map(([, campo, tipo]) => arCelda(campo, tipo, r)).join('') + '</tr>').join('')
+    || `<tr><td colspan="${cols.length}" style="text-align:center;padding:30px;color:var(--texto-sec)">No hay ${AR_NOMBRE[AR.seccion]} archivadas en ${AR.anio}.</td></tr>`;
+  const q = document.getElementById('buscarArch');
+  if (q && q.value) filtrarTabla('tbArch', 'buscarArch');
+}
+
+function arExcel() {
+  if (!AR.anio || !AR.filas.length) { mostrarToast('No hay notas archivadas para exportar', 'warning'); return; }
+  exportarExcelDatos(AR.seccion, AR.filas, '_' + AR.anio);
+}
+
+// ── Cerrar el año ─────────────────────────────────────────────
+function arAbrirCerrar() {
+  if (!arEsAdmin()) { mostrarToast('Sólo un administrador puede comenzar el año nuevo', 'warning'); return; }
+  if (!notasEnt.length && !notasSal.length) { mostrarToast('No hay notas cargadas para archivar', 'warning'); return; }
+  const anio = arAnioDeNotas() || (arAnioActual() - 1);
+  document.getElementById('ar_anio').value = anio;
+  document.getElementById('ar_confirma').value = '';
+  arActualizarModal();
+  abrirModal('modalCerrarAnio');
+  setTimeout(() => document.getElementById('ar_confirma').focus(), 300);
+}
+
+function arActualizarModal() {
+  const anio = Number(document.getElementById('ar_anio').value) || 0;
+  document.getElementById('ar_anioTxt').textContent = anio || '';
+  const rango = arr => {
+    const ids = arr.map(r => Number(r.id)).filter(n => !isNaN(n));
+    return ids.length ? ` (Nº ${Math.min(...ids)} al Nº ${Math.max(...ids)})` : '';
+  };
+  document.getElementById('ar_resumen').innerHTML = `
+    <li>Se archivan <b>${notasEnt.length}</b> notas de entrada${rango(notasEnt)} y <b>${notasSal.length}</b> notas de salida${rango(notasSal)} como año <b>${anio || '—'}</b>.</li>
+    <li>Notas de Entrada y Notas de Salida quedan <b>vacías</b> y la numeración vuelve a empezar en el <b>Nº 1</b>.</li>
+    <li>Las notas de ${anio || 'ese año'} se consultan en <b>Archivo de notas</b> y se pueden bajar a Excel.</li>`;
+
+  const posteriores = ['notasEntrada', 'notasSalida'].reduce((t, sec) =>
+    t + Object.entries(arAniosDeNotas(sec)).filter(([y]) => Number(y) > anio).reduce((s, [, n]) => s + n, 0), 0);
+  const yaArchivado = AR.anios.some(a => a.anio === anio);
+  document.getElementById('ar_alerta').innerHTML =
+    (yaArchivado ? `<b>El año ${anio} ya está archivado.</b> Elegí otro año.<br>` : '') +
+    (posteriores ? `<b>Atención:</b> hay ${posteriores} nota${posteriores > 1 ? 's' : ''} con fecha posterior a ${anio}; también se archivarían como ${anio}.<br>` : '') +
+    'Hacelo cuando ya esté cargada la última nota del año y antes de cargar la primera del año nuevo.';
+
+  const ok = anio >= 2000 && anio <= 2100 && !yaArchivado &&
+             document.getElementById('ar_confirma').value.trim() === String(anio);
+  document.getElementById('ar_btn').disabled = !ok;
+}
+
+async function arCerrar() {
+  const anio = Number(document.getElementById('ar_anio').value);
+  const btn = document.getElementById('ar_btn');
+  btn.disabled = true;
+  try {
+    const { data, error } = await sb.rpc('cerrar_anio_notas', { p_anio: anio });
+    if (error) {
+      if (/cerrar_anio_notas/i.test(error.message || '') && /find|exist|schema cache/i.test(error.message || '')) {
+        throw new Error('Falta ejecutar archivo_anual.sql en Supabase.');
+      }
+      throw error;
+    }
+    cerrarModal('modalCerrarAnio');
+    const ne = (data && data.Regtec) || 0, ns = (data && data.Salidas) || 0;
+    mostrarToast(`Año ${anio} archivado: ${ne} notas de entrada y ${ns} de salida`);
+    await Promise.all([recargarSeccion('notasEntrada'), recargarSeccion('notasSalida')]);
+    AR.anio = anio; AR.seccion = 'notasEntrada';
+    showPage('archivoNotas', document.querySelector('[data-page=archivoNotas]'));
+  } catch (err) {
+    console.error('Cerrar año:', err);
+    mostrarToast('No se pudo archivar: ' + (err.message || err), 'danger');
+    arActualizarModal();
+  }
+}
+
+async function arReabrir(anio) {
+  if (!arEsAdmin()) return;
+  if (!confirm(`¿Devolver las notas de ${anio} a Notas de Entrada y Notas de Salida?\n\n` +
+               `Sólo se puede si todavía no se cargó ninguna nota nueva.`)) return;
+  const { data, error } = await sb.rpc('reabrir_anio_notas', { p_anio: anio });
+  if (error) { mostrarToast(error.message || 'No se pudo devolver el año', 'danger'); return; }
+  mostrarToast(`Se devolvieron ${(data && data.Regtec) || 0} notas de entrada y ${(data && data.Salidas) || 0} de salida`);
+  await Promise.all([recargarSeccion('notasEntrada'), recargarSeccion('notasSalida')]);
+  AR.anio = null;
+  await arMostrar();
+}
+
+// ══════════════════════════════════════════════════════════════
+//  ACTAS DE DETyFP  (reemplaza a la sección Viajes)
+//  Tablas: actas_libros, actas  (ver actas.sql)
+//  PDF: se suben a Google Drive con el Apps Script actas_drive.gs
+// ══════════════════════════════════════════════════════════════
+
+// ▼▼▼ URL de la aplicación web de actas_drive.gs (termina en /exec) ▼▼▼
+const ACTAS_DRIVE_URL = 'https://script.google.com/macros/s/AKfycbzRjsdHfci8U_7yp7g6ZPXMCgyPCzQtfe0dYL6E7ikndFmJpVMBUhURpFn14MxK5u4VBQ/exec';
+const AC_MAX_MB = 30;
+
+const AC_T_LIBROS = 'actas_libros';
+const AC_T_ACTAS  = 'actas';
+const AC = {
+  libros: [], actas: [], cargado: false, libroSel: null,
+  subiendo: new Set(),     // ids de actas con PDF subiéndose
+  pendienteSubir: null,    // acta a la que va el archivo elegido
+  timer: null,
+};
+
+function acDriveConfigurado() { return /^https:\/\/script\.google\.com\/.+\/exec$/.test(ACTAS_DRIVE_URL); }
+function acLibro(id) { return AC.libros.find(l => Number(l.id) === Number(id)); }
+function acNombreLibro(l, corto) {
+  if (!l) return '(libro borrado)';
+  return 'Libro ' + l.numero + (l.nombre && !corto ? ' – ' + l.nombre : '');
+}
+function acActasDe(libroId) { return AC.actas.filter(a => Number(a.libro_id) === Number(libroId)); }
+function acUltimoFolio(libroId, exceptoId) {
+  return acActasDe(libroId).filter(a => Number(a.id) !== Number(exceptoId))
+    .reduce((m, a) => Math.max(m, Number(a.folio_hasta) || 0), 0);
+}
+function acOrden(a, b) { return Number(b.folio_desde) - Number(a.folio_desde) || Number(b.id) - Number(a.id); }
+function acPdfUrl(id) { return /^[\w-]{10,}$/.test(String(id || '')) ? `https://drive.google.com/file/d/${id}/view` : null; }
+
+// ── Carga ─────────────────────────────────────────────────────
+async function acLeerTodo(tabla, orden, asc) {
+  const filas = [];
+  for (let desde = 0; ; desde += 1000) {
+    const { data, error } = await sb.from(tabla).select('*').order(orden, { ascending: asc }).range(desde, desde + 999);
+    if (error) throw error;
+    filas.push(...(data || []));
+    if (!data || data.length < 1000) break;
+  }
+  return filas;
+}
+async function acCargar() {
+  try {
+    const [libros, actas] = await Promise.all([
+      acLeerTodo(AC_T_LIBROS, 'numero', false),
+      acLeerTodo(AC_T_ACTAS, 'folio_desde', false),
+    ]);
+    AC.libros = libros.map(l => Object.assign({}, l, { numero: Number(l.numero), folios: Number(l.folios) || 200 }));
+    AC.actas = actas.map(a => Object.assign({}, a, {
+      folio_desde: Number(a.folio_desde), folio_hasta: Number(a.folio_hasta),
+      fecha: a.fecha ? String(a.fecha).slice(0, 10) : null,
+    }));
+    AC.cargado = true;
+    if (!acLibro(AC.libroSel)) AC.libroSel = AC.libros.length ? AC.libros[0].id : null;  // el de número más alto
+    acAviso('');
+  } catch (err) {
+    console.error('Actas:', err);
+    const msg = String(err.message || err) + (err.code || '');
+    acAviso(/does not exist|Could not find|schema cache|42P01|PGRST205/i.test(msg)
+      ? 'Faltan las tablas de actas. Ejecutá actas.sql en Supabase.'
+      : 'No se pudieron cargar las actas: ' + (err.message || err));
+  }
+  acRender();
+}
+function acCargarDebounced() { clearTimeout(AC.timer); AC.timer = setTimeout(acCargar, 300); }
+function acAviso(txt) {
+  const el = document.getElementById('acAviso'); if (!el) return;
+  el.textContent = txt; el.style.display = txt ? '' : 'none';
+}
+
+// ── Pantalla ──────────────────────────────────────────────────
+function acRender() {
+  if (!document.getElementById('acListaLibros')) return;
+  acRenderLibros();
+  acRenderActas();
+}
+
+function acRenderLibros() {
+  const cont = document.getElementById('acListaLibros');
+  if (!AC.libros.length) {
+    cont.innerHTML = `<div class="ac-vacio-libros">${AC.cargado ? 'Todavía no hay libros. Tocá <b>+ Libro</b> para cargar el primero.' : 'Cargando…'}</div>`;
+    return;
+  }
+  cont.innerHTML = AC.libros.map(l => {
+    const usados = acUltimoFolio(l.id), n = acActasDe(l.id).length;
+    const pct = Math.min(100, Math.round(usados / l.folios * 100));
+    const clase = usados > l.folios ? 'lleno' : pct >= 90 ? 'casi' : '';
+    const quedan = l.folios - usados;
+    return `<button type="button" class="ac-libro${Number(l.id) === Number(AC.libroSel) ? ' on' : ''}" onclick="acElegirLibro(${Number(l.id)})">
+      <div class="ac-libro-top"><span class="ac-num">Libro ${l.numero}</span><span class="ac-cnt">${n} acta${n === 1 ? '' : 's'}</span></div>
+      ${l.nombre ? `<div class="ac-libro-nom" title="${eqEsc(l.nombre)}">${eqEsc(l.nombre)}</div>` : ''}
+      <div class="ac-prog ${clase}"><i style="width:${pct}%"></i></div>
+      <div class="ac-libro-fol">${usados ? `Folio ${usados} de ${l.folios}` : `${l.folios} folios`} · ${quedan >= 0 ? `quedan ${quedan}` : `${-quedan} de más`}</div>
+    </button>`;
+  }).join('');
+}
+
+function acElegirLibro(id) {
+  AC.libroSel = id;
+  const t = document.getElementById('acBuscarTodos'); if (t) t.checked = false;
+  acRender();
+}
+
+function acCoincide(a, q) {
+  if (!q) return true;
+  if (/^\d+$/.test(q)) {                                   // un número: el acta que contiene ese folio
+    const f = Number(q);
+    if (f >= a.folio_desde && f <= a.folio_hasta) return true;
+  }
+  const l = acLibro(a.libro_id);
+  return [a.descripcion, a.fecha ? fmtFecha(a.fecha) : '', a.pdf_nombre, l ? l.nombre : '']
+    .join(' ').toLowerCase().includes(q);
+}
+
+function acRenderActas() {
+  const head = document.getElementById('acLibroHead');
+  const body = document.getElementById('bodyAC');
+  const thead = document.getElementById('headAC');
+  if (!head) return;
+  const q = (document.getElementById('buscarAC').value || '').trim().toLowerCase();
+  const todos = document.getElementById('acBuscarTodos').checked;
+  const libro = acLibro(AC.libroSel);
+  const esAdmin = !!(currentUser && currentUser.rol === 'admin');
+
+  let lista;
+  if (todos) {
+    lista = AC.actas.filter(a => acCoincide(a, q)).sort((a, b) =>
+      (acLibro(b.libro_id) || {}).numero - (acLibro(a.libro_id) || {}).numero || acOrden(a, b));
+    head.innerHTML = `<div class="ac-head"><h3>${q ? 'Búsqueda en todos los libros' : 'Todas las actas'}</h3>
+      <div class="ac-stats"><span>${lista.length} acta${lista.length === 1 ? '' : 's'}</span></div></div>`;
+  } else if (libro) {
+    const delLibro = acActasDe(libro.id);
+    lista = delLibro.filter(a => acCoincide(a, q)).sort(acOrden);
+    const usados = acUltimoFolio(libro.id), sinPdf = delLibro.filter(a => !a.pdf_id).length;
+    head.innerHTML = `<div class="ac-head">
+        <h3>Libro Nº ${libro.numero}${libro.nombre ? ` <small>· ${eqEsc(libro.nombre)}</small>` : ''}</h3>
+        <div class="ac-stats">
+          <span>${delLibro.length} acta${delLibro.length === 1 ? '' : 's'}</span>
+          <span class="${usados > libro.folios ? 'alerta' : ''}">Último folio: ${usados || '—'} de ${libro.folios}</span>
+          ${sinPdf ? `<span class="alerta">${sinPdf} sin PDF</span>` : (delLibro.length ? '<span>Todas con PDF</span>' : '')}
+          ${q ? `<span>${lista.length} encontrada${lista.length === 1 ? '' : 's'}</span>` : ''}
+        </div>
+        <button class="btn btn-outline-secondary btn-sm ms-auto" onclick="acEditarLibro(${Number(libro.id)})"><span class="mi" aria-hidden="true">edit</span>Libro</button>
+        <button class="btn btn-outline-primary btn-sm" onclick="acNuevaActa()"><span class="mi" aria-hidden="true">add</span>Acta en este libro</button>
+        ${libro.observacion ? `<div class="ac-head-obs">${eqEsc(libro.observacion)}</div>` : ''}
+      </div>`;
+  } else {
+    head.innerHTML = ''; thead.innerHTML = '';
+    body.innerHTML = AC.cargado ? `<tr><td style="text-align:center;padding:40px;color:var(--texto-sec)">Cargá un libro para empezar a registrar actas.</td></tr>` : '';
+    return;
+  }
+
+  thead.innerHTML = `<tr>${todos ? '<th>Libro</th>' : ''}<th>Folios</th><th>Fecha</th><th>Descripción</th><th>PDF</th><th>Acciones</th></tr>`;
+  const cols = todos ? 6 : 5;
+  body.innerHTML = lista.map(a => {
+    const n = a.folio_hasta - a.folio_desde + 1;
+    const subiendo = AC.subiendo.has(Number(a.id));
+    const url = acPdfUrl(a.pdf_id);
+    let pdf;
+    if (subiendo) pdf = `<button class="ac-btn-pdf subir" disabled><span class="mi mi-spin" aria-hidden="true">sync</span>Subiendo…</button>`;
+    else if (url) pdf = `<a class="ac-btn-pdf ver" href="${url}" target="_blank" rel="noopener" title="${eqEsc(a.pdf_nombre || 'Abrir PDF')}"><span class="mi" aria-hidden="true">picture_as_pdf</span>Ver PDF</a>
+        <button class="ac-btn-reemplazar" onclick="acElegirArchivo(${Number(a.id)})" title="Reemplazar el PDF" aria-label="Reemplazar el PDF"><span class="mi" aria-hidden="true">upload_file</span></button>`;
+    else pdf = `<button class="ac-btn-pdf subir" onclick="acElegirArchivo(${Number(a.id)})"><span class="mi" aria-hidden="true">upload</span>Subir PDF</button>`;
+    return `<tr>
+      ${todos ? `<td class="ac-libro-col">${eqEsc(acNombreLibro(acLibro(a.libro_id), true))}</td>` : ''}
+      <td class="ac-folios">${a.folio_desde === a.folio_hasta ? a.folio_desde : `${a.folio_desde} – ${a.folio_hasta}`}<small>${n} folio${n === 1 ? '' : 's'}</small></td>
+      <td class="nw">${a.fecha ? fmtFecha(a.fecha) : '—'}</td>
+      <td class="ac-desc">${eqEsc(a.descripcion)}</td>
+      <td class="ac-pdf">${pdf}</td>
+      <td class="text-center text-nowrap">
+        <button class="btn-accion edit" onclick="acEditarActa(${Number(a.id)})" title="Modificar" aria-label="Modificar"><span class="mi" aria-hidden="true">edit</span></button>
+        ${esAdmin ? `<button class="btn-accion del" onclick="confirmarBorrar(()=>acBorrarActa(${Number(a.id)}))" title="Borrar" aria-label="Borrar"><span class="mi" aria-hidden="true">delete</span></button>` : ''}
+      </td></tr>`;
+  }).join('') || `<tr><td colspan="${cols}" style="text-align:center;padding:36px;color:var(--texto-sec)">${
+      q ? 'No hay actas que coincidan con la búsqueda.' : 'Este libro todavía no tiene actas cargadas.'}</td></tr>`;
+}
+
+// ── Libros ────────────────────────────────────────────────────
+function acNuevoLibro() {
+  document.getElementById('tituloModalACLibro').textContent = 'Nuevo libro';
+  document.getElementById('acl_id').value = '';
+  const max = AC.libros.reduce((m, l) => Math.max(m, l.numero), 0);
+  document.getElementById('acl_numero').value = max + 1;
+  document.getElementById('acl_nombre').value = '';
+  document.getElementById('acl_folios').value = 200;
+  document.getElementById('acl_obs').value = '';
+  document.getElementById('acl_btnBorrar').style.display = 'none';
+  abrirModal('modalACLibro');
+}
+function acEditarLibro(id) {
+  const l = acLibro(id); if (!l) return;
+  document.getElementById('tituloModalACLibro').textContent = 'Libro Nº ' + l.numero;
+  document.getElementById('acl_id').value = l.id;
+  document.getElementById('acl_numero').value = l.numero;
+  document.getElementById('acl_nombre').value = l.nombre || '';
+  document.getElementById('acl_folios').value = l.folios;
+  document.getElementById('acl_obs').value = l.observacion || '';
+  const esAdmin = !!(currentUser && currentUser.rol === 'admin');
+  document.getElementById('acl_btnBorrar').style.display = esAdmin && !acActasDe(id).length ? '' : 'none';
+  abrirModal('modalACLibro');
+}
+async function acGuardarLibro() {
+  const id = document.getElementById('acl_id').value || null;
+  const numero = parseInt(document.getElementById('acl_numero').value, 10);
+  const folios = parseInt(document.getElementById('acl_folios').value, 10);
+  const nombre = document.getElementById('acl_nombre').value.trim().replace(/\s+/g, ' ');
+  const observacion = document.getElementById('acl_obs').value.trim();
+  if (!numero || numero < 1) { mostrarToast('Indicá el número de libro', 'warning'); return; }
+  if (!folios || folios < 1) { mostrarToast('Indicá la cantidad de folios', 'warning'); return; }
+  if (AC.libros.some(l => l.numero === numero && Number(l.id) !== Number(id))) { mostrarToast(`Ya existe el Libro ${numero}`, 'warning'); return; }
+  if (id) {
+    const usados = acUltimoFolio(id);
+    if (folios < usados && !confirm(`Ese libro ya tiene actas hasta el folio ${usados}. ¿Guardar igual con ${folios} folios?`)) return;
+  }
+  const fila = { numero, folios, nombre: nombre || null, observacion: observacion || null };
+  const res = id ? await sb.from(AC_T_LIBROS).update(fila).eq('id', id).select().single()
+                 : await sb.from(AC_T_LIBROS).insert(fila).select().single();
+  if (res.error) {
+    mostrarToast(/duplicate|23505/i.test(res.error.message + res.error.code) ? `Ya existe el Libro ${numero}` : 'No se pudo guardar: ' + res.error.message, 'danger');
+    return;
+  }
+  AC.libroSel = res.data.id;
+  cerrarModal('modalACLibro');
+  mostrarToast(id ? 'Libro actualizado' : `Libro ${numero} creado`);
+  await acCargar();
+}
+async function acBorrarLibro() {
+  const id = document.getElementById('acl_id').value;
+  if (!id || acActasDe(id).length) return;
+  if (!confirm('¿Borrar este libro? (no tiene actas cargadas)')) return;
+  const { error } = await sb.from(AC_T_LIBROS).delete().eq('id', id);
+  if (error) { mostrarToast('No se pudo borrar: ' + error.message, 'danger'); return; }
+  cerrarModal('modalACLibro');
+  mostrarToast('Libro borrado');
+  AC.libroSel = null;
+  await acCargar();
+}
+
+// ── Actas: formulario ─────────────────────────────────────────
+function acLlenarLibros(sel) {
+  document.getElementById('ac_libro').innerHTML = AC.libros.map(l =>
+    `<option value="${Number(l.id)}" ${Number(l.id) === Number(sel) ? 'selected' : ''}>${eqEsc(acNombreLibro(l))}</option>`).join('');
+}
+function acNuevaActa() {
+  if (!AC.cargado) { mostrarToast('Todavía se están cargando las actas', 'warning'); return; }
+  if (!AC.libros.length) { mostrarToast('Primero cargá un libro', 'warning'); acNuevoLibro(); return; }
+  const libroId = AC.libroSel || AC.libros[0].id;
+  document.getElementById('tituloModalAC').textContent = 'Nueva acta';
+  document.getElementById('ac_id').value = '';
+  acLlenarLibros(libroId);
+  document.getElementById('ac_fecha').value = eqHoy();
+  const sig = acUltimoFolio(libroId) + 1;
+  document.getElementById('ac_desde').value = sig;
+  document.getElementById('ac_hasta').value = sig;
+  document.getElementById('ac_desc').value = '';
+  document.getElementById('ac_pdf').value = '';
+  acMostrarPdfActual(null);
+  acActualizarFolios();
+  abrirModal('modalAC');
+  setTimeout(() => document.getElementById('ac_hasta').focus(), 300);
+}
+function acEditarActa(id) {
+  const a = AC.actas.find(x => Number(x.id) === Number(id)); if (!a) return;
+  document.getElementById('tituloModalAC').textContent = `Acta · ${acNombreLibro(acLibro(a.libro_id), true)}, folio${a.folio_desde === a.folio_hasta ? ' ' + a.folio_desde : 's ' + a.folio_desde + ' a ' + a.folio_hasta}`;
+  document.getElementById('ac_id').value = a.id;
+  acLlenarLibros(a.libro_id);
+  document.getElementById('ac_fecha').value = a.fecha || '';
+  document.getElementById('ac_desde').value = a.folio_desde;
+  document.getElementById('ac_hasta').value = a.folio_hasta;
+  document.getElementById('ac_desc').value = a.descripcion || '';
+  document.getElementById('ac_pdf').value = '';
+  acMostrarPdfActual(a);
+  acActualizarFolios();
+  abrirModal('modalAC');
+}
+function acMostrarPdfActual(a) {
+  const el = document.getElementById('ac_pdfActual');
+  const url = a && acPdfUrl(a.pdf_id);
+  if (!url) { el.style.display = 'none'; el.innerHTML = ''; return; }
+  el.style.display = '';
+  el.innerHTML = `<span class="mi" aria-hidden="true" style="color:#b91c1c">picture_as_pdf</span>
+    <span>${eqEsc(a.pdf_nombre || 'PDF cargado')}</span>
+    <a href="${url}" target="_blank" rel="noopener">Ver</a>
+    <button type="button" class="quitar" onclick="acQuitarPdf(${Number(a.id)})">Quitar PDF</button>
+    <span class="text-muted" style="font-size:.76rem">Si elegís otro archivo abajo, reemplaza a este.</span>`;
+}
+function acCambioLibro() {
+  if (document.getElementById('ac_id').value) { acActualizarFolios(); return; }
+  const sig = acUltimoFolio(document.getElementById('ac_libro').value) + 1;
+  document.getElementById('ac_desde').value = sig;
+  document.getElementById('ac_hasta').value = sig;
+  acActualizarFolios();
+}
+function acCambioDesde() {
+  const d = parseInt(document.getElementById('ac_desde').value, 10);
+  const hEl = document.getElementById('ac_hasta');
+  if (d && (!parseInt(hEl.value, 10) || parseInt(hEl.value, 10) < d)) hEl.value = d;
+  acActualizarFolios();
+}
+// Explica cuántos folios ocupa y avisa superposiciones / saltos / fin del libro
+function acActualizarFolios() {
+  const id = document.getElementById('ac_id').value || null;
+  const libro = acLibro(document.getElementById('ac_libro').value);
+  const d = parseInt(document.getElementById('ac_desde').value, 10);
+  const h = parseInt(document.getElementById('ac_hasta').value, 10);
+  const info = document.getElementById('ac_folioInfo');
+  if (!libro || !d || !h) { info.innerHTML = ''; return; }
+  const partes = [];
+  if (h < d) { info.innerHTML = '<span class="error">El folio "hasta" no puede ser menor que "desde".</span>'; return; }
+  partes.push(`Ocupa <b>${h - d + 1}</b> folio${h === d ? '' : 's'}.`);
+  const ultimo = acUltimoFolio(libro.id, id);
+  if (!id) partes.push(`Último folio usado en el libro: ${ultimo || 'ninguno'}.`);
+  const otras = acActasDe(libro.id).filter(a => Number(a.id) !== Number(id));
+  const choca = otras.filter(a => a.folio_desde <= h && a.folio_hasta >= d).sort((a, b) => a.folio_desde - b.folio_desde);
+  choca.forEach(a => {
+    const fol = a.folio_desde === a.folio_hasta ? `el folio ${a.folio_desde}` : `los folios ${a.folio_desde}–${a.folio_hasta}`;
+    partes.push(`<span class="aviso">Comparte ${fol} con: "${eqEsc(String(a.descripcion).slice(0, 60))}"</span>`);
+  });
+  if (!id && d > ultimo + 1) partes.push(`<span class="aviso">Quedan sin registrar los folios ${ultimo + 1}${d - 1 > ultimo + 1 ? ' a ' + (d - 1) : ''}.</span>`);
+  if (h > libro.folios) partes.push(`<span class="aviso">El libro tiene ${libro.folios} folios.</span>`);
+  info.innerHTML = partes.join(' ');
+}
+
+async function acGuardarActa() {
+  const id = document.getElementById('ac_id').value || null;
+  const libro_id = Number(document.getElementById('ac_libro').value);
+  const fecha = document.getElementById('ac_fecha').value || null;
+  const folio_desde = parseInt(document.getElementById('ac_desde').value, 10);
+  const folio_hasta = parseInt(document.getElementById('ac_hasta').value, 10);
+  const descripcion = document.getElementById('ac_desc').value.trim();
+  const archivo = document.getElementById('ac_pdf').files[0] || null;
+  if (!libro_id) { mostrarToast('Elegí el libro', 'warning'); return; }
+  if (!folio_desde || folio_desde < 1 || !folio_hasta) { mostrarToast('Indicá los folios', 'warning'); return; }
+  if (folio_hasta < folio_desde) { mostrarToast('El folio "hasta" no puede ser menor que "desde"', 'warning'); return; }
+  if (!descripcion) { mostrarToast('Escribí una breve descripción del acta', 'warning'); return; }
+  if (archivo && !acValidarArchivo(archivo)) return;
+
+  const btn = document.getElementById('ac_btnGuardar'); btn.disabled = true;
+  try {
+    const fila = { libro_id, fecha, folio_desde, folio_hasta, descripcion };
+    const res = id ? await sb.from(AC_T_ACTAS).update(fila).eq('id', id).select().single()
+                   : await sb.from(AC_T_ACTAS).insert(Object.assign({ cargado_por: currentUser ? currentUser.user : null }, fila)).select().single();
+    if (res.error) throw res.error;
+    AC.libroSel = libro_id;
+    cerrarModal('modalAC');
+    mostrarToast(id ? 'Acta modificada' : 'Acta registrada');
+    await acCargar();
+    if (archivo) await acSubirPDF(res.data.id, archivo);
+  } catch (err) {
+    console.error(err);
+    mostrarToast('No se pudo guardar: ' + (err.message || err), 'danger');
+  } finally { btn.disabled = false; }
+}
+async function acBorrarActa(id) {
+  const a = AC.actas.find(x => Number(x.id) === Number(id));
+  const { error } = await sb.from(AC_T_ACTAS).delete().eq('id', id);
+  if (error) { mostrarToast('No se pudo borrar: ' + error.message, 'danger'); return; }
+  if (a && a.pdf_id) acLlamarDrive({ accion: 'quitar', id: a.pdf_id }).catch(() => {});  // el PDF va a la papelera de Drive
+  mostrarToast('Acta borrada');
+  await acCargar();
+}
+
+// ── PDF en Google Drive ───────────────────────────────────────
+function acValidarArchivo(f) {
+  if (!acDriveConfigurado()) {
+    mostrarToast('Falta configurar la subida a Drive (ACTAS_DRIVE_URL). Ver actas_drive.gs', 'warning');
+    return false;
+  }
+  if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') { mostrarToast('El archivo tiene que ser un PDF', 'warning'); return false; }
+  if (f.size > AC_MAX_MB * 1024 * 1024) { mostrarToast(`El PDF pesa más de ${AC_MAX_MB} MB. Escanealo en menor resolución o dividilo.`, 'warning'); return false; }
+  return true;
+}
+function acElegirArchivo(actaId) {
+  if (!acDriveConfigurado()) { acValidarArchivo({ name: '', size: 0 }); return; }
+  AC.pendienteSubir = actaId;
+  const inp = document.getElementById('acArchivo'); inp.value = ''; inp.click();
+}
+function acArchivoElegido(inp) {
+  const f = inp.files[0]; const id = AC.pendienteSubir;
+  AC.pendienteSubir = null;
+  if (f && id && acValidarArchivo(f)) acSubirPDF(id, f);
+}
+function acLeerBase64(f) {
+  return new Promise((ok, mal) => {
+    const r = new FileReader();
+    r.onload = () => ok(String(r.result).split(',')[1] || '');
+    r.onerror = () => mal(new Error('No se pudo leer el archivo'));
+    r.readAsDataURL(f);
+  });
+}
+async function acLlamarDrive(datos) {
+  const resp = await fetch(ACTAS_DRIVE_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // evita la verificación previa (CORS) de Apps Script
+    body: JSON.stringify(datos),
+  });
+  let r;
+  try { r = await resp.json(); } catch (_) { throw new Error('Respuesta inválida del servidor de Drive'); }
+  if (!r.ok) throw new Error(r.error || 'Error en Drive');
+  return r;
+}
+async function acSubirPDF(actaId, archivo) {
+  const a = AC.actas.find(x => Number(x.id) === Number(actaId)); if (!a) return;
+  const libro = acLibro(a.libro_id);
+  const fol = a.folio_desde === a.folio_hasta ? `Folio ${a.folio_desde}` : `Folios ${a.folio_desde} a ${a.folio_hasta}`;
+  const nombre = [acNombreLibro(libro, true), fol, a.fecha || '', String(a.descripcion || '').slice(0, 60)]
+    .filter(Boolean).join(' - ') + '.pdf';
+  AC.subiendo.add(Number(actaId)); acRenderActas();
+  try {
+    const base64 = await acLeerBase64(archivo);
+    const r = await acLlamarDrive({ accion: 'subir', base64, nombre, libro: { numero: libro.numero, nombre: libro.nombre || '' }, reemplaza: a.pdf_id || null });
+    const { error } = await sb.from(AC_T_ACTAS).update({ pdf_id: r.id, pdf_nombre: r.nombre }).eq('id', actaId);
+    if (error) throw error;
+    mostrarToast('PDF subido a Drive' + (r.carpeta ? ` (carpeta ${r.carpeta})` : ''));
+  } catch (err) {
+    console.error('Subir PDF:', err);
+    mostrarToast('No se pudo subir el PDF: ' + (err.message || err), 'danger');
+  } finally {
+    AC.subiendo.delete(Number(actaId));
+    await acCargar();
+  }
+}
+async function acQuitarPdf(actaId) {
+  const a = AC.actas.find(x => Number(x.id) === Number(actaId)); if (!a || !a.pdf_id) return;
+  if (!confirm('¿Quitar el PDF de esta acta? El archivo va a la papelera de Drive.')) return;
+  const { error } = await sb.from(AC_T_ACTAS).update({ pdf_id: null, pdf_nombre: null }).eq('id', actaId);
+  if (error) { mostrarToast('No se pudo quitar: ' + error.message, 'danger'); return; }
+  if (acDriveConfigurado()) acLlamarDrive({ accion: 'quitar', id: a.pdf_id }).catch(() => {});
+  mostrarToast('PDF quitado');
+  await acCargar();
+  acEditarActa(actaId);
+}
+
+// ── Excel ─────────────────────────────────────────────────────
+function acExcel() {
+  if (typeof XLSX === 'undefined') { mostrarToast('No se pudo cargar la librería de Excel. Revisá la conexión.', 'danger'); return; }
+  if (!AC.actas.length) { mostrarToast('No hay actas para exportar', 'warning'); return; }
+  const filas = AC.actas.slice().sort((a, b) =>
+    (acLibro(b.libro_id) || {}).numero - (acLibro(a.libro_id) || {}).numero || acOrden(a, b)).map(a => {
+    const l = acLibro(a.libro_id) || {};
+    return {
+      'Libro': l.numero, 'Nombre del libro': l.nombre || '', 'Folio desde': a.folio_desde, 'Folio hasta': a.folio_hasta,
+      'Folios': a.folio_hasta - a.folio_desde + 1, 'Fecha': a.fecha ? fmtFecha(a.fecha) : '', 'Descripción': a.descripcion,
+      'PDF': acPdfUrl(a.pdf_id) || '', 'Cargado por': a.cargado_por || '',
+    };
+  });
+  const hoja = XLSX.utils.json_to_sheet(filas);
+  hoja['!cols'] = [{ wch: 7 }, { wch: 25 }, { wch: 11 }, { wch: 11 }, { wch: 7 }, { wch: 11 }, { wch: 60 }, { wch: 50 }, { wch: 14 }];
+  const libro = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(libro, hoja, 'Actas');
+  XLSX.writeFile(libro, `Actas_DETyFP_${eqHoy()}.xlsx`);
+  mostrarToast(`Excel generado: ${filas.length} actas`);
+}
+
 // ══════════════════════════════════════════════════
 //  PDFs
 // ══════════════════════════════════════════════════
@@ -4071,8 +4997,9 @@ function importarDatos(inp){
 // Precargar la lista de usuarios desde Supabase al abrir la página
 cargarUsuarios();
 
-['modalV','modalEX','modalL','modalSD'].forEach(id=>{
-  document.getElementById(id).addEventListener('hidden.bs.modal',()=>{
+['modalEX','modalL','modalSD'].forEach(id=>{
+  const m = document.getElementById(id); if (!m) return;
+  m.addEventListener('hidden.bs.modal',()=>{
     document.querySelectorAll('#'+id+' input, #'+id+' select, #'+id+' textarea').forEach(el=>el.value='');
   });
 });
