@@ -681,6 +681,21 @@ input[id^="buscar"] {
 .pag-rango { display: flex; align-items: center; gap: 8px; }
 .pag-rango input { width: 90px; }
 .pag-botones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+
+/* ── Nº de orden editable y aviso de saltos ── */
+.orden-box {
+  display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap;
+  background: var(--azul-claro); border: 1px solid #c9daf3; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px;
+}
+.orden-campo { width: 140px; }
+.orden-campo .form-label { display: flex; align-items: center; gap: 4px; color: var(--azul); }
+.orden-campo input { font-weight: 700; font-size: 1rem; color: var(--azul); }
+.orden-info { flex: 1; min-width: 220px; font-size: .82rem; color: #334155; line-height: 1.45; padding-top: 2px; }
+.orden-info b { color: var(--azul); }
+.orden-info .aviso { color: #92400e; }
+.orden-info .error { color: #b91c1c; }
+.aviso-huecos { background: #f1f5ff; border-color: #c9daf3; color: var(--azul); }
+.aviso-huecos .mi { color: var(--azul-med); }
 </style>
 </head>
 <body>
@@ -803,6 +818,7 @@ input[id^="buscar"] {
           </div>
         </div>
         <div class="ar-aviso" id="avisoAnioNE" style="display:none"></div>
+        <div class="ar-aviso aviso-huecos" id="avisoHuecosNE" style="display:none"></div>
         <div class="table-responsive">
           <table class="table table-hover" id="tbNE">
             <thead><tr>
@@ -828,6 +844,7 @@ input[id^="buscar"] {
           </div>
         </div>
         <div class="ar-aviso" id="avisoAnioNS" style="display:none"></div>
+        <div class="ar-aviso aviso-huecos" id="avisoHuecosNS" style="display:none"></div>
         <div class="table-responsive">
           <table class="table table-hover" id="tbNS">
             <thead><tr>
@@ -1243,6 +1260,14 @@ input[id^="buscar"] {
     <div class="modal-body">
       <input type="hidden" id="ne_id">
       <!-- Sólo visible al usar el botón "Intercalar" -->
+      <!-- Sólo visible al editar (administradores): cambiar el Nº de orden -->
+      <div id="ne_ordenBox" class="orden-box" style="display:none">
+        <div class="orden-campo">
+          <label class="form-label mb-1" for="ne_orden"><span class="mi" aria-hidden="true">tag</span>Nº de orden</label>
+          <input type="number" min="1" step="1" class="form-control form-control-sm" id="ne_orden" oninput="actualizarInfoOrden('notasEntrada','ne')">
+        </div>
+        <div class="orden-info" id="ne_ordenInfo"></div>
+      </div>
       <div id="ne_intercalarBox" class="alert alert-warning py-2 mb-3" style="display:none">
         <div class="row g-2 align-items-end">
           <div class="col-sm-4">
@@ -1406,6 +1431,14 @@ input[id^="buscar"] {
     <div class="modal-body">
       <input type="hidden" id="ns_id">
       <!-- Sólo visible al usar el botón "Intercalar" -->
+      <!-- Sólo visible al editar (administradores): cambiar el Nº de orden -->
+      <div id="ns_ordenBox" class="orden-box" style="display:none">
+        <div class="orden-campo">
+          <label class="form-label mb-1" for="ns_orden"><span class="mi" aria-hidden="true">tag</span>Nº de orden</label>
+          <input type="number" min="1" step="1" class="form-control form-control-sm" id="ns_orden" oninput="actualizarInfoOrden('notasSalida','ns')">
+        </div>
+        <div class="orden-info" id="ns_ordenInfo"></div>
+      </div>
       <div id="ns_intercalarBox" class="alert alert-warning py-2 mb-3" style="display:none">
         <div class="row g-2 align-items-end">
           <div class="col-sm-4">
@@ -2847,6 +2880,7 @@ function formatHoraES(h) {
 
 function renderNE() {
   arActualizarAvisos();
+  actualizarAvisoHuecos('notasEntrada', 'NE');
   const tb = document.getElementById('bodyNE');
   tb.innerHTML='';
   const isAdmin = currentUser && currentUser.rol==='admin';
@@ -2889,8 +2923,10 @@ async function guardarNE() {
     observacion: document.getElementById('ne_observacion').value,
   };
 
+  const nuevoNum = intercalando ? null : ordenNuevo('notasEntrada', 'ne', id);
+  if (nuevoNum === false) return;
   if (intercalando) await guardarIntercalado('notasEntrada', 'ne', reg, 'modalNE');
-  else              await guardarRegistro('notasEntrada', id, reg, 'modalNE');
+  else if (await guardarRegistro('notasEntrada', id, reg, 'modalNE') && nuevoNum) await moverNumero('notasEntrada', id, nuevoNum);
 }
 
 function agregarNE() {
@@ -2915,6 +2951,7 @@ function editarNE(id) {
   document.getElementById('ne_fechares').value = fechaInput(r.fechares);
   document.getElementById('ne_hora').value     = horaInput(r.hora);
   modoIntercalar('ne', false);
+  mostrarOrdenEdicion('notasEntrada', 'ne', r.id);
   abrirModal('modalNE');
 }
 
@@ -2927,6 +2964,7 @@ async function borrarNE(id) {
 // ══════════════════════════════════════════════════
 function renderNS() {
   arActualizarAvisos();
+  actualizarAvisoHuecos('notasSalida', 'NS');
   const tb = document.getElementById('bodyNS');
   tb.innerHTML='';
   const isAdmin = currentUser && currentUser.rol==='admin';
@@ -2958,8 +2996,10 @@ async function guardarNS() {
     area1:    document.getElementById('ns_area1').value
   };
 
+  const nuevoNum = intercalando ? null : ordenNuevo('notasSalida', 'ns', id);
+  if (nuevoNum === false) return;
   if (intercalando) await guardarIntercalado('notasSalida', 'ns', reg, 'modalNS');
-  else              await guardarRegistro('notasSalida', id, reg, 'modalNS');
+  else if (await guardarRegistro('notasSalida', id, reg, 'modalNS') && nuevoNum) await moverNumero('notasSalida', id, nuevoNum);
 }
 function agregarNS() {
   document.getElementById('tituloModalNS').textContent='Nueva Nota de Salida';
@@ -2979,10 +3019,152 @@ function editarNS(id) {
   document.getElementById('ns_fechasal').value = fechaInput(r.fechasal);
   document.getElementById('ns_hora1').value    = horaInput(r.hora1);
   modoIntercalar('ns', false);
+  mostrarOrdenEdicion('notasSalida', 'ns', r.id);
   abrirModal('modalNS');
 }
 async function borrarNS(id){
   await borrarRegistro('notasSalida', id);
+}
+
+// ══════════════════════════════════════════════════
+//  Nº DE ORDEN EDITABLE (Notas de Entrada y de Salida)
+//  Al editar una nota, un administrador puede cambiar su número.
+//  Supabase la mueve con mover_registro(): si el número está ocupado
+//  corre sólo las notas necesarias (hasta el primer hueco), así nunca
+//  hay dos notas con el mismo número. compactar_numeracion() cierra
+//  los saltos. Ver numeracion_notas.sql.
+// ══════════════════════════════════════════════════
+function esAdminActual() { return !!(currentUser && currentUser.rol === 'admin'); }
+
+function mostrarOrdenEdicion(seccion, px, id) {
+  const box = document.getElementById(px + '_ordenBox');
+  if (!box) return;
+  if (!seccion || !id || !esAdminActual()) { box.style.display = 'none'; return; }
+  const inp = document.getElementById(px + '_orden');
+  inp.value = id;
+  inp.dataset.original = id;
+  box.style.display = '';
+  actualizarInfoOrden(seccion, px);
+}
+
+// Simula el movimiento (mismo criterio que mover_registro en Supabase)
+function simularMovimiento(ids, desde, hasta) {
+  const max = Math.max(...ids);
+  hasta = Math.min(hasta, max);
+  const ocupados = new Set(ids); ocupados.delete(desde);
+  const cambios = [];
+  if (hasta !== desde && ocupados.has(hasta)) {
+    if (hasta < desde) {
+      let libre = hasta; while (ocupados.has(libre) && libre < desde) libre++;
+      for (let n = libre - 1; n >= hasta; n--) cambios.push([n, n + 1]);
+    } else {
+      let libre = hasta; while (ocupados.has(libre) && libre > desde) libre--;
+      for (let n = libre + 1; n <= hasta; n++) cambios.push([n, n - 1]);
+    }
+  }
+  return { hasta, cambios };
+}
+
+function actualizarInfoOrden(seccion, px) {
+  const inp = document.getElementById(px + '_orden');
+  const info = document.getElementById(px + '_ordenInfo');
+  const orig = Number(inp.dataset.original);
+  const nuevo = parseInt(inp.value, 10);
+  const arr = datosDeSeccion(seccion);
+  const ids = arr.map(r => Number(r.id)).filter(n => !isNaN(n));
+  const max = Math.max(...ids);
+  if (!inp.value || nuevo === orig) {
+    info.innerHTML = `Para cambiar el número de esta nota, escribí el nuevo. Las demás se reacomodan solas, sin repetir números.`;
+    return;
+  }
+  if (!nuevo || nuevo < 1) { info.innerHTML = '<span class="error">El número tiene que ser 1 o mayor.</span>'; return; }
+  const sim = simularMovimiento(ids, orig, nuevo);
+  const partes = [`Pasa del <b>Nº ${orig}</b> al <b>Nº ${sim.hasta}</b>.`];
+  if (nuevo > max) partes.push(`<span class="aviso">El último número es el ${max}: queda como Nº ${sim.hasta}.</span>`);
+  if (!sim.cambios.length) {
+    partes.push(sim.hasta === orig ? '' : `El Nº ${sim.hasta} está libre: ninguna otra nota cambia.`);
+  } else {
+    const ocupa = buscarPorId(arr, sim.hasta);
+    const res = ocupa ? resumenNota(seccion, ocupa) : '';
+    const de = sim.cambios.map(c => c[0]), a = sim.cambios.map(c => c[1]);
+    const rango = l => Math.min(...l) === Math.max(...l) ? `${l[0]}` : `${Math.min(...l)} al ${Math.max(...l)}`;
+    partes.push(`El Nº ${sim.hasta} ya lo tiene otra nota${res ? ` (${eqEsc(res)})` : ''}: ` +
+      `${sim.cambios.length === 1 ? `pasa al Nº ${a[0]}` : `las notas Nº ${rango(de)} pasan a ser Nº ${rango(a)}`}.`);
+  }
+  if (orig < Math.max(...ids) && !sim.cambios.some(c => c[1] === orig)) partes.push(`<span class="aviso">El Nº ${orig} queda libre (podés cerrar el salto después).</span>`);
+  info.innerHTML = partes.filter(Boolean).join(' ');
+}
+
+// Devuelve el número nuevo, null si no cambia, o false si es inválido
+function ordenNuevo(seccion, px, id) {
+  const box = document.getElementById(px + '_ordenBox');
+  if (!id || !box || box.style.display === 'none') return null;
+  const inp = document.getElementById(px + '_orden');
+  const n = parseInt(inp.value, 10);
+  if (!inp.value || n === Number(inp.dataset.original)) return null;
+  if (!n || n < 1) { mostrarToast('El Nº de orden tiene que ser 1 o mayor', 'warning'); return false; }
+  return n;
+}
+
+async function moverNumero(seccion, desde, hasta) {
+  try {
+    await asegurarEsquema();
+    const { data, error } = await sb.rpc('mover_registro', { p_tabla: ESQUEMA[seccion].tabla, p_desde: Number(desde), p_hasta: Number(hasta) });
+    if (error) {
+      if (/mover_registro/i.test(error.message || '') && /find|exist|schema cache/i.test(error.message || '')) throw new Error('Falta ejecutar numeracion_notas.sql en Supabase.');
+      throw error;
+    }
+    await recargarSeccion(seccion);
+    mostrarToast(`La nota pasó del Nº ${desde} al Nº ${data}`);
+  } catch (err) {
+    console.error('Cambiar número:', err);
+    mostrarToast('Los datos se guardaron, pero no se pudo cambiar el número: ' + (err.message || err), 'danger');
+  }
+}
+
+// Números que faltan entre 1 y el último
+function huecosNumeracion(seccion) {
+  const ids = new Set(datosDeSeccion(seccion).map(r => Number(r.id)));
+  const max = Math.max(0, ...ids);
+  const faltan = [];
+  for (let n = 1; n <= max; n++) if (!ids.has(n)) faltan.push(n);
+  return faltan;
+}
+function rangosTexto(lista) {
+  const r = [];
+  lista.forEach(n => { const u = r[r.length - 1]; if (u && n === u[1] + 1) u[1] = n; else r.push([n, n]); });
+  return r.map(([a, b]) => a === b ? `${a}` : `${a} al ${b}`).join(', ');
+}
+function actualizarAvisoHuecos(seccion, PX) {
+  const el = document.getElementById('avisoHuecos' + PX);
+  if (!el) return;
+  const faltan = esAdminActual() ? huecosNumeracion(seccion) : [];
+  if (!faltan.length) { el.style.display = 'none'; el.innerHTML = ''; return; }
+  el.style.display = '';
+  el.innerHTML = `<span class="mi" aria-hidden="true">format_list_numbered</span>
+    <span class="txt">Hay saltos en la numeración: falta${faltan.length === 1 ? ' el' : 'n los'} <b>Nº ${rangosTexto(faltan.slice(0, 30))}${faltan.length > 30 ? '…' : ''}</b>.</span>
+    <button class="btn btn-outline-primary btn-sm" onclick="cerrarHuecos('${seccion}')"><span class="mi" aria-hidden="true">format_line_spacing</span>Cerrar huecos</button>`;
+}
+async function cerrarHuecos(seccion) {
+  const arr = datosDeSeccion(seccion).map(r => Number(r.id)).sort((a, b) => a - b);
+  const cambian = arr.filter((id, i) => id !== i + 1);
+  if (!cambian.length) return;
+  if (!confirm(`Se renumeran las notas para que queden seguidas, del Nº 1 al Nº ${arr.length}.\n\n` +
+               `${cambian.length} nota${cambian.length === 1 ? '' : 's'} cambia${cambian.length === 1 ? '' : 'n'} de número ` +
+               `(desde el Nº ${cambian[0]} en adelante bajan para ocupar los saltos).\n\n¿Continuar?`)) return;
+  try {
+    await asegurarEsquema();
+    const { data, error } = await sb.rpc('compactar_numeracion', { p_tabla: ESQUEMA[seccion].tabla });
+    if (error) {
+      if (/compactar_numeracion/i.test(error.message || '') && /find|exist|schema cache/i.test(error.message || '')) throw new Error('Falta ejecutar numeracion_notas.sql en Supabase.');
+      throw error;
+    }
+    await recargarSeccion(seccion);
+    mostrarToast(`Numeración corregida: ${data} nota${data === 1 ? '' : 's'} cambiaron de número`);
+  } catch (err) {
+    console.error('Cerrar huecos:', err);
+    mostrarToast('No se pudo corregir la numeración: ' + (err.message || err), 'danger');
+  }
 }
 
 // ══════════════════════════════════════════════════
@@ -2992,6 +3174,7 @@ async function borrarNS(id){
 //  solo paso con la función intercalar_registro().
 // ══════════════════════════════════════════════════
 function modoIntercalar(px, activo) {
+  if (activo || !document.getElementById(px + '_id').value) mostrarOrdenEdicion(null, px, null);
   document.getElementById(px + '_intercalarBox').style.display = activo ? '' : 'none';
   if (!activo) document.getElementById(px + '_posicion').value = '';
 }
