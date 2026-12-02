@@ -696,6 +696,12 @@ input[id^="buscar"] {
 .orden-info .error { color: #b91c1c; }
 .aviso-huecos { background: #f1f5ff; border-color: #c9daf3; color: var(--azul); }
 .aviso-huecos .mi { color: var(--azul-med); }
+
+/* ── Actas: Nº de acta ── */
+#tbAC td.ac-numero { white-space: nowrap; font-weight: 700; color: var(--azul); font-variant-numeric: tabular-nums; }
+#tbAC td.ac-numero .ac-sin-numero { color: #a3acb9; font-weight: 400; }
+#tbAC tbody td:first-child { min-width: 0; }
+.ac-numero-input { font-weight: 700; color: var(--azul); }
 </style>
 </head>
 <body>
@@ -1042,7 +1048,7 @@ input[id^="buscar"] {
         <div class="page-header">
           <h2><span class="mi me-2" aria-hidden="true">menu_book</span>Actas de DETyFP</h2>
           <div class="actions">
-            <input type="text" id="buscarAC" class="form-control form-control-sm" placeholder="Buscar descripción o Nº de folio..." title="Escribí un número para encontrar el acta que contiene ese folio" style="width:270px" oninput="acRenderActas()">
+            <input type="text" id="buscarAC" class="form-control form-control-sm" placeholder="Buscar descripción, Nº de acta o folio..." title="Escribí un número para encontrar ese Nº de acta o el acta que contiene ese folio" style="width:270px" oninput="acRenderActas()">
             <label class="ac-todos"><input type="checkbox" id="acBuscarTodos" onchange="acRenderActas()"> en todos los libros</label>
             <button class="btn btn-sm btn-outline-success" title="Descargar Excel de todas las actas" onclick="acExcel()"><span class="mi" aria-hidden="true">table_view</span></button>
             <button class="btn btn-primary btn-sm" onclick="acNuevaActa()"><span class="mi" aria-hidden="true">add</span>Nueva acta</button>
@@ -1480,11 +1486,15 @@ input[id^="buscar"] {
           <label class="form-label" for="ac_fecha">Fecha del acta</label>
           <input type="date" class="form-control form-control-sm" id="ac_fecha">
         </div>
-        <div class="col-6 col-sm-3">
+        <div class="col-4 col-sm-2">
+          <label class="form-label" for="ac_numero">Nº de acta</label>
+          <input type="number" min="1" step="1" class="form-control form-control-sm ac-numero-input" id="ac_numero" oninput="acActualizarFolios()">
+        </div>
+        <div class="col-4 col-sm-2">
           <label class="form-label" for="ac_desde">Folio desde</label>
           <input type="number" min="1" step="1" class="form-control form-control-sm" id="ac_desde" oninput="acCambioDesde()">
         </div>
-        <div class="col-6 col-sm-3">
+        <div class="col-4 col-sm-2">
           <label class="form-label" for="ac_hasta">Folio hasta</label>
           <input type="number" min="1" step="1" class="form-control form-control-sm" id="ac_hasta" oninput="acActualizarFolios()">
         </div>
@@ -4291,6 +4301,7 @@ async function acCargar() {
     AC.libros = libros.map(l => Object.assign({}, l, { numero: Number(l.numero), folios: Number(l.folios) || 200 }));
     AC.actas = actas.map(a => Object.assign({}, a, {
       folio_desde: Number(a.folio_desde), folio_hasta: Number(a.folio_hasta),
+      numero_acta: a.numero_acta == null || a.numero_acta === '' ? null : Number(a.numero_acta),
       fecha: a.fecha ? String(a.fecha).slice(0, 10) : null,
     }));
     // PDF del libro (si todavía no se ejecutó actas_escaneos.sql, la sección funciona igual)
@@ -4358,8 +4369,9 @@ function acElegirLibro(id) {
 
 function acCoincide(a, q) {
   if (!q) return true;
-  if (/^\d+$/.test(q)) {                                   // un número: el acta que contiene ese folio
-    const f = Number(q);
+  if (/^(n[º°o]?\s*)?\d+$/.test(q)) {                      // un número: ese Nº de acta o el acta que contiene ese folio
+    const f = Number(q.replace(/\D/g, ''));
+    if (a.numero_acta === f) return true;
     if (f >= a.folio_desde && f <= a.folio_hasta) return true;
   }
   const l = acLibro(a.libro_id);
@@ -4406,8 +4418,8 @@ function acRenderActas() {
     return;
   }
 
-  thead.innerHTML = `<tr>${todos ? '<th>Libro</th>' : ''}<th>Folios</th><th>Fecha</th><th>Descripción</th><th>PDF</th><th>Acciones</th></tr>`;
-  const cols = todos ? 6 : 5;
+  thead.innerHTML = `<tr>${todos ? '<th>Libro</th>' : ''}<th>Nº acta</th><th>Folios</th><th>Fecha</th><th>Descripción</th><th>PDF</th><th>Acciones</th></tr>`;
+  const cols = todos ? 7 : 6;
   body.innerHTML = lista.map(a => {
     const n = a.folio_hasta - a.folio_desde + 1;
     const subiendo = AC.subiendo.has(Number(a.id));
@@ -4424,6 +4436,7 @@ function acRenderActas() {
     else pdf = `<button class="ac-btn-pdf subir" onclick="acElegirArchivo(${Number(a.id)})"><span class="mi" aria-hidden="true">upload</span>Subir PDF</button>`;
     return `<tr>
       ${todos ? `<td class="ac-libro-col">${eqEsc(acNombreLibro(acLibro(a.libro_id), true))}</td>` : ''}
+      <td class="ac-numero">${a.numero_acta ? a.numero_acta : '<span class="ac-sin-numero" title="Sin Nº de acta: tocá el lápiz para cargarlo">—</span>'}</td>
       <td class="ac-folios">${a.folio_desde === a.folio_hasta ? a.folio_desde : `${a.folio_desde} – ${a.folio_hasta}`}<small>${n} folio${n === 1 ? '' : 's'}</small></td>
       <td class="nw">${a.fecha ? fmtFecha(a.fecha) : '—'}</td>
       <td class="ac-desc">${eqEsc(a.descripcion)}</td>
@@ -4502,6 +4515,15 @@ function acLlenarLibros(sel) {
   document.getElementById('ac_libro').innerHTML = AC.libros.map(l =>
     `<option value="${Number(l.id)}" ${Number(l.id) === Number(sel) ? 'selected' : ''}>${eqEsc(acNombreLibro(l))}</option>`).join('');
 }
+// Nº de acta sugerido: el siguiente al más alto del libro
+// (si el libro todavía no tiene números, el siguiente al más alto de todos los libros)
+function acSiguienteNumero(libroId) {
+  const max = l => l.reduce((m, a) => Math.max(m, a.numero_acta || 0), 0);
+  const delLibro = max(acActasDe(libroId));
+  if (delLibro) return delLibro + 1;
+  const general = max(AC.actas);
+  return general ? general + 1 : '';
+}
 function acNuevaActa() {
   if (!AC.cargado) { mostrarToast('Todavía se están cargando las actas', 'warning'); return; }
   if (!AC.libros.length) { mostrarToast('Primero cargá un libro', 'warning'); acNuevoLibro(); return; }
@@ -4513,6 +4535,7 @@ function acNuevaActa() {
   const sig = acUltimoFolio(libroId) + 1;
   document.getElementById('ac_desde').value = sig;
   document.getElementById('ac_hasta').value = sig;
+  document.getElementById('ac_numero').value = acSiguienteNumero(libroId);
   document.getElementById('ac_desc').value = '';
   document.getElementById('ac_pdf').value = '';
   acMostrarPdfActual(null);
@@ -4522,12 +4545,13 @@ function acNuevaActa() {
 }
 function acEditarActa(id) {
   const a = AC.actas.find(x => Number(x.id) === Number(id)); if (!a) return;
-  document.getElementById('tituloModalAC').textContent = `Acta · ${acNombreLibro(acLibro(a.libro_id), true)}, folio${a.folio_desde === a.folio_hasta ? ' ' + a.folio_desde : 's ' + a.folio_desde + ' a ' + a.folio_hasta}`;
+  document.getElementById('tituloModalAC').textContent = `${a.numero_acta ? 'Acta Nº ' + a.numero_acta : 'Acta'} · ${acNombreLibro(acLibro(a.libro_id), true)}, folio${a.folio_desde === a.folio_hasta ? ' ' + a.folio_desde : 's ' + a.folio_desde + ' a ' + a.folio_hasta}`;
   document.getElementById('ac_id').value = a.id;
   acLlenarLibros(a.libro_id);
   document.getElementById('ac_fecha').value = a.fecha || '';
   document.getElementById('ac_desde').value = a.folio_desde;
   document.getElementById('ac_hasta').value = a.folio_hasta;
+  document.getElementById('ac_numero').value = a.numero_acta || '';
   document.getElementById('ac_desc').value = a.descripcion || '';
   document.getElementById('ac_pdf').value = '';
   acMostrarPdfActual(a);
@@ -4550,6 +4574,7 @@ function acCambioLibro() {
   const sig = acUltimoFolio(document.getElementById('ac_libro').value) + 1;
   document.getElementById('ac_desde').value = sig;
   document.getElementById('ac_hasta').value = sig;
+  document.getElementById('ac_numero').value = acSiguienteNumero(document.getElementById('ac_libro').value);
   acActualizarFolios();
 }
 function acCambioDesde() {
@@ -4567,6 +4592,10 @@ function acActualizarFolios() {
   const info = document.getElementById('ac_folioInfo');
   if (!libro || !d || !h) { info.innerHTML = ''; return; }
   const partes = [];
+  const num = parseInt(document.getElementById('ac_numero').value, 10);
+  if (document.getElementById('ac_numero').value && (!num || num < 1)) partes.push('<span class="error">El Nº de acta tiene que ser 1 o mayor.</span>');
+  const repetida = num ? acActasDe(libro.id).find(a => a.numero_acta === num && Number(a.id) !== Number(id)) : null;
+  if (repetida) partes.push(`<span class="aviso">Ya existe el Acta Nº ${num} en este libro (folios ${repetida.folio_desde}–${repetida.folio_hasta}: "${eqEsc(String(repetida.descripcion).slice(0, 50))}").</span>`);
   if (h < d) { info.innerHTML = '<span class="error">El folio "hasta" no puede ser menor que "desde".</span>'; return; }
   partes.push(`Ocupa <b>${h - d + 1}</b> folio${h === d ? '' : 's'}.`);
   const ultimo = acUltimoFolio(libro.id, id);
@@ -4589,16 +4618,21 @@ async function acGuardarActa() {
   const folio_desde = parseInt(document.getElementById('ac_desde').value, 10);
   const folio_hasta = parseInt(document.getElementById('ac_hasta').value, 10);
   const descripcion = document.getElementById('ac_desc').value.trim();
+  const numTxt = document.getElementById('ac_numero').value.trim();
+  const numero_acta = numTxt ? parseInt(numTxt, 10) : null;
   const archivo = document.getElementById('ac_pdf').files[0] || null;
   if (!libro_id) { mostrarToast('Elegí el libro', 'warning'); return; }
   if (!folio_desde || folio_desde < 1 || !folio_hasta) { mostrarToast('Indicá los folios', 'warning'); return; }
   if (folio_hasta < folio_desde) { mostrarToast('El folio "hasta" no puede ser menor que "desde"', 'warning'); return; }
+  if (numTxt && (!numero_acta || numero_acta < 1)) { mostrarToast('El Nº de acta tiene que ser 1 o mayor', 'warning'); return; }
   if (!descripcion) { mostrarToast('Escribí una breve descripción del acta', 'warning'); return; }
+  if (numero_acta && acActasDe(libro_id).some(a => a.numero_acta === numero_acta && Number(a.id) !== Number(id)) &&
+      !confirm(`Ya existe el Acta Nº ${numero_acta} en este libro. ¿Guardar igual?`)) return;
   if (archivo && !acValidarArchivo(archivo)) return;
 
   const btn = document.getElementById('ac_btnGuardar'); btn.disabled = true;
   try {
-    const fila = { libro_id, fecha, folio_desde, folio_hasta, descripcion };
+    const fila = { libro_id, numero_acta, fecha, folio_desde, folio_hasta, descripcion };
     const res = id ? await sb.from(AC_T_ACTAS).update(fila).eq('id', id).select().single()
                    : await sb.from(AC_T_ACTAS).insert(Object.assign({ cargado_por: currentUser ? currentUser.user : null }, fila)).select().single();
     if (res.error) throw res.error;
@@ -4609,7 +4643,8 @@ async function acGuardarActa() {
     if (archivo) await acSubirPDF(res.data.id, archivo);
   } catch (err) {
     console.error(err);
-    mostrarToast('No se pudo guardar: ' + (err.message || err), 'danger');
+    const m = String(err.message || err);
+    mostrarToast(/numero_acta/.test(m) ? 'Falta ejecutar actas_numero.sql en Supabase para guardar el Nº de acta.' : 'No se pudo guardar: ' + m, 'danger');
   } finally { btn.disabled = false; }
 }
 async function acBorrarActa(id) {
@@ -4664,7 +4699,7 @@ async function acSubirPDF(actaId, archivo) {
   const a = AC.actas.find(x => Number(x.id) === Number(actaId)); if (!a) return;
   const libro = acLibro(a.libro_id);
   const fol = a.folio_desde === a.folio_hasta ? `Folio ${a.folio_desde}` : `Folios ${a.folio_desde} a ${a.folio_hasta}`;
-  const nombre = [acNombreLibro(libro, true), fol, a.fecha || '', String(a.descripcion || '').slice(0, 60)]
+  const nombre = [acNombreLibro(libro, true), a.numero_acta ? `Acta ${a.numero_acta}` : '', fol, a.fecha || '', String(a.descripcion || '').slice(0, 60)]
     .filter(Boolean).join(' - ') + '.pdf';
   AC.subiendo.add(Number(actaId)); acRenderActas();
   try {
@@ -4700,7 +4735,7 @@ function acExcel() {
     (acLibro(b.libro_id) || {}).numero - (acLibro(a.libro_id) || {}).numero || acOrden(a, b)).map(a => {
     const l = acLibro(a.libro_id) || {};
     return {
-      'Libro': l.numero, 'Nombre del libro': l.nombre || '', 'Folio desde': a.folio_desde, 'Folio hasta': a.folio_hasta,
+      'Libro': l.numero, 'Nombre del libro': l.nombre || '', 'Nº de acta': a.numero_acta || '', 'Folio desde': a.folio_desde, 'Folio hasta': a.folio_hasta,
       'Folios': a.folio_hasta - a.folio_desde + 1, 'Fecha': a.fecha ? fmtFecha(a.fecha) : '', 'Descripción': a.descripcion,
       'PDF': acPdfUrl(a.pdf_id) || '',
       'En PDF del libro': (u => u ? `págs. ${u.ini} a ${u.fin}` : '')(acPaginasActa(a)),
@@ -4708,7 +4743,7 @@ function acExcel() {
     };
   });
   const hoja = XLSX.utils.json_to_sheet(filas);
-  hoja['!cols'] = [{ wch: 7 }, { wch: 25 }, { wch: 11 }, { wch: 11 }, { wch: 7 }, { wch: 11 }, { wch: 60 }, { wch: 50 }, { wch: 18 }, { wch: 14 }];
+  hoja['!cols'] = [{ wch: 7 }, { wch: 25 }, { wch: 10 }, { wch: 11 }, { wch: 11 }, { wch: 7 }, { wch: 11 }, { wch: 60 }, { wch: 50 }, { wch: 18 }, { wch: 14 }];
   const libro = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(libro, hoja, 'Actas');
   XLSX.writeFile(libro, `Actas_DETyFP_${eqHoy()}.xlsx`);
@@ -5003,7 +5038,7 @@ function acVerEnLibro(actaId) {
   AC.pagActa = { a, parte: ubic.parte };
   const partes = acPartes(a.libro_id);
   document.getElementById('tituloModalACPag').textContent =
-    `${acNombreLibro(acLibro(a.libro_id), true)} · folio${a.folio_desde === a.folio_hasta ? ' ' + a.folio_desde : 's ' + a.folio_desde + ' a ' + a.folio_hasta}`;
+    `${a.numero_acta ? 'Acta Nº ' + a.numero_acta + ' · ' : ''}${acNombreLibro(acLibro(a.libro_id), true)} · folio${a.folio_desde === a.folio_hasta ? ' ' + a.folio_desde : 's ' + a.folio_desde + ' a ' + a.folio_hasta}`;
   document.getElementById('pag_desc').textContent = a.descripcion || '';
   document.getElementById('pag_desde').value = ubic.ini;
   document.getElementById('pag_hasta').value = ubic.fin;
@@ -5031,7 +5066,7 @@ async function acExtraerPaginas(accion) {
     const out = await PDFDocument.create();
     (await out.copyPages(src, Array.from({ length: pf - pi + 1 }, (_, i) => pi - 1 + i))).forEach(p => out.addPage(p));
     const url = URL.createObjectURL(new Blob([await out.save()], { type: 'application/pdf' }));
-    const nombre = `${acNombreLibro(acLibro(a.libro_id), true)} - Folios ${a.folio_desde} a ${a.folio_hasta}${a.fecha ? ' - ' + a.fecha : ''}.pdf`;
+    const nombre = `${acNombreLibro(acLibro(a.libro_id), true)}${a.numero_acta ? ' - Acta ' + a.numero_acta : ''} - Folios ${a.folio_desde} a ${a.folio_hasta}${a.fecha ? ' - ' + a.fecha : ''}.pdf`;
     if (ventana) ventana.location.href = url;
     else { const l = document.createElement('a'); l.href = url; l.download = nombre; document.body.appendChild(l); l.click(); l.remove(); }
     setTimeout(() => URL.revokeObjectURL(url), 120000);
