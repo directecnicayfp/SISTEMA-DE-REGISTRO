@@ -702,6 +702,27 @@ input[id^="buscar"] {
 #tbAC td.ac-numero .ac-sin-numero { color: #a3acb9; font-weight: 400; }
 #tbAC tbody td:first-child { min-width: 0; }
 .ac-numero-input { font-weight: 700; color: var(--azul); }
+
+/* ── Actas: corregir folios / avisos del escaneo ── */
+.esc-parte-acc { display: inline-flex; gap: 10px; }
+.esc-parte button.corregir { color: var(--azul-med); }
+.esc-tramos { background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; padding: 8px 10px; margin: 6px 0 4px; }
+.esc-tramos-ayuda { font-size: .78rem; color: var(--texto-sec); margin-bottom: 6px; }
+.esc-tramo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .82rem; margin-bottom: 6px; }
+.esc-tramo input { width: 80px; }
+.esc-tramos-acc { display: flex; justify-content: flex-end; }
+.esc-fix { background: #fff7e0; border: 1px solid var(--acento); color: #78350f; border-radius: 6px; padding: 1px 10px; font-size: .76rem; font-weight: 600; cursor: pointer; margin-left: 4px; }
+.esc-fix:hover { background: #ffefc2; }
+
+.ac-esc-mal {
+  width: 100%; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: #fffaeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 8px 10px; font-size: .84rem; color: #78350f;
+}
+.ac-esc-mal > .mi { color: #d97706; font-size: 1.3rem; }
+.ac-esc-mal > span:nth-child(2) { flex: 1; min-width: 260px; }
+.ac-esc-mal .btn-warning { --bs-btn-bg: var(--acento); --bs-btn-border-color: var(--acento); --bs-btn-color: #3b2600; --bs-btn-hover-bg: #d99400; --bs-btn-hover-border-color: #d99400; font-weight: 600; }
+
+.version-app { margin-top: auto; padding: 14px 20px 4px; font-size: .68rem; color: #a3acb9; }
 </style>
 </head>
 <body>
@@ -768,6 +789,7 @@ input[id^="buscar"] {
 
       <div class="nav-section admin-only">Administración</div>
       <div class="nav-item admin-only" data-page="config" onclick="showPage('config',this)"><span class="mi" aria-hidden="true">settings</span> Configuración</div>
+      <div class="version-app" title="Versión del sistema">Versión 05/12/2026 · actas-folios</div>
     </nav>
 
     <!-- Main -->
@@ -1484,11 +1506,11 @@ input[id^="buscar"] {
         </div>
         <div class="col-sm-6">
           <label class="form-label" for="ac_fecha">Fecha del acta</label>
-          <input type="date" class="form-control form-control-sm" id="ac_fecha">
+          <input type="date" class="form-control form-control-sm" id="ac_fecha" onchange="acCambioFecha()">
         </div>
         <div class="col-4 col-sm-2">
           <label class="form-label" for="ac_numero">Nº de acta</label>
-          <input type="number" min="1" step="1" class="form-control form-control-sm ac-numero-input" id="ac_numero" oninput="acActualizarFolios()">
+          <input type="number" min="1" step="1" class="form-control form-control-sm ac-numero-input" id="ac_numero" oninput="this.dataset.manual='1'; acActualizarFolios()">
         </div>
         <div class="col-4 col-sm-2">
           <label class="form-label" for="ac_desde">Folio desde</label>
@@ -1535,11 +1557,11 @@ input[id^="buscar"] {
       <div class="row g-3">
         <div class="col-6 col-sm-3">
           <label class="form-label" for="esc_desde">Desde el folio</label>
-          <input type="number" min="1" step="1" class="form-control form-control-sm" id="esc_desde" oninput="acEscResumen()">
+          <input type="number" min="1" step="1" class="form-control form-control-sm" id="esc_desde" oninput="acEscDesdeCambio()">
         </div>
         <div class="col-6 col-sm-3">
           <label class="form-label" for="esc_hasta">Hasta el folio</label>
-          <input type="number" min="1" step="1" class="form-control form-control-sm" id="esc_hasta" oninput="acEscResumen()">
+          <input type="number" min="1" step="1" class="form-control form-control-sm" id="esc_hasta" oninput="this.dataset.manual='1'; acEscResumen()">
         </div>
         <div class="col-sm-6 d-flex align-items-end"><div class="ac-folio-info" id="esc_paginas"></div></div>
       </div>
@@ -4398,7 +4420,7 @@ function acRenderActas() {
   } else if (libro) {
     const delLibro = acActasDe(libro.id);
     lista = delLibro.filter(a => acCoincide(a, q)).sort(acOrden);
-    const usados = acUltimoFolio(libro.id), sinPdf = delLibro.filter(a => !a.pdf_id).length;
+    const usados = acUltimoFolio(libro.id), sinPdf = delLibro.filter(a => !a.pdf_id && !acPaginasActa(a)).length   // ni PDF propio ni en el PDF del libro;
     head.innerHTML = `<div class="ac-head">
         <h3>Libro Nº ${libro.numero}${libro.nombre ? ` <small>· ${eqEsc(libro.nombre)}</small>` : ''}</h3>
         <div class="ac-stats">
@@ -4426,8 +4448,13 @@ function acRenderActas() {
     const url = acPdfUrl(a.pdf_id);
     let pdf;
     if (subiendo) pdf = `<button class="ac-btn-pdf subir" disabled><span class="mi mi-spin" aria-hidden="true">sync</span>Subiendo…</button>`;
-    else if (url) pdf = `<a class="ac-btn-pdf ver" href="${url}" target="_blank" rel="noopener" title="${eqEsc(a.pdf_nombre || 'Abrir PDF')}"><span class="mi" aria-hidden="true">picture_as_pdf</span>Ver PDF</a>
+    else if (url) {
+      const ub = acPaginasActa(a);
+      pdf = `<a class="ac-btn-pdf ver" href="${url}" target="_blank" rel="noopener" title="${eqEsc(a.pdf_nombre || 'Abrir PDF')}"><span class="mi" aria-hidden="true">picture_as_pdf</span>Ver PDF</a>
+        <button class="ac-btn-reemplazar" onclick="acVerPaginasPropio(${Number(a.id)})" title="Imprimir o descargar sólo los folios de esta acta" aria-label="Imprimir folios"><span class="mi" aria-hidden="true">print</span></button>
+        ${ub ? `<button class="ac-btn-reemplazar" onclick="acVerEnLibro(${Number(a.id)})" title="Ver en el PDF del libro (páginas ${ub.ini} a ${ub.fin})" aria-label="Ver en el PDF del libro"><span class="mi" aria-hidden="true">auto_stories</span></button>` : ''}
         <button class="ac-btn-reemplazar" onclick="acElegirArchivo(${Number(a.id)})" title="Reemplazar el PDF" aria-label="Reemplazar el PDF"><span class="mi" aria-hidden="true">upload_file</span></button>`;
+    }
     else if (acPaginasActa(a)) {
       const ub = acPaginasActa(a);
       pdf = `<button class="ac-btn-pdf libro" onclick="acVerEnLibro(${Number(a.id)})" title="Páginas ${ub.ini} a ${ub.fin} del PDF del libro"><span class="mi" aria-hidden="true">auto_stories</span>Ver en libro · p. ${ub.ini}${ub.fin > ub.ini ? '–' + ub.fin : ''}</button>
@@ -4517,12 +4544,29 @@ function acLlenarLibros(sel) {
 }
 // Nº de acta sugerido: el siguiente al más alto del libro
 // (si el libro todavía no tiene números, el siguiente al más alto de todos los libros)
-function acSiguienteNumero(libroId) {
+// La numeración de actas vuelve a empezar cada año: el mismo número
+// en años distintos no es un repetido.
+function acAnio(fecha) { return fecha ? String(fecha).slice(0, 4) : ''; }
+function acMismoNumero(libroId, numero, fecha, exceptoId) {
+  const y = acAnio(fecha);
+  return acActasDe(libroId).find(a => a.numero_acta === numero && acAnio(a.fecha) === y && Number(a.id) !== Number(exceptoId));
+}
+function acSiguienteNumero(libroId, fecha) {
+  const y = acAnio(fecha);
   const max = l => l.reduce((m, a) => Math.max(m, a.numero_acta || 0), 0);
-  const delLibro = max(acActasDe(libroId));
-  if (delLibro) return delLibro + 1;
-  const general = max(AC.actas);
-  return general ? general + 1 : '';
+  const delLibro = acActasDe(libroId).filter(a => a.numero_acta);
+  const mismoAnio = max(delLibro.filter(a => acAnio(a.fecha) === y));
+  if (mismoAnio) return mismoAnio + 1;
+  if (delLibro.length) return 1;                                         // año nuevo en este libro: empieza en 1
+  const general = max(AC.actas.filter(a => a.numero_acta && acAnio(a.fecha) === y));
+  return general ? general + 1 : '';                                     // libro nuevo: sigue la numeración del año
+}
+function acCambioFecha() {
+  const numEl = document.getElementById('ac_numero');
+  if (!document.getElementById('ac_id').value && numEl.dataset.manual !== '1') {
+    numEl.value = acSiguienteNumero(document.getElementById('ac_libro').value, document.getElementById('ac_fecha').value);
+  }
+  acActualizarFolios();
 }
 function acNuevaActa() {
   if (!AC.cargado) { mostrarToast('Todavía se están cargando las actas', 'warning'); return; }
@@ -4535,7 +4579,8 @@ function acNuevaActa() {
   const sig = acUltimoFolio(libroId) + 1;
   document.getElementById('ac_desde').value = sig;
   document.getElementById('ac_hasta').value = sig;
-  document.getElementById('ac_numero').value = acSiguienteNumero(libroId);
+  document.getElementById('ac_numero').value = acSiguienteNumero(libroId, document.getElementById('ac_fecha').value);
+  document.getElementById('ac_numero').dataset.manual = '';
   document.getElementById('ac_desc').value = '';
   document.getElementById('ac_pdf').value = '';
   acMostrarPdfActual(null);
@@ -4552,6 +4597,7 @@ function acEditarActa(id) {
   document.getElementById('ac_desde').value = a.folio_desde;
   document.getElementById('ac_hasta').value = a.folio_hasta;
   document.getElementById('ac_numero').value = a.numero_acta || '';
+  document.getElementById('ac_numero').dataset.manual = '1';
   document.getElementById('ac_desc').value = a.descripcion || '';
   document.getElementById('ac_pdf').value = '';
   acMostrarPdfActual(a);
@@ -4574,7 +4620,7 @@ function acCambioLibro() {
   const sig = acUltimoFolio(document.getElementById('ac_libro').value) + 1;
   document.getElementById('ac_desde').value = sig;
   document.getElementById('ac_hasta').value = sig;
-  document.getElementById('ac_numero').value = acSiguienteNumero(document.getElementById('ac_libro').value);
+  if (document.getElementById('ac_numero').dataset.manual !== '1') document.getElementById('ac_numero').value = acSiguienteNumero(document.getElementById('ac_libro').value, document.getElementById('ac_fecha').value);
   acActualizarFolios();
 }
 function acCambioDesde() {
@@ -4594,8 +4640,8 @@ function acActualizarFolios() {
   const partes = [];
   const num = parseInt(document.getElementById('ac_numero').value, 10);
   if (document.getElementById('ac_numero').value && (!num || num < 1)) partes.push('<span class="error">El Nº de acta tiene que ser 1 o mayor.</span>');
-  const repetida = num ? acActasDe(libro.id).find(a => a.numero_acta === num && Number(a.id) !== Number(id)) : null;
-  if (repetida) partes.push(`<span class="aviso">Ya existe el Acta Nº ${num} en este libro (folios ${repetida.folio_desde}–${repetida.folio_hasta}: "${eqEsc(String(repetida.descripcion).slice(0, 50))}").</span>`);
+  const repetida = num ? acMismoNumero(libro.id, num, document.getElementById('ac_fecha').value, id) : null;
+  if (repetida) partes.push(`<span class="aviso">Ya existe el Acta Nº ${num}${acAnio(repetida.fecha) ? ' de ' + acAnio(repetida.fecha) : ''} en este libro (folios ${repetida.folio_desde}–${repetida.folio_hasta}: "${eqEsc(String(repetida.descripcion).slice(0, 50))}").</span>`);
   if (h < d) { info.innerHTML = '<span class="error">El folio "hasta" no puede ser menor que "desde".</span>'; return; }
   partes.push(`Ocupa <b>${h - d + 1}</b> folio${h === d ? '' : 's'}.`);
   const ultimo = acUltimoFolio(libro.id, id);
@@ -4626,8 +4672,8 @@ async function acGuardarActa() {
   if (folio_hasta < folio_desde) { mostrarToast('El folio "hasta" no puede ser menor que "desde"', 'warning'); return; }
   if (numTxt && (!numero_acta || numero_acta < 1)) { mostrarToast('El Nº de acta tiene que ser 1 o mayor', 'warning'); return; }
   if (!descripcion) { mostrarToast('Escribí una breve descripción del acta', 'warning'); return; }
-  if (numero_acta && acActasDe(libro_id).some(a => a.numero_acta === numero_acta && Number(a.id) !== Number(id)) &&
-      !confirm(`Ya existe el Acta Nº ${numero_acta} en este libro. ¿Guardar igual?`)) return;
+  if (numero_acta && acMismoNumero(libro_id, numero_acta, fecha, id) &&
+      !confirm(`Ya existe el Acta Nº ${numero_acta}${acAnio(fecha) ? ' de ' + acAnio(fecha) : ''} en este libro. ¿Guardar igual?`)) return;
   if (archivo && !acValidarArchivo(archivo)) return;
 
   const btn = document.getElementById('ac_btnGuardar'); btn.disabled = true;
@@ -4852,7 +4898,49 @@ function acHtmlEscaneo(libro) {
       ${falt.length ? `<span class="falta">Faltan escanear: ${acRangoTxt(falt)}</span>` : '<span class="ok">Libro completo</span>'}</div>
     ${links}
     <button class="btn btn-outline-primary btn-sm" onclick="acAbrirEscaneo()"><span class="mi" aria-hidden="true">add</span>Agregar páginas</button>
+    ${acHtmlFoliosMal(libro)}
   </div>`;
+}
+
+// Tramos con más de 2 páginas por folio: casi seguro se guardaron mal los folios
+// (por ejemplo, 41 páginas registradas como "folio 1").
+function acTramosMal(libroId) {
+  const r = [];
+  acPartes(libroId).forEach(p => (p.segmentos || []).forEach((sg, i) => {
+    const pags = sg.ph - sg.pd + 1, fol = sg.fh - sg.fd + 1;
+    if (pags > fol * 2) r.push({ parte: p, i, sg, pags, fol, fhNuevo: sg.fd + pags - 1 });
+  }));
+  return r;
+}
+function acHtmlFoliosMal(libro) {
+  const mal = acTramosMal(libro.id);
+  if (!mal.length) return '';
+  const det = mal.map(m => `las páginas ${m.sg.pd} a ${m.sg.ph} (${m.pags}) figuran como ${m.fol === 1 ? `el folio ${m.sg.fd}` : `los folios ${m.sg.fd} a ${m.sg.fh}`}`).join('; ');
+  const prop = mal.map(m => `${m.sg.fd} a ${m.fhNuevo}`).join(', ');
+  return `<div class="ac-esc-mal">
+    <span class="mi" aria-hidden="true">warning</span>
+    <span>Los folios de este PDF están mal registrados: ${det}. Por eso no se separan las páginas de cada acta.
+      Si escaneaste <b>una página por folio</b>, corresponden a los <b>folios ${prop}</b>.</span>
+    <button type="button" class="btn btn-sm btn-warning" onclick="acArreglarFolios(${Number(libro.id)})"><span class="mi" aria-hidden="true">build</span>Corregir: folios ${prop}</button>
+  </div>`;
+}
+async function acArreglarFolios(libroId) {
+  const mal = acTramosMal(libroId); if (!mal.length) return;
+  if (!confirm(`Se va a registrar que cada página del PDF es un folio:\n\n` +
+      mal.map(m => `• Páginas ${m.sg.pd} a ${m.sg.ph} → folios ${m.sg.fd} a ${m.fhNuevo}`).join('\n') +
+      `\n\nNo se vuelve a subir nada: sólo se corrige el registro. ¿Continuar?`)) return;
+  const porParte = new Map();
+  mal.forEach(m => { if (!porParte.has(m.parte.id)) porParte.set(m.parte.id, { parte: m.parte, cambios: {} }); porParte.get(m.parte.id).cambios[m.i] = m.fhNuevo; });
+  for (const { parte, cambios } of porParte.values()) {
+    const segmentos = parte.segmentos.map((sg, i) => i in cambios ? { fd: sg.fd, fh: cambios[i], pd: sg.pd, ph: sg.ph } : sg);
+    const { error } = await sb.from(AC_T_ESC).update({
+      segmentos, folio_desde: Math.min(...segmentos.map(x => x.fd)), folio_hasta: Math.max(...segmentos.map(x => x.fh)),
+      actualizado_por: currentUser ? currentUser.user : null, updated_at: new Date().toISOString(),
+    }).eq('id', parte.id);
+    if (error) { mostrarToast('No se pudo corregir: ' + error.message, 'danger'); return; }
+  }
+  mostrarToast('Folios corregidos: ahora cada acta muestra sólo sus páginas');
+  await acCargar();
 }
 
 // ── Modal: agregar páginas al PDF del libro ───────────────────
@@ -4866,14 +4954,20 @@ function acAbrirEscaneo() {
   document.getElementById('esc_actual').innerHTML = partes.length
     ? `Hoy tiene los folios <b>${acRangoTxt(cob)}</b> (${partes.reduce((t, p) => t + p.paginas, 0)} páginas)${partes.length > 1 ? ` en ${partes.length} partes` : ''}.`
       + partes.map((p, i) => `<div class="esc-parte"><span>${partes.length > 1 ? `Parte ${i + 1}: ` : ''}${eqEsc(p.pdf_nombre || '')}</span>
-          ${currentUser && currentUser.rol === 'admin' ? `<button type="button" onclick="acQuitarParte(${Number(p.id)})">Quitar</button>` : ''}</div>`).join('')
+          <span class="esc-parte-acc">
+            <button type="button" class="corregir" onclick="acEscEditarTramos(${Number(p.id)})">Corregir folios</button>
+            ${currentUser && currentUser.rol === 'admin' ? `<button type="button" onclick="acQuitarParte(${Number(p.id)})">Quitar</button>` : ''}
+          </span></div>
+          <div class="esc-tramos" id="escTramos${Number(p.id)}" style="display:none"></div>`).join('')
     : 'Todavía no tiene PDF. El primer escaneo que subas crea el PDF del libro.';
   // Folios sugeridos: lo que sigue a lo ya escaneado, hasta el último folio con actas
   const ultimoEsc = cob.length ? cob[cob.length - 1][1] : 0;
   const ultimoActa = acUltimoFolio(libro.id);
   const desde = ultimoEsc ? ultimoEsc + 1 : 1;
   document.getElementById('esc_desde').value = Math.min(desde, libro.folios);
-  document.getElementById('esc_hasta').value = Math.min(Math.max(desde, ultimoActa), libro.folios);
+  // "Hasta" se completa al elegir el PDF (una página por folio); mientras tanto, lo mismo que "desde"
+  document.getElementById('esc_hasta').value = Math.min(desde, libro.folios);
+  document.getElementById('esc_hasta').dataset.manual = '';
   document.getElementById('esc_archivo').value = '';
   const conPdf = acActasDe(libro.id).filter(a => a.pdf_id).sort((a, b) => a.folio_desde - b.folio_desde);
   document.getElementById('esc_acta').innerHTML = conPdf.length
@@ -4896,11 +4990,43 @@ function acEscOrigen() {
   if (deActa) acEscActaElegida(); else acEscResumen();
 }
 // Al elegir el PDF propio de un acta, se proponen sus folios
+// Una página por folio: "hasta" = "desde" + páginas − 1 (si el usuario no lo escribió a mano)
+function acEscHastaPorPaginas() {
+  const hEl = document.getElementById('esc_hasta');
+  const d = parseInt(document.getElementById('esc_desde').value, 10);
+  const libro = acLibro(AC.libroSel);
+  if (!AC.escNuevo || !d || hEl.dataset.manual === '1') return;
+  hEl.value = Math.min(d + AC.escNuevo.paginas - 1, Math.max(libro ? libro.folios : 0, d));
+}
+function acEscDesdeCambio() { acEscHastaPorPaginas(); acEscResumen(); }
+function acEscUsarPaginas() {
+  const d = parseInt(document.getElementById('esc_desde').value, 10);
+  if (!AC.escNuevo || !d) return;
+  const hEl = document.getElementById('esc_hasta');
+  hEl.value = d + AC.escNuevo.paginas - 1; hEl.dataset.manual = '1';
+  acEscResumen();
+}
 function acEscActaElegida() {
   const a = AC.actas.find(x => Number(x.id) === Number(document.getElementById('esc_acta').value));
-  if (a) { document.getElementById('esc_desde').value = a.folio_desde; document.getElementById('esc_hasta').value = a.folio_hasta; }
   AC.escNuevo = null;
-  acEscResumen();
+  if (!a) { acEscResumen(); return; }
+  document.getElementById('esc_desde').value = a.folio_desde;
+  document.getElementById('esc_hasta').value = a.folio_hasta;
+  document.getElementById('esc_hasta').dataset.manual = '';
+  const info = document.getElementById('esc_paginas');
+  info.textContent = 'Leyendo el PDF del acta…';
+  (async () => {
+    try {
+      const { PDFDocument } = await acPdfLib();
+      const n = (await PDFDocument.load(await acBytesDrive(a.pdf_id), { ignoreEncryption: true })).getPageCount();
+      if (Number(document.getElementById('esc_acta').value) !== Number(a.id)) return;
+      AC.escNuevo = { paginas: n, deActa: a.id };
+      const fol = a.folio_hasta - a.folio_desde + 1;
+      // Si tiene muchas más páginas que los folios del acta, seguramente es el libro entero desde el folio 1
+      if (n > fol * 2) { document.getElementById('esc_desde').value = 1; document.getElementById('esc_hasta').value = Math.min(n, acLibro(a.libro_id).folios); AC.escNuevo.libroEntero = true; }
+    } catch (err) { info.innerHTML = `<span class="error">No se pudo leer el PDF del acta: ${eqEsc(err.message || err)}</span>`; return; }
+    acEscResumen();
+  })();
 }
 async function acEscArchivoElegido() {
   const f = document.getElementById('esc_archivo').files[0];
@@ -4914,6 +5040,7 @@ async function acEscArchivoElegido() {
     const bytes = new Uint8Array(await f.arrayBuffer());
     const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
     AC.escNuevo = { bytes, paginas: doc.getPageCount(), nombre: f.name };
+    acEscHastaPorPaginas();
   } catch (err) {
     info.innerHTML = `<span class="error">No se pudo leer el PDF: ${eqEsc(err.message || err)}</span>`;
     return;
@@ -4928,7 +5055,12 @@ function acEscResumen() {
   const partes = [];
   if (AC.escNuevo) {
     const n = AC.escNuevo.paginas, fol = d && h && h >= d ? h - d + 1 : 0;
-    partes.push(`El PDF tiene <b>${n}</b> página${n === 1 ? '' : 's'}` + (fol ? ` para ${fol} folio${fol === 1 ? '' : 's'} (${(n / fol).toFixed(n % fol ? 1 : 0)} por folio).` : '.'));
+    partes.push(`El PDF tiene <b>${n}</b> página${n === 1 ? '' : 's'}` + (fol ? ` para ${fol} folio${fol === 1 ? '' : 's'}${n === fol ? ' (una página por folio).' : n === fol * 2 ? ' (dos páginas por folio: frente y dorso).' : '.'}` : '.'));
+    if (AC.escNuevo.libroEntero) partes.push('<span class="aviso">Ese PDF tiene más páginas que los folios del acta: parece el libro completo, por eso se propone desde el folio 1.</span>');
+    if (fol && n !== fol && n !== fol * 2 && d) {
+      partes.push(`<span class="error">Las páginas no coinciden con los folios. Si cada página es un folio, este PDF va del folio ${d} al <b>${d + n - 1}</b>.</span>
+        <button type="button" class="esc-fix" onclick="acEscUsarPaginas()">Usar folios ${d} a ${d + n - 1}</button>`);
+    }
   }
   if (d && h && h < d) partes.push('<span class="error">El folio "hasta" no puede ser menor que "desde".</span>');
   else if (d && h) {
@@ -4951,6 +5083,9 @@ async function acEscGuardar() {
   if (!libro) return;
   if (!d || !h || h < d) { mostrarToast('Indicá qué folios contiene el escaneo', 'warning'); return; }
   if (!deActa && !AC.escNuevo) { mostrarToast('Elegí el PDF escaneado', 'warning'); return; }
+  if (AC.escNuevo && AC.escNuevo.paginas !== h - d + 1 && AC.escNuevo.paginas !== (h - d + 1) * 2 &&
+      !confirm(`El PDF tiene ${AC.escNuevo.paginas} páginas pero indicaste ${h - d + 1} folio${h === d ? '' : 's'} (${d} a ${h}).\n\n` +
+               `Si se guarda así, al imprimir un acta no se van a separar bien las páginas.\n\n¿Guardar igual?`)) return;
   const paso = t => { prog.innerHTML = `<span class="mi mi-spin" aria-hidden="true">sync</span>${t}`; };
   btn.disabled = true;
   try {
@@ -5020,6 +5155,41 @@ async function acEscGuardar() {
   } finally { btn.disabled = false; }
 }
 
+// ── Corregir los folios de un PDF del libro ya subido (sin volver a subirlo)
+function acEscEditarTramos(parteId) {
+  const p = AC.escaneos.find(x => Number(x.id) === Number(parteId)); if (!p) return;
+  const cont = document.getElementById('escTramos' + parteId);
+  if (cont.style.display !== 'none') { cont.style.display = 'none'; return; }
+  cont.style.display = '';
+  cont.innerHTML = `<div class="esc-tramos-ayuda">Indicá qué folios hay en cada grupo de páginas del PDF.</div>` +
+    (p.segmentos || []).map((sg, i) => `<div class="esc-tramo">
+      <span>Páginas <b>${sg.pd}</b> a <b>${sg.ph}</b> (${sg.ph - sg.pd + 1}) → folios</span>
+      <input type="number" min="1" class="form-control form-control-sm" id="tr${parteId}_${i}_d" value="${sg.fd}" aria-label="Desde el folio">
+      <span>a</span>
+      <input type="number" min="1" class="form-control form-control-sm" id="tr${parteId}_${i}_h" value="${sg.fh}" aria-label="Hasta el folio">
+      <button type="button" class="esc-fix" onclick="document.getElementById('tr${parteId}_${i}_h').value = (parseInt(document.getElementById('tr${parteId}_${i}_d').value, 10) || 1) + ${sg.ph - sg.pd}">1 página = 1 folio</button>
+    </div>`).join('') +
+    `<div class="esc-tramos-acc"><button type="button" class="btn btn-primary btn-sm" onclick="acEscGuardarTramos(${Number(parteId)})"><span class="mi" aria-hidden="true">save</span>Guardar folios</button></div>`;
+}
+async function acEscGuardarTramos(parteId) {
+  const p = AC.escaneos.find(x => Number(x.id) === Number(parteId)); if (!p) return;
+  const segmentos = [];
+  for (let i = 0; i < (p.segmentos || []).length; i++) {
+    const sg = p.segmentos[i];
+    const fd = parseInt(document.getElementById(`tr${parteId}_${i}_d`).value, 10);
+    const fh = parseInt(document.getElementById(`tr${parteId}_${i}_h`).value, 10);
+    if (!fd || !fh || fd < 1 || fh < fd) { mostrarToast('Revisá los folios: "hasta" no puede ser menor que "desde"', 'warning'); return; }
+    segmentos.push({ fd, fh, pd: sg.pd, ph: sg.ph });
+  }
+  const fila = { segmentos, folio_desde: Math.min(...segmentos.map(x => x.fd)), folio_hasta: Math.max(...segmentos.map(x => x.fh)),
+                 actualizado_por: currentUser ? currentUser.user : null, updated_at: new Date().toISOString() };
+  const { error } = await sb.from(AC_T_ESC).update(fila).eq('id', parteId);
+  if (error) { mostrarToast('No se pudo guardar: ' + error.message, 'danger'); return; }
+  mostrarToast(`Folios corregidos: ${acRangoTxt(segmentos.map(x => [x.fd, x.fh]))}`);
+  await acCargar();
+  acAbrirEscaneo();
+}
+
 async function acQuitarParte(id) {
   const p = AC.escaneos.find(x => Number(x.id) === Number(id)); if (!p) return;
   if (!confirm(`¿Quitar "${p.pdf_nombre}" del libro?\nEl archivo va a la papelera de Drive (se puede recuperar durante 30 días).`)) return;
@@ -5035,7 +5205,8 @@ async function acQuitarParte(id) {
 function acVerEnLibro(actaId) {
   const a = AC.actas.find(x => Number(x.id) === Number(actaId)); if (!a) return;
   const ubic = acPaginasActa(a); if (!ubic) return;
-  AC.pagActa = { a, parte: ubic.parte };
+  AC.pagActa = { a, fuente: { pdf_id: ubic.parte.pdf_id, paginas: ubic.parte.paginas, nombre: 'PDF del libro' } };
+  acPagHabilitar(true);
   const partes = acPartes(a.libro_id);
   document.getElementById('tituloModalACPag').textContent =
     `${a.numero_acta ? 'Acta Nº ' + a.numero_acta + ' · ' : ''}${acNombreLibro(acLibro(a.libro_id), true)} · folio${a.folio_desde === a.folio_hasta ? ' ' + a.folio_desde : 's ' + a.folio_desde + ' a ' + a.folio_hasta}`;
@@ -5050,8 +5221,49 @@ function acVerEnLibro(actaId) {
   document.getElementById('pag_progreso').textContent = '';
   abrirModal('modalACPag');
 }
+function acPagHabilitar(si) {
+  document.querySelectorAll('#modalACPag .pag-botones button, #pag_desde, #pag_hasta').forEach(el => { el.disabled = !si; });
+}
+// Páginas de un acta dentro de su PDF propio (por si se subió el libro entero en una sola acta)
+async function acVerPaginasPropio(actaId) {
+  const a = AC.actas.find(x => Number(x.id) === Number(actaId)); if (!a || !a.pdf_id) return;
+  AC.pagActa = { a, fuente: null };
+  document.getElementById('tituloModalACPag').textContent =
+    `${a.numero_acta ? 'Acta Nº ' + a.numero_acta + ' · ' : ''}${acNombreLibro(acLibro(a.libro_id), true)} · folio${a.folio_desde === a.folio_hasta ? ' ' + a.folio_desde : 's ' + a.folio_desde + ' a ' + a.folio_hasta}`;
+  document.getElementById('pag_desc').textContent = a.descripcion || '';
+  document.getElementById('pag_desde').value = ''; document.getElementById('pag_hasta').value = '';
+  document.getElementById('pag_total').textContent = '';
+  document.getElementById('pag_nota').innerHTML = '';
+  document.getElementById('pag_drive').href = acPdfUrl(a.pdf_id);
+  document.getElementById('pag_progreso').innerHTML = '<span class="mi mi-spin" aria-hidden="true">sync</span>Leyendo el PDF del acta…';
+  acPagHabilitar(false);
+  abrirModal('modalACPag');
+  try {
+    const { PDFDocument } = await acPdfLib();
+    const n = (await PDFDocument.load(await acBytesDrive(a.pdf_id), { ignoreEncryption: true })).getPageCount();
+    if (!AC.pagActa || AC.pagActa.a !== a) return;
+    AC.pagActa.fuente = { pdf_id: a.pdf_id, paginas: n, nombre: 'PDF del acta' };
+    const fol = a.folio_hasta - a.folio_desde + 1;
+    let ini = 1, fin = n, nota = '';
+    if (n > fol * 2 && a.folio_hasta <= n) {          // tiene más páginas que folios: se toma página = folio
+      ini = a.folio_desde; fin = a.folio_hasta;
+      nota = `Este PDF tiene ${n} páginas (parece el libro completo). Se proponen las páginas ${ini} a ${fin}, tomando una página por folio.`;
+    } else if (n > fol * 2) {
+      nota = `Este PDF tiene ${n} páginas. Indicá qué páginas corresponden a esta acta.`;
+    } else nota = 'El PDF de esta acta tiene sólo sus páginas.';
+    document.getElementById('pag_desde').value = ini; document.getElementById('pag_hasta').value = fin;
+    document.getElementById('pag_desde').max = document.getElementById('pag_hasta').max = n;
+    document.getElementById('pag_total').textContent = `de ${n}`;
+    document.getElementById('pag_nota').innerHTML = nota + ' Si no coinciden exacto, ajustalas antes de abrir.';
+    document.getElementById('pag_progreso').textContent = '';
+    acPagHabilitar(true);
+  } catch (err) {
+    document.getElementById('pag_progreso').innerHTML = `<span class="error">${eqEsc(err.message || err)}</span>`;
+  }
+}
 async function acExtraerPaginas(accion) {
-  const { a, parte } = AC.pagActa || {}; if (!parte) return;
+  const { a, fuente } = AC.pagActa || {}; if (!fuente || !fuente.paginas) return;
+  const parte = fuente;
   const pi = parseInt(document.getElementById('pag_desde').value, 10), pf = parseInt(document.getElementById('pag_hasta').value, 10);
   if (!pi || !pf || pi < 1 || pf < pi || pf > parte.paginas) { mostrarToast(`Revisá las páginas (1 a ${parte.paginas})`, 'warning'); return; }
   const prog = document.getElementById('pag_progreso');
@@ -5059,7 +5271,7 @@ async function acExtraerPaginas(accion) {
   const ventana = accion === 'abrir' ? window.open('', '_blank') : null;
   if (ventana) ventana.document.write('<p style="font-family:sans-serif;padding:20px;color:#475569">Preparando las páginas del acta…</p>');
   try {
-    prog.innerHTML = '<span class="mi mi-spin" aria-hidden="true">sync</span>Trayendo el PDF del libro desde Drive…';
+    prog.innerHTML = `<span class="mi mi-spin" aria-hidden="true">sync</span>Trayendo el ${parte.nombre} desde Drive…`;
     const { PDFDocument } = await acPdfLib();
     const src = await PDFDocument.load(await acBytesDrive(parte.pdf_id), { ignoreEncryption: true });
     prog.innerHTML = '<span class="mi mi-spin" aria-hidden="true">sync</span>Separando las páginas…';
