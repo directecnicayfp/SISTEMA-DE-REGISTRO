@@ -723,6 +723,130 @@ input[id^="buscar"] {
 .ac-esc-mal .btn-warning { --bs-btn-bg: var(--acento); --bs-btn-border-color: var(--acento); --bs-btn-color: #3b2600; --bs-btn-hover-bg: #d99400; --bs-btn-hover-border-color: #d99400; font-weight: 600; }
 
 .version-app { margin-top: auto; padding: 14px 20px 4px; font-size: .68rem; color: #a3acb9; }
+
+/* ═══════════════════════════════════════════════════════════════
+   INVENTARIOS DE DETyFP
+   ═══════════════════════════════════════════════════════════════ */
+.inv-barra { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+.inv-filtro { min-width: 360px; }
+.inv-filtro button { padding: 0 14px; min-height: 34px; }
+.inv-filtro button b { font-weight: 700; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.inv-filtro button[data-f="pendientes"]:not(.on) b { color: #b45309; }
+.inv-filtro button[data-f="entregados"]:not(.on) b { color: #15803d; }
+.inv-resumen { font-size: .82rem; color: var(--texto-sec); }
+#tbINV td.inv-cue { font-weight: 700; color: var(--azul); font-variant-numeric: tabular-nums; }
+#tbINV td.inv-inst { min-width: 8.5rem; font-weight: 600; }
+#tbINV td.inv-det { white-space: pre-line; min-width: 11rem; font-size: .84rem; }
+#tbINV td.inv-txt { min-width: 5rem; font-size: .84rem; }
+#tbINV td.inv-obs { white-space: pre-line; }
+#tbINV tbody td:first-child { min-width: 0; }
+#tbINV tr.inv-ent > td { --bs-table-bg-type: #f7fdf9; }
+#tbINV th:last-child, #tbINV td:last-child { width: 150px; min-width: 150px; }
+.inv-estado { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+.inv-estado.pend { background: #fef3c7; color: #92400e; }
+.inv-estado.ent  { background: #dcfce7; color: #166534; }
+.inv-fecha { display: block; font-size: .72rem; color: var(--texto-sec); margin-top: 2px; white-space: normal; }
+.btn-accion.inv-ok { color: #15803d; } .btn-accion.inv-ok:hover { background: #f0fdf4; }
+.btn-accion.pdf { color: #b91c1c; } .btn-accion.pdf:hover { background: #fef2f2; }
+.inv-detalle-input { font-family: inherit; }
+.inv-check { display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; cursor: pointer; }
+.inv-entrega-box { background: var(--fondo); border-radius: 10px; padding: 10px 12px; }
+.inv-acta-inst { font-size: .95rem; color: var(--azul); background: var(--azul-claro); border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; }
+.inv-acta-items { display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow-y: auto; }
+.inv-acta-item { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--borde); border-radius: 8px; padding: 7px 10px; cursor: pointer; font-size: .86rem; }
+.inv-acta-item:hover { border-color: var(--borde-fuerte); }
+.inv-acta-item input { margin-top: 3px; }
+.inv-acta-item small { display: block; color: var(--texto-sec); font-size: .74rem; }
+.inv-rel-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+.inv-rel-stats div { background: var(--fondo); border-radius: 10px; padding: 10px 14px; }
+.inv-rel-stats b { display: block; font-size: 1.5rem; color: var(--azul); line-height: 1.2; }
+.inv-rel-stats .ok b { color: #15803d; } .inv-rel-stats .pend b { color: #b45309; }
+.inv-rel-stats span { font-size: .78rem; color: var(--texto-sec); }
+#tbINVRel td.inv-num { font-weight: 700; text-align: center; }
+#tbINVRel td.inv-num.ok { color: #15803d; } #tbINVRel td.inv-num.pend { color: #b45309; }
+#tbINVRel td.inv-det { font-size: .82rem; min-width: 16rem; }
+#tbINVRel thead th:last-child, #tbINVRel tbody td:last-child { position: static; box-shadow: none; }
+.inv-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--borde); margin-bottom: 14px; }
+.inv-tabs button { display: inline-flex; align-items: center; gap: 7px; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  padding: 9px 14px; font-size: .9rem; font-weight: 600; color: var(--texto-sec); cursor: pointer; }
+.inv-tabs button:hover { color: var(--texto); }
+.inv-tabs button.on { color: var(--azul); border-bottom-color: var(--azul); }
+.inv-tabs button b { font-size: .74rem; background: var(--fondo); color: var(--texto-sec); border-radius: 999px; padding: 1px 8px; font-variant-numeric: tabular-nums; }
+.inv-tabs button.on b { background: var(--azul-claro); color: var(--azul); }
+th.inv-th-doc { text-align: center; line-height: 1.15; font-size: .66rem !important; letter-spacing: .02em !important; white-space: normal !important; min-width: 0; width: 64px; padding-left: 4px !important; padding-right: 4px !important; }
+th.inv-th-doc small { display: block; font-size: .66rem; font-weight: 600; opacity: .7; }
+td.inv-doc { text-align: center; white-space: nowrap; min-width: 0 !important; padding-left: 4px !important; padding-right: 4px !important; }
+.inv-doc-acc { display: flex; justify-content: center; gap: 2px; margin-top: 2px; }
+.inv-doc-ver { display: inline-flex; align-items: center; gap: 3px; font-size: .76rem; font-weight: 600; color: #b91c1c; background: #fef2f2;
+  border: 1px solid #fecaca; border-radius: 7px; padding: 2px 8px; text-decoration: none; }
+.inv-doc-ver:hover { background: #fee2e2; color: #991b1b; }
+.inv-doc-ver .mi { font-size: 16px; }
+.inv-doc-mini { background: none; border: 0; padding: 1px 2px; color: var(--texto-sec); cursor: pointer; border-radius: 5px; vertical-align: middle; }
+.inv-doc-mini:hover { color: var(--azul); background: var(--fondo); }
+.inv-doc-mini.x:hover { color: #b91c1c; }
+.inv-doc-mini .mi { font-size: 16px; }
+.inv-doc-subir { display: inline-flex; align-items: center; gap: 3px; font-size: .74rem; color: var(--texto-sec); background: none;
+  border: 1px dashed var(--borde-fuerte); border-radius: 7px; padding: 3px 9px; cursor: pointer; }
+.inv-doc-subir:hover { color: var(--azul); border-color: var(--azul); background: var(--azul-claro); }
+.inv-doc-subir .mi { font-size: 17px; }
+.inv-doc-cargando { font-size: .74rem; color: var(--azul); }
+#tbINVI td.inv-det { white-space: pre-line; min-width: 18rem; font-size: .84rem; }
+#tbINVI td.inv-txt { min-width: 7rem; font-size: .84rem; }
+#tbINVI td.inv-obs { white-space: pre-line; }
+.inv-pdf-actual { font-size: .84rem; margin-bottom: 6px; }
+.dep-filtro { min-width: 0; }
+.dep-ayuda { font-size: .8rem; color: var(--texto-sec); background: var(--fondo); border-radius: 8px; padding: 7px 12px; margin-bottom: 10px; }
+#tbDEP th.dep-n, #tbDEP td.dep-n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#tbDEP td.dep-n { font-size: .92rem; }
+#tbDEP tr.dep-grupo td { font-weight: 600; }
+#tbDEP tr.dep-lote td { font-size: .82rem; color: var(--texto-sec); --bs-table-bg-type: #fbfcfe; }
+#tbDEP tr.dep-lote td.dep-n { color: var(--texto); font-weight: 400; }
+.dep-art { display: flex; align-items: flex-start; gap: 6px; }
+.dep-toggle { background: none; border: 0; padding: 0 2px; color: var(--texto-sec); cursor: pointer; line-height: 1; }
+.dep-toggle .mi { font-size: 20px; transition: transform .15s; }
+.dep-toggle.on .mi { transform: rotate(90deg); }
+.dep-art small { display: block; font-weight: 400; color: var(--texto-sec); font-size: .74rem; }
+.dep-lote-txt { padding-left: 28px; }
+.dep-lote-txt b { color: var(--texto); font-weight: 600; }
+.dep-num-cero { color: #cbd5e1; }
+.dep-disp { display: inline-block; min-width: 2.2em; text-align: center; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: #dcfce7; color: #166534; }
+.dep-disp.cero { background: var(--fondo); color: var(--texto-sec); }
+.dep-pend { color: #b45309; }
+.dep-box { border: 1px solid var(--borde); border-radius: 10px; padding: 10px 12px; background: #fbfcfe; }
+.dep-box-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .88rem; margin-bottom: 6px; color: var(--azul); }
+.dep-box-head .mi { font-size: 19px; }
+.dep-box-hint { font-size: .76rem; color: var(--texto-sec); font-weight: 400; }
+.dep-lineas-tit { display: grid; gap: 6px; font-size: .7rem; font-weight: 700; color: var(--texto-sec); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 3px; }
+.dep-linea { display: grid; gap: 6px; align-items: center; margin-bottom: 5px; }
+.dep-lineas-ing, .dep-linea.ing { grid-template-columns: minmax(0, 2.2fr) 84px minmax(0, 2.6fr) 32px; }
+.dep-lineas-sal, .dep-linea.sal { grid-template-columns: minmax(0, 1fr) 84px 130px 32px; }
+.dep-lineas-rep, .dep-linea.rep { grid-template-columns: 110px minmax(0, 1fr) 84px 32px; }
+.dep-linea small { font-size: .74rem; color: var(--texto-sec); line-height: 1.2; }
+.dep-linea small.mal { color: #b91c1c; font-weight: 600; }
+.dep-linea .dep-quitar { background: none; border: 0; color: var(--texto-sec); border-radius: 6px; padding: 3px; cursor: pointer; }
+.dep-linea .dep-quitar:hover { color: #b91c1c; background: #fef2f2; }
+.dep-linea .dep-quitar:disabled { opacity: .35; cursor: not-allowed; }
+.dep-linea-info { grid-column: 1 / -1; margin-top: -3px; }
+.dep-rep-igual { display: flex; align-items: center; gap: 8px; font-size: .84rem; margin-bottom: 10px; flex-wrap: wrap; }
+.dep-rep-total { font-size: .88rem; margin-top: 8px; font-weight: 600; }
+.dep-rep-total.mal { color: #b91c1c; }
+.dep-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.dep-chip { display: inline-flex; align-items: center; gap: 4px; font-size: .72rem; background: var(--azul-claro); color: var(--azul); border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+.dep-chip b { font-weight: 700; }
+.dep-chip.cero { background: var(--fondo); color: var(--texto-sec); }
+.dep-del { display: inline-flex; align-items: center; gap: 3px; font-size: .7rem; color: var(--texto-sec); margin-top: 3px; }
+.dep-del .mi { font-size: 14px; }
+.dep-mov-lote { margin-bottom: 16px; }
+.dep-mov-lote h6 { font-size: .9rem; margin-bottom: 6px; color: var(--azul); }
+.dep-mov-lote h6 small { color: var(--texto-sec); font-weight: 400; }
+@media (max-width: 700px) {
+  .dep-lineas-ing, .dep-linea.ing { grid-template-columns: minmax(0, 1fr) 70px 32px; }
+  .dep-linea.ing > :nth-child(3) { grid-column: 1 / 3; } .dep-lineas-ing > :nth-child(3) { display: none; }
+  .dep-lineas-sal, .dep-linea.sal { grid-template-columns: minmax(0, 1fr) 70px 32px; } .dep-linea.sal > small { grid-column: 1 / -1; }
+  .dep-lineas-rep, .dep-linea.rep { grid-template-columns: 80px minmax(0, 1fr) 60px 32px; }
+}
+@media (max-width: 700px) { .inv-tabs button { padding: 8px 8px; font-size: .82rem; } }
+@media (max-width: 700px) { .inv-rel-stats { grid-template-columns: 1fr 1fr; } .inv-filtro { min-width: 0; width: 100%; } }
 </style>
 </head>
 <body>
@@ -784,12 +908,12 @@ input[id^="buscar"] {
       <div class="nav-section">Gestión</div>
       <div class="nav-item" data-page="actas" onclick="showPage('actas',this)"><span class="mi" aria-hidden="true">menu_book</span> Actas de DETyFP</div>
       <div class="nav-item" data-page="expedientes" onclick="showPage('expedientes',this)"><span class="mi" aria-hidden="true">folder_open</span> Expedientes</div>
-      <div class="nav-item" data-page="licencias" onclick="showPage('licencias',this)"><span class="mi" aria-hidden="true">event_available</span> Licencias</div>
+      <div class="nav-item" data-page="inventario" onclick="showPage('inventario',this)"><span class="mi" aria-hidden="true">inventory</span> Inventarios de DETyFP</div>
       <div class="nav-item" data-page="salidasDir" onclick="showPage('salidasDir',this)"><span class="mi" aria-hidden="true">directions_walk</span> Salidas - Equipo de Dirección Técnica</div>
 
       <div class="nav-section admin-only">Administración</div>
       <div class="nav-item admin-only" data-page="config" onclick="showPage('config',this)"><span class="mi" aria-hidden="true">settings</span> Configuración</div>
-      <div class="version-app" title="Versión del sistema">Versión 05/12/2026 · actas-folios</div>
+      <div class="version-app" title="Versión del sistema">Versión 24/12/2026 · depósito y stock</div>
     </nav>
 
     <!-- Main -->
@@ -813,7 +937,7 @@ input[id^="buscar"] {
           <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('archivoNotas',document.querySelector('[data-page=archivoNotas]'))"><span class="mi" aria-hidden="true">inventory_2</span><p>Archivo de notas</p></div></div>
           <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('actas',document.querySelector('[data-page=actas]'))"><span class="mi" aria-hidden="true">menu_book</span><p>Actas de DETyFP</p></div></div>
           <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('expedientes',document.querySelector('[data-page=expedientes]'))"><span class="mi" aria-hidden="true">folder_open</span><p>Expedientes</p></div></div>
-          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('licencias',document.querySelector('[data-page=licencias]'))"><span class="mi" aria-hidden="true">event_available</span><p>Licencias</p></div></div>
+          <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('inventario',document.querySelector('[data-page=inventario]'))"><span class="mi" aria-hidden="true">inventory</span><p>Inventarios de DETyFP</p></div></div>
           <div class="col-6 col-sm-4 col-lg-3 col-xxl-2"><div class="card-nav" onclick="showPage('salidasDir',document.querySelector('[data-page=salidasDir]'))"><span class="mi" aria-hidden="true">directions_walk</span><p>Salidas - Equipo de Dirección Técnica</p></div></div>
         </div>
         <div class="inicio-subtitulo">Archivos</div>
@@ -1122,23 +1246,91 @@ input[id^="buscar"] {
         </div>
       </div>
 
-      <!-- ── LICENCIAS ── -->
-      <div class="page" id="page-licencias">
+      <!-- ── INVENTARIOS DE DETyFP ── -->
+      <div class="page" id="page-inventario">
         <div class="page-header">
-          <h2><span class="mi me-2" aria-hidden="true">event_available</span>Licencias</h2>
-          <div class="actions">
-            <input type="text" id="buscarL" class="form-control form-control-sm" placeholder="Buscar..." style="width:200px" oninput="filtrarTabla('tbL','buscarL')">
-            <button class="btn btn-primary btn-sm" onclick="abrirModal('modalL')"><span class="mi me-1" aria-hidden="true">add</span>Agregar</button>
+          <h2><span class="mi me-2" aria-hidden="true">inventory</span>Inventarios de DETyFP</h2>
+          <div class="actions" id="invAccSal">
+            <input type="text" id="buscarINV" class="form-control form-control-sm" placeholder="Buscar escuela, CUE, detalle, Nº de serie, dictamen..." style="width:290px" oninput="invRender()">
+            <button class="btn btn-outline-secondary btn-sm" onclick="invAbrirRelevamiento()"><span class="mi" aria-hidden="true">fact_check</span>Relevamiento</button>
+            <button class="btn btn-sm btn-outline-success" title="Descargar Excel de salidas" onclick="invExcel()"><span class="mi" aria-hidden="true">table_view</span></button>
+            <button class="btn btn-primary btn-sm" onclick="invNuevo()"><span class="mi" aria-hidden="true">add</span>Nueva salida</button>
+          </div>
+          <div class="actions" id="invAccDep" style="display:none">
+            <input type="text" id="buscarDEP" class="form-control form-control-sm" placeholder="Buscar artículo, origen, dictamen..." style="width:260px" oninput="depRender()">
+            <button class="btn btn-outline-secondary btn-sm" onclick="depControlPDF()"><span class="mi" aria-hidden="true">picture_as_pdf</span>Control de stock</button>
+            <button class="btn btn-sm btn-outline-success" title="Descargar Excel del depósito" onclick="depExcel()"><span class="mi" aria-hidden="true">table_view</span></button>
+          </div>
+          <div class="actions" id="invAccIng" style="display:none">
+            <input type="text" id="buscarINVI" class="form-control form-control-sm" placeholder="Buscar detalle, origen, Nº de serie, dictamen..." style="width:290px" oninput="iniRender()">
+            <button class="btn btn-sm btn-outline-success" title="Descargar Excel de ingresos" onclick="iniExcel()"><span class="mi" aria-hidden="true">table_view</span></button>
+            <button class="btn btn-primary btn-sm" onclick="iniNuevo()"><span class="mi" aria-hidden="true">add</span>Nuevo ingreso</button>
           </div>
         </div>
-        <div class="table-responsive">
-          <table class="table table-hover" id="tbL">
-            <thead><tr>
-              <th>#</th><th>Director</th><th>Escuela</th><th>Artículo</th><th>Asunto</th>
-              <th>Desde</th><th>Hasta</th><th>Firmado</th><th>Acciones</th>
-            </tr></thead>
-            <tbody id="bodyL"></tbody>
-          </table>
+
+        <div class="inv-tabs" role="tablist" aria-label="Tablas de inventario">
+          <button type="button" role="tab" data-t="ingresos" onclick="invTab('ingresos')"><span class="mi" aria-hidden="true">move_to_inbox</span>Ingresos al Ministerio <b id="invCntIng">0</b></button>
+          <button type="button" role="tab" data-t="deposito" onclick="invTab('deposito')"><span class="mi" aria-hidden="true">warehouse</span>Depósito (stock) <b id="invCntDep">0</b></button>
+          <button type="button" role="tab" data-t="salidas" onclick="invTab('salidas')"><span class="mi" aria-hidden="true">outbox</span>Salidas a instituciones <b id="invCntSal">0</b></button>
+        </div>
+
+        <div id="invAviso" class="alert alert-warning py-2" style="display:none"></div>
+        <input type="file" id="invArchivo" accept="application/pdf,.pdf" style="display:none" onchange="invArchivoElegido(this)">
+
+        <!-- Salidas a instituciones -->
+        <div id="invPanelSal">
+          <div class="inv-barra">
+            <div class="eq-seg inv-filtro" id="invFiltro" role="radiogroup" aria-label="Filtrar por estado">
+              <button type="button" data-f="todos">Todos <b id="invCntTodos">0</b></button>
+              <button type="button" data-f="pendientes">Pendientes <b id="invCntPend">0</b></button>
+              <button type="button" data-f="entregados">Entregados <b id="invCntEnt">0</b></button>
+            </div>
+            <span class="inv-resumen" id="invResumen"></span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover" id="tbINV">
+              <thead><tr>
+                <th>Nº CUE</th><th>Institución</th><th>Detalle</th><th>Origen</th><th>Dictamen</th><th>Observación</th><th>Estado</th>
+                <th class="inv-th-doc">Dictamen<small>PDF</small></th><th class="inv-th-doc">Remito<small>PDF</small></th><th class="inv-th-doc">Orden de compra<small>PDF</small></th>
+                <th>Acciones</th>
+              </tr></thead>
+              <tbody id="bodyINV"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Depósito (stock) -->
+        <div id="invPanelDep" style="display:none">
+          <div class="inv-barra">
+            <div class="eq-seg inv-filtro dep-filtro" id="depFiltro" role="radiogroup" aria-label="Qué artículos mostrar">
+              <button type="button" data-f="stock">Con stock</button>
+              <button type="button" data-f="todos">Todos</button>
+            </div>
+            <span class="inv-resumen" id="depResumen"></span>
+          </div>
+          <div class="dep-ayuda">Lo que <b>ingresa</b> (con cantidades) suma al depósito; cada <b>salida</b> a una escuela lo descuenta.
+            <b>Por entregar</b> = ya asignado a una escuela pero todavía no entregado. <b>Disponible</b> = lo que queda para repartir.</div>
+          <div class="table-responsive">
+            <table class="table table-hover" id="tbDEP">
+              <thead><tr>
+                <th>Artículo</th><th class="dep-n">Ingresaron</th><th class="dep-n">Entregado</th><th class="dep-n">Por entregar</th><th class="dep-n">En depósito</th><th class="dep-n">Disponible</th><th>Acciones</th>
+              </tr></thead>
+              <tbody id="bodyDEP"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Ingresos al Ministerio -->
+        <div id="invPanelIng" style="display:none">
+          <div class="inv-barra"><span class="inv-resumen" id="iniResumen"></span></div>
+          <div class="table-responsive">
+            <table class="table table-hover" id="tbINVI">
+              <thead><tr>
+                <th>Fecha</th><th>Detalle y cantidades</th><th>Origen</th><th>Dictamen</th><th>Observación</th><th class="inv-th-doc">Acta<small>PDF</small></th><th class="inv-th-doc">Remito<small>PDF</small></th><th class="inv-th-doc">Orden de compra<small>PDF</small></th><th class="inv-th-doc">Detalle donación<small>PDF</small></th><th>Acciones</th>
+              </tr></thead>
+              <tbody id="bodyINVI"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -1660,40 +1852,205 @@ input[id^="buscar"] {
   </div></div>
 </div>
 
-<!-- MODAL LICENCIAS -->
-<div class="modal fade" id="modalL" tabindex="-1">
-  <div class="modal-dialog"><div class="modal-content">
-    <div class="modal-header"><h5 class="modal-title" id="tituloModalL">Nueva Licencia</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+<!-- MODAL ÍTEM DE INVENTARIO -->
+<div class="modal fade" id="modalINV" tabindex="-1">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="tituloModalINV">Nueva salida</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body">
-      <input type="hidden" id="l_id">
-      <div class="row g-2">
-        <div class="col-12">
-          <label class="form-label form-label-sm">Director</label>
-          <input type="text" class="form-control form-control-sm" id="l_director" list="listDirectores" placeholder="Nombre del director">
-          <datalist id="listDirectores">
-            <option>ING. ALBERTO VICTORIA</option><option>PROF. MANUEL ARÁOZ</option><option>PROF. CONRRADO SALTO</option>
-            <option>PROF. FAVIO TORRES</option><option>PROF. ANA HERRERA</option><option>PROF. IGNACIO RODRÍGUEZ</option>
-            <option>PROF. HÉCTOR HUGO CORREA</option><option>PROF. JULIO SUÁREZ</option><option>PROF. HÉCTOR MIGUEL SEVERO</option>
-            <option>PROF. DRA. MARÍA DE LOS ÁNGELES MENSURADO</option><option>PROF. LEONARDO OVEJERO</option>
-            <option>PROF. FACUNDO RODRIGUEZ</option><option>ING. SARA HAEL</option><option>PROF. LINO FABIAN SALAZAR</option>
-            <option>ING.CLAUDIO FERNÁNDEZ</option><option>PROF. MIGUEL GARRIDO</option><option>PROF. MANUEL ROMANO</option>
-            <option>PROF. CRISTHIAN ROMANO</option><option>ING. FABIO ALEJANDRO GIORGI</option>
-          </datalist>
+      <input type="hidden" id="inv_id">
+      <div class="row g-3">
+        <div class="col-sm-3">
+          <label class="form-label" for="inv_cue">Nº CUE</label>
+          <input type="text" class="form-control form-control-sm" id="inv_cue" inputmode="numeric" list="invListaCue" placeholder="Ej: 9000139" oninput="invCueCambio()">
+          <datalist id="invListaCue"></datalist>
         </div>
-        <div class="col-12"><label class="form-label form-label-sm">Escuela</label><input type="text" class="form-control form-control-sm" id="l_escuela" placeholder="Nombre de la escuela"></div>
-        <div class="col-md-6"><label class="form-label form-label-sm">Artículo</label><input type="text" class="form-control form-control-sm" id="l_articulo" placeholder="Art. de la norma"></div>
-        <div class="col-md-6"><label class="form-label form-label-sm">Asunto</label><input type="text" class="form-control form-control-sm" id="l_asunto" placeholder="Motivo licencia"></div>
-        <div class="col-md-4"><label class="form-label form-label-sm">Desde</label><input type="date" class="form-control form-control-sm" id="l_desde"></div>
-        <div class="col-md-4"><label class="form-label form-label-sm">Hasta</label><input type="date" class="form-control form-control-sm" id="l_hasta"></div>
-        <div class="col-md-4">
-          <label class="form-label form-label-sm">Firmado</label>
-          <select class="form-select form-select-sm" id="l_firmado"><option value="">--</option><option>Sí</option><option>No</option></select>
+        <div class="col-sm-9">
+          <label class="form-label" for="inv_inst">Institución</label>
+          <input type="text" class="form-control form-control-sm" id="inv_inst" list="invListaInst" placeholder="Escuela o institución que recibe" oninput="invInstCambio()">
+          <datalist id="invListaInst"></datalist>
+        </div>
+        <div class="col-12" id="inv_depBox">
+          <div class="dep-box">
+            <div class="dep-box-head"><span class="mi" aria-hidden="true">warehouse</span><b>Sale del depósito</b>
+              <span class="dep-box-hint">opcional: elegí qué y cuánto, y se descuenta del stock</span></div>
+            <div class="dep-lineas-tit dep-lineas-sal"><span>Artículo (ingreso)</span><span>Cantidad</span><span></span><span></span></div>
+            <div id="inv_depItems"></div>
+            <button type="button" class="btn btn-outline-secondary btn-sm mt-1" id="inv_depAgregar" onclick="invDepAgregar()"><span class="mi" aria-hidden="true">add</span>Agregar del depósito</button>
+            <span class="dep-box-hint" id="inv_depVacio" style="display:none">No hay artículos disponibles en el depósito.</span>
+          </div>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="inv_detalle">Detalle</label>
+          <textarea class="form-control form-control-sm inv-detalle-input" id="inv_detalle" rows="4" placeholder="Ej:&#10;2 MONITORES LG MK400H&#10;SERIE Nº 101NTUWTUWJE198&#10;SERIE Nº 101NTGYJ6255"></textarea>
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label" for="inv_origen">Origen</label>
+          <input type="text" class="form-control form-control-sm" id="inv_origen" list="invListaOrigen" placeholder="Ej: INET, donación, compra...">
+          <datalist id="invListaOrigen"></datalist>
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label" for="inv_dictamen">Dictamen</label>
+          <input type="text" class="form-control form-control-sm" id="inv_dictamen" placeholder="Ej: Nº 20545">
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="inv_obs">Observación</label>
+          <textarea class="form-control form-control-sm" id="inv_obs" rows="2"></textarea>
+        </div>
+        <div class="col-12">
+          <div class="inv-entrega-box">
+            <label class="inv-check"><input type="checkbox" id="inv_entregado" onchange="invMostrarEntrega()"> Ya se entregó</label>
+            <div class="row g-2 mt-1" id="inv_entregaCampos" style="display:none">
+              <div class="col-sm-3"><label class="form-label" for="inv_fecha">Fecha de entrega</label><input type="date" class="form-control form-control-sm" id="inv_fecha"></div>
+              <div class="col-sm-4"><label class="form-label" for="inv_recibio">Recibió</label><input type="text" class="form-control form-control-sm" id="inv_recibio" placeholder="Nombre y apellido"></div>
+              <div class="col-sm-2"><label class="form-label" for="inv_dni">DNI</label><input type="text" class="form-control form-control-sm" id="inv_dni" inputmode="numeric"></div>
+              <div class="col-sm-3"><label class="form-label" for="inv_cargo">Cargo</label><input type="text" class="form-control form-control-sm" id="inv_cargo" placeholder="Ej: Director/a"></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
-      <button class="btn btn-primary btn-sm" onclick="guardarL()"><span class="mi me-1" aria-hidden="true">save</span>Guardar</button>
+      <button class="btn btn-primary btn-sm" onclick="invGuardar()"><span class="mi" aria-hidden="true">save</span>Guardar</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- MODAL INGRESO AL MINISTERIO -->
+<div class="modal fade" id="modalINVI" tabindex="-1">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="tituloModalINVI">Nuevo ingreso</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="ini_id">
+      <div class="row g-3">
+        <div class="col-sm-3">
+          <label class="form-label" for="ini_fecha">Fecha de ingreso</label>
+          <input type="date" class="form-control form-control-sm" id="ini_fecha">
+        </div>
+        <div class="col-sm-5">
+          <label class="form-label" for="ini_origen">Origen</label>
+          <input type="text" class="form-control form-control-sm" id="ini_origen" list="invListaOrigen" placeholder="Ej: INET, proveedor, donación...">
+        </div>
+        <div class="col-sm-4">
+          <label class="form-label" for="ini_dictamen">Dictamen</label>
+          <input type="text" class="form-control form-control-sm" id="ini_dictamen" placeholder="Ej: Nº 20545">
+        </div>
+        <div class="col-12" id="ini_depBox">
+          <div class="dep-box">
+            <div class="dep-box-head"><span class="mi" aria-hidden="true">warehouse</span><b>Artículos que ingresan al depósito</b>
+              <span class="dep-box-hint">con la cantidad, para llevar el control de lo que queda</span></div>
+            <div class="dep-lineas-tit dep-lineas-ing"><span>Artículo</span><span>Cantidad</span><span>Marca, modelo, Nº de serie (opcional)</span><span></span></div>
+            <div id="ini_items"></div>
+            <button type="button" class="btn btn-outline-secondary btn-sm mt-1" onclick="iniAgregarItem()"><span class="mi" aria-hidden="true">add</span>Agregar artículo</button>
+            <datalist id="depListaArt"></datalist>
+          </div>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="ini_detalle">Detalle <span class="text-muted fw-normal">— si lo dejás vacío se arma con los artículos</span></label>
+          <textarea class="form-control form-control-sm inv-detalle-input" id="ini_detalle" rows="3" placeholder="Ej: Entrega del INET por Plan de Mejora 2026"></textarea>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="ini_obs">Observación</label>
+          <textarea class="form-control form-control-sm" id="ini_obs" rows="2"></textarea>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="ini_pdf">Adjuntar un PDF <span class="text-muted fw-normal">— opcional; los demás se suben desde la tabla</span></label>
+          <div id="ini_pdfActual" class="inv-pdf-actual" style="display:none"></div>
+          <div class="d-flex gap-2">
+            <select class="form-select form-select-sm" id="ini_pdfTipo" style="max-width:220px" aria-label="Tipo de documento">
+              <option value="acta">Acta de ingreso</option><option value="remito">Remito</option>
+              <option value="orden">Orden de compra</option><option value="donacion">Detalle de la donación</option>
+            </select>
+            <input type="file" class="form-control form-control-sm" id="ini_pdf" accept="application/pdf,.pdf">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+      <button class="btn btn-primary btn-sm" id="ini_btnGuardar" onclick="iniGuardar()"><span class="mi" aria-hidden="true">save</span>Guardar</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- MODAL REPARTIR DEL DEPÓSITO -->
+<div class="modal fade" id="modalDEPRep" tabindex="-1">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">Repartir a instituciones</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <div class="inv-acta-inst" id="depr_lote"></div>
+      <div class="dep-rep-igual">
+        <label for="depr_igual">Misma cantidad para todas:</label>
+        <input type="number" min="1" class="form-control form-control-sm" id="depr_igual" style="width:80px">
+        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="depRepIgual()">Aplicar</button>
+      </div>
+      <div class="dep-lineas-tit dep-lineas-rep"><span>Nº CUE</span><span>Institución</span><span>Cantidad</span><span></span></div>
+      <div id="depr_filas"></div>
+      <button type="button" class="btn btn-outline-secondary btn-sm mt-1" onclick="depRepAgregar()"><span class="mi" aria-hidden="true">add</span>Agregar institución</button>
+      <div class="dep-rep-total" id="depr_total"></div>
+      <label class="form-label mt-2" for="depr_extra">Detalle adicional <span class="text-muted fw-normal">— opcional, va en el detalle de cada salida</span></label>
+      <textarea class="form-control form-control-sm" id="depr_extra" rows="2" placeholder="Ej: Marca Genius, con cable USB"></textarea>
+      <div class="eq-form-hint mt-2">Se crea una salida <b>pendiente</b> por cada institución. Después, desde Salidas, se hace el acta de entrega de cada una.</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+      <button class="btn btn-primary btn-sm" id="depr_btn" onclick="depRepGuardar()"><span class="mi" aria-hidden="true">call_split</span>Crear salidas</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- MODAL MOVIMIENTOS DE UN ARTÍCULO -->
+<div class="modal fade" id="modalDEPMov" tabindex="-1">
+  <div class="modal-dialog modal-xl"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="depm_titulo">Movimientos</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body" id="depm_cuerpo"></div>
+    <div class="modal-footer"><button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button></div>
+  </div></div>
+</div>
+
+<!-- MODAL ACTA DE ENTREGA -->
+<div class="modal fade" id="modalINVActa" tabindex="-1">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">Acta de entrega</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <div class="inv-acta-inst" id="inva_inst"></div>
+      <label class="form-label">Ítems que se entregan en esta acta</label>
+      <div class="inv-acta-items" id="inva_items"></div>
+      <div class="row g-3 mt-1">
+        <div class="col-sm-3"><label class="form-label" for="inva_fecha">Fecha del acta</label><input type="date" class="form-control form-control-sm" id="inva_fecha"></div>
+        <div class="col-sm-4"><label class="form-label" for="inva_recibio">Recibe <span class="text-muted fw-normal">(opcional)</span></label><input type="text" class="form-control form-control-sm" id="inva_recibio" placeholder="Si se deja vacío, queda la línea para completar"></div>
+        <div class="col-sm-2"><label class="form-label" for="inva_dni">DNI</label><input type="text" class="form-control form-control-sm" id="inva_dni" inputmode="numeric"></div>
+        <div class="col-sm-3"><label class="form-label" for="inva_cargo">Cargo</label><input type="text" class="form-control form-control-sm" id="inva_cargo" placeholder="Ej: Director/a"></div>
+      </div>
+      <label class="inv-check mt-3"><input type="checkbox" id="inva_marcar"> Marcar estos ítems como <b>entregados</b> con esta fecha</label>
+      <div class="esc-progreso" id="inva_progreso"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+      <button class="btn btn-outline-primary btn-sm" onclick="invGenerarActa('bajar')"><span class="mi" aria-hidden="true">download</span>Descargar PDF</button>
+      <button class="btn btn-primary btn-sm" onclick="invGenerarActa('abrir')"><span class="mi" aria-hidden="true">print</span>Abrir / imprimir</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- MODAL RELEVAMIENTO -->
+<div class="modal fade" id="modalINVRel" tabindex="-1">
+  <div class="modal-dialog modal-xl"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">Relevamiento de entregas</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <div class="inv-rel-stats" id="invr_stats"></div>
+      <div class="table-responsive" style="max-height:55vh">
+        <table class="table table-hover" id="tbINVRel">
+          <thead><tr><th>Nº CUE</th><th>Institución</th><th>Entregados</th><th>Pendientes</th><th>Última entrega</th><th>Pendiente de entregar</th></tr></thead>
+          <tbody id="invr_body"></tbody>
+        </table>
+      </div>
+      <div class="esc-progreso" id="invr_progreso"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+      <button class="btn btn-outline-success btn-sm" onclick="invRelevamientoExcel()"><span class="mi" aria-hidden="true">table_view</span>Excel</button>
+      <button class="btn btn-primary btn-sm" onclick="invRelevamientoPDF()"><span class="mi" aria-hidden="true">picture_as_pdf</span>PDF</button>
     </div>
   </div></div>
 </div>
@@ -2490,6 +2847,10 @@ async function iniciarRealtime() {
     'postgres_changes', { event: '*', schema: 'public', table: t }, () => eqCargarDebounced()
   ));
   // Actas de DETyFP
+  canalRealtime.on('postgres_changes', { event: '*', schema: 'public', table: INV_T }, () => invCargarDebounced());
+  canalRealtime.on('postgres_changes', { event: '*', schema: 'public', table: INI_T }, () => iniCargarDebounced());
+  canalRealtime.on('postgres_changes', { event: '*', schema: 'public', table: DEP_T_LOTES }, () => depCargarDebounced());
+  canalRealtime.on('postgres_changes', { event: '*', schema: 'public', table: DEP_T_MOVS }, () => depCargarDebounced());
   [AC_T_LIBROS, AC_T_ACTAS, AC_T_ESC].forEach(t => canalRealtime.on(
     'postgres_changes', { event: '*', schema: 'public', table: t }, () => acCargarDebounced()
   ));
@@ -2724,6 +3085,7 @@ async function doLogin() {
   // Cargar datos desde Supabase
   eqCargar(); // salidas del equipo (tablas propias)
   acCargar(); // actas de DETyFP
+  invCargar(); // inventarios de DETyFP
   cargarDesdeSupabase().then(() => {
     iniciarRealtime();
     actualizarEstadisticas();
@@ -2778,6 +3140,7 @@ function showPage(id, el) {
   if(id==='salidasDir') { renderSD(); eqRender(); }
   if(id==='archivoNotas') arMostrar();
   if(id==='actas') acRender();
+  if(id==='inventario') { invRender(); iniRender(); depRender(); }
   if(id==='inicio') actualizarEstadisticas();
   if(id==='config') { renderUsers(); loadConfigDrive(); }
   if(id==='pdfResoluciones') {
@@ -3400,7 +3763,8 @@ async function borrarEX(id){
 //  LICENCIAS
 // ══════════════════════════════════════════════════
 function renderL(){
-  const tb=document.getElementById('bodyL');tb.innerHTML='';
+  // La sección Licencias fue reemplazada por Inventarios de DETyFP (la tabla sigue en Supabase).
+  const tb=document.getElementById('bodyL'); if(!tb) return; tb.innerHTML='';
   const isAdmin=currentUser&&currentUser.rol==='admin';
   ordenarRecientes(licencias).forEach(r=>{
     const tr=document.createElement('tr');
@@ -5288,6 +5652,1202 @@ async function acExtraerPaginas(accion) {
     console.error(err);
     prog.innerHTML = `<span class="error">${eqEsc(err.message || err)}</span>`;
   }
+}
+
+// ══════════════════════════════════════════════════════════════
+//  INVENTARIOS DE DETyFP  (reemplaza a la sección Licencias)
+//  Tabla: inventario (ver inventario.sql)
+//  · Cada fila: lo que se entrega a una institución (CUE, detalle,
+//    origen, dictamen, observación) y si ya se entregó.
+//  · Acta de entrega en PDF para pegar en el Libro de Actas.
+//  · Relevamiento de lo entregado y lo pendiente (PDF y Excel).
+// ══════════════════════════════════════════════════════════════
+const INV_T = 'inventario';
+const INV_CIUDAD = 'San Miguel de Tucumán';           // lugar que figura en el acta
+const INV_LOGO = 'logodt.png';                          // logo del encabezado del acta
+const INV = { items: [], cargado: false, filtro: 'todos', timer: null, actaIds: [] };
+
+function invEsc(v) { return eqEsc(v); }
+function invHoy() { return eqHoy(); }
+function invFmt(f) { return f ? eqFmt(String(f).slice(0, 10)) : ''; }
+function invNorm(t) { return String(t || '').trim().replace(/\s+/g, ' ').toUpperCase(); }
+// Una institución se identifica por su CUE (o por el nombre si no tiene CUE)
+function invClave(r) { return r.cue && String(r.cue).trim() ? 'CUE:' + String(r.cue).trim() : 'INST:' + invNorm(r.institucion); }
+function invItem(id) { return INV.items.find(x => Number(x.id) === Number(id)); }
+function invPrimeraLinea(t) { return String(t || '').split('\n').map(s => s.trim()).filter(Boolean)[0] || ''; }
+
+// ── Carga ─────────────────────────────────────────────────────
+async function invCargar() {
+  iniCargar(); depCargar();
+  try {
+    const filas = [];
+    for (let desde = 0; ; desde += 1000) {
+      const { data, error } = await sb.from(INV_T).select('*').order('id', { ascending: false }).range(desde, desde + 999);
+      if (error) throw error;
+      filas.push(...(data || []));
+      if (!data || data.length < 1000) break;
+    }
+    INV.items = filas.map(r => Object.assign({}, r, { fecha_entrega: r.fecha_entrega ? String(r.fecha_entrega).slice(0, 10) : null, entregado: !!r.entregado }));
+    INV.cargado = true;
+    invAviso('');
+  } catch (err) {
+    console.error('Inventario:', err);
+    const msg = String(err.message || err) + (err.code || '');
+    invAviso(/does not exist|Could not find|schema cache|42P01|PGRST205/i.test(msg)
+      ? 'Falta crear la tabla de inventario. Ejecutá inventario.sql en Supabase.'
+      : 'No se pudo cargar el inventario: ' + (err.message || err));
+  }
+  invRender(); depRender(); iniRender();
+}
+function invCargarDebounced() { clearTimeout(INV.timer); INV.timer = setTimeout(invCargar, 300); }
+function invAviso(t) { const el = document.getElementById('invAviso'); if (el) { el.textContent = t; el.style.display = t ? '' : 'none'; } }
+
+// ── Tabla ─────────────────────────────────────────────────────
+document.addEventListener('click', e => {
+  const b = e.target.closest('#invFiltro button');
+  if (b) { INV.filtro = b.dataset.f; invRender(); }
+});
+
+function invRender() {
+  const body = document.getElementById('bodyINV');
+  if (!body) return;
+  invAplicarTab();
+  const total = INV.items.length, ent = INV.items.filter(r => r.entregado).length, pend = total - ent;
+  document.getElementById('invCntTodos').textContent = total;
+  document.getElementById('invCntPend').textContent = pend;
+  document.getElementById('invCntEnt').textContent = ent;
+  document.getElementById('invCntSal').textContent = total;
+  document.querySelectorAll('#invFiltro button').forEach(b => { const on = b.dataset.f === INV.filtro; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  const inst = new Set(INV.items.filter(r => !r.entregado).map(invClave)).size;
+  document.getElementById('invResumen').textContent = pend ? `${pend} pendiente${pend === 1 ? '' : 's'} de entregar en ${inst} ${inst === 1 ? 'institución' : 'instituciones'}` : (total ? 'Todo entregado' : '');
+
+  const q = (document.getElementById('buscarINV').value || '').trim().toLowerCase();
+  const lista = INV.items.filter(r =>
+    (INV.filtro === 'todos' || (INV.filtro === 'pendientes' ? !r.entregado : r.entregado)) &&
+    (!q || [r.cue, r.institucion, r.detalle, r.origen, r.dictamen, r.observacion, r.recibio, r.pdf_dictamen_nombre, r.pdf_remito_nombre, r.pdf_orden_nombre].join(' ').toLowerCase().includes(q)));
+  const esAdmin = !!(currentUser && currentUser.rol === 'admin');
+
+  body.innerHTML = lista.map(r => `<tr class="${r.entregado ? 'inv-ent' : ''}">
+      <td class="nw inv-cue">${invEsc(r.cue || '—')}</td>
+      <td class="inv-inst">${invEsc(r.institucion)}</td>
+      <td class="inv-det">${invEsc(r.detalle)}${depDeSalida(r.id).length ? '<span class="dep-del"><span class="mi" aria-hidden="true">warehouse</span>Sale del depósito</span>' : ''}</td>
+      <td class="inv-txt">${invEsc(r.origen || '')}</td>
+      <td class="inv-txt">${invEsc(r.dictamen || '')}</td>
+      <td class="inv-txt inv-obs">${invEsc(r.observacion || '')}</td>
+      <td class="nw">${r.entregado
+        ? `<span class="inv-estado ent">Entregado</span><small class="inv-fecha">${invFmt(r.fecha_entrega)}${r.recibio ? ' · ' + invEsc(r.recibio) : ''}</small>`
+        : '<span class="inv-estado pend">Pendiente</span>'}</td>
+      ${INV_DOCS_SAL.map(d => `<td class="inv-doc">${invDocCelda('sal', r, d.campo)}</td>`).join('')}
+      <td class="text-center text-nowrap">
+        <button class="btn-accion pdf" onclick="invAbrirActa(${Number(r.id)})" title="Acta de entrega (PDF)" aria-label="Acta de entrega"><span class="mi" aria-hidden="true">description</span></button>
+        ${r.entregado
+          ? `<button class="btn-accion" onclick="invMarcar(${Number(r.id)}, false)" title="Volver a pendiente" aria-label="Volver a pendiente"><span class="mi" aria-hidden="true">undo</span></button>`
+          : `<button class="btn-accion inv-ok" onclick="invMarcar(${Number(r.id)}, true)" title="Marcar como entregado hoy" aria-label="Marcar como entregado"><span class="mi" aria-hidden="true">task_alt</span></button>`}
+        <button class="btn-accion edit" onclick="invEditar(${Number(r.id)})" title="Modificar" aria-label="Modificar"><span class="mi" aria-hidden="true">edit</span></button>
+        ${esAdmin ? `<button class="btn-accion del" onclick="confirmarBorrar(()=>invBorrar(${Number(r.id)}))" title="Borrar" aria-label="Borrar"><span class="mi" aria-hidden="true">delete</span></button>` : ''}
+      </td></tr>`).join('')
+    || `<tr><td colspan="11" style="text-align:center;padding:36px;color:var(--texto-sec)">${
+        !INV.cargado ? 'Cargando…' : q ? 'No hay ítems que coincidan con la búsqueda.' :
+        INV.filtro === 'pendientes' ? 'No hay nada pendiente de entregar.' : INV.filtro === 'entregados' ? 'Todavía no se registró ninguna entrega.' :
+        'Todavía no hay salidas cargadas. Tocá <b>Nueva salida</b> para empezar.'}</td></tr>`;
+}
+
+// ── Formulario ────────────────────────────────────────────────
+function invMapas() {
+  const cueInst = {}, instCue = {}, origenes = new Set();
+  INV.items.slice().reverse().forEach(r => {
+    const c = String(r.cue || '').trim();
+    if (c && r.institucion) { cueInst[c] = r.institucion; instCue[invNorm(r.institucion)] = c; }
+    if (r.origen) origenes.add(r.origen.trim());
+  });
+  return { cueInst, instCue, origenes };
+}
+function invLlenarListas() {
+  const m = invMapas();
+  document.getElementById('invListaCue').innerHTML = Object.entries(m.cueInst).map(([c, i]) => `<option value="${invEsc(c)}">${invEsc(i)}</option>`).join('');
+  const inst = new Set(Object.values(m.cueInst));
+  INV.items.forEach(r => r.institucion && inst.add(r.institucion));
+  document.querySelectorAll('#listProcedencia option').forEach(o => o.value && inst.add(o.value.trim()));
+  document.getElementById('invListaInst').innerHTML = [...inst].sort((a, b) => a.localeCompare(b)).map(i => `<option value="${invEsc(i)}">`).join('');
+  document.getElementById('invListaOrigen').innerHTML = [...m.origenes].sort().map(o => `<option value="${invEsc(o)}">`).join('');
+}
+function invCueCambio() {
+  const c = document.getElementById('inv_cue').value.trim(), inst = document.getElementById('inv_inst');
+  const m = invMapas();
+  if (c && m.cueInst[c] && !inst.value.trim()) inst.value = m.cueInst[c];
+}
+function invInstCambio() {
+  const i = invNorm(document.getElementById('inv_inst').value), cue = document.getElementById('inv_cue');
+  const m = invMapas();
+  if (i && m.instCue[i] && !cue.value.trim()) cue.value = m.instCue[i];
+}
+function invMostrarEntrega() {
+  const on = document.getElementById('inv_entregado').checked;
+  document.getElementById('inv_entregaCampos').style.display = on ? '' : 'none';
+  if (on && !document.getElementById('inv_fecha').value) document.getElementById('inv_fecha').value = invHoy();
+}
+function invLlenarForm(r) {
+  const v = (id, x) => { document.getElementById(id).value = x || ''; };
+  v('inv_id', r && r.id); v('inv_cue', r && r.cue); v('inv_inst', r && r.institucion); v('inv_detalle', r && r.detalle);
+  v('inv_origen', r && r.origen); v('inv_dictamen', r && r.dictamen); v('inv_obs', r && r.observacion);
+  v('inv_fecha', r && r.fecha_entrega); v('inv_recibio', r && r.recibio); v('inv_dni', r && r.recibio_dni); v('inv_cargo', r && r.recibio_cargo);
+  document.getElementById('inv_entregado').checked = !!(r && r.entregado);
+  invMostrarEntrega();
+  invLlenarListas();
+  // lo que sale del depósito
+  INV.editId = r ? Number(r.id) : null;
+  INV.depLineas = r ? depDeSalida(r.id).map(m => ({ ingreso_item_id: Number(m.ingreso_item_id), cantidad: m.cantidad })) : [];
+  // si el detalle es el que se armó solo con los artículos, se sigue actualizando al cambiar cantidades
+  const autoActual = INV.depLineas.map(x => { const l = depLote(x.ingreso_item_id); return `${x.cantidad} ${l ? l.articulo : ''}`.trim(); }).join('\n');
+  INV.detAuto = !r ? '' : (INV.depLineas.length && String(r.detalle || '').trim() === autoActual ? autoActual : null);
+  document.getElementById('inv_depBox').style.display = DEP.ok ? '' : 'none';
+  invDepRender();
+}
+function invNuevo() {
+  if (!INV.cargado) { mostrarToast('Todavía se está cargando el inventario', 'warning'); return; }
+  document.getElementById('tituloModalINV').textContent = 'Nueva salida';
+  invLlenarForm(null);
+  abrirModal('modalINV');
+  setTimeout(() => document.getElementById('inv_cue').focus(), 300);
+}
+function invEditar(id) {
+  const r = invItem(id); if (!r) return;
+  document.getElementById('tituloModalINV').textContent = 'Modificar salida';
+  invLlenarForm(r);
+  abrirModal('modalINV');
+}
+async function invGuardar() {
+  const id = document.getElementById('inv_id').value || null;
+  const val = k => document.getElementById(k).value.trim();
+  const entregado = document.getElementById('inv_entregado').checked;
+  const fila = {
+    cue: val('inv_cue') || null, institucion: val('inv_inst').replace(/\s+/g, ' '), detalle: document.getElementById('inv_detalle').value.replace(/\s+$/, '').replace(/^\s+/, ''),
+    origen: val('inv_origen') || null, dictamen: val('inv_dictamen') || null, observacion: val('inv_obs') || null,
+    entregado, fecha_entrega: entregado ? (val('inv_fecha') || invHoy()) : null,
+    recibio: entregado ? val('inv_recibio') || null : null, recibio_dni: entregado ? val('inv_dni') || null : null, recibio_cargo: entregado ? val('inv_cargo') || null : null,
+  };
+  if (!fila.institucion) { mostrarToast('Indicá la institución', 'warning'); return; }
+  if (!fila.detalle) { mostrarToast('Escribí el detalle de lo que se entrega', 'warning'); return; }
+  let res;
+  if (DEP.ok) {
+    const lineas = INV.depLineas.filter(l => l.ingreso_item_id);
+    for (const l of lineas) {
+      const lote = depLote(l.ingreso_item_id), disp = depStats(l.ingreso_item_id, id).disponible;
+      if (!(Number(l.cantidad) >= 1)) { mostrarToast(`Indicá la cantidad de "${lote ? lote.articulo : 'artículo'}"`, 'warning'); return; }
+      const pedido = lineas.filter(x => x.ingreso_item_id === l.ingreso_item_id).reduce((t, x) => t + Number(x.cantidad), 0);
+      if (pedido > disp) { mostrarToast(`No alcanza: de "${lote ? lote.articulo : ''}" quedan ${disp} disponibles`, 'warning'); return; }
+    }
+    res = await sb.rpc('inventario_guardar_salida', { p_id: id ? Number(id) : null,
+      p_fila: Object.assign({ cargado_por: currentUser ? currentUser.user : null }, fila),
+      p_items: lineas.map(l => ({ ingreso_item_id: l.ingreso_item_id, cantidad: Number(l.cantidad) })) });
+  } else {
+    fila.updated_at = new Date().toISOString();
+    res = id ? await sb.from(INV_T).update(fila).eq('id', id)
+             : await sb.from(INV_T).insert(Object.assign({ cargado_por: currentUser ? currentUser.user : null }, fila));
+  }
+  if (res.error) { mostrarToast('No se pudo guardar: ' + invErrorColumnas(res.error), 'danger'); return; }
+  cerrarModal('modalINV');
+  mostrarToast(id ? 'Salida modificada' : 'Salida agregada');
+  await invCargar();
+}
+async function invBorrar(id) {
+  const { error } = await sb.from(INV_T).delete().eq('id', id);
+  if (error) { mostrarToast('No se pudo borrar: ' + error.message, 'danger'); return; }
+  mostrarToast('Ítem borrado');
+  await invCargar();
+}
+async function invMarcar(id, entregado) {
+  const r = invItem(id); if (!r) return;
+  if (entregado && !confirm(`¿Marcar como entregado hoy (${invFmt(invHoy())})?\n\n${r.institucion}\n${invPrimeraLinea(r.detalle)}`)) return;
+  if (!entregado && !confirm(`¿Volver a "Pendiente"?\n\n${r.institucion}\n${invPrimeraLinea(r.detalle)}`)) return;
+  const { error } = await sb.from(INV_T).update(entregado
+    ? { entregado: true, fecha_entrega: invHoy(), updated_at: new Date().toISOString() }
+    : { entregado: false, fecha_entrega: null, updated_at: new Date().toISOString() }).eq('id', id);
+  if (error) { mostrarToast('No se pudo actualizar: ' + error.message, 'danger'); return; }
+  mostrarToast(entregado ? 'Marcado como entregado' : 'Vuelve a pendiente');
+  await invCargar();
+}
+
+
+// ══════════════════════════════════════════════════════════════
+//  PESTAÑAS: INGRESOS AL MINISTERIO / SALIDAS A INSTITUCIONES
+// ══════════════════════════════════════════════════════════════
+const INI_T = 'inventario_ingresos';
+const INI = { items: [], cargado: false, timer: null };
+INV.tab = (() => { try { const t = localStorage.getItem('invTab'); return ['ingresos', 'deposito'].includes(t) ? t : 'salidas'; } catch (_) { return 'salidas'; } })();
+INV.subiendo = new Set();     // "tabla:id:campo" de los PDF que se están subiendo
+INV.pendienteSubir = null;    // a dónde va el archivo elegido
+
+function invTab(t) {
+  INV.tab = ['ingresos', 'deposito'].includes(t) ? t : 'salidas';
+  try { localStorage.setItem('invTab', INV.tab); } catch (_) {}
+  invAplicarTab();
+  if (INV.tab === 'ingresos') iniRender();
+  if (INV.tab === 'deposito') depRender();
+}
+function invAplicarTab() {
+  const t = INV.tab;
+  const mostrar = (id, on) => { const el = document.getElementById(id); if (el) el.style.display = on ? '' : 'none'; };
+  mostrar('invPanelIng', t === 'ingresos'); mostrar('invAccIng', t === 'ingresos');
+  mostrar('invPanelDep', t === 'deposito'); mostrar('invAccDep', t === 'deposito');
+  mostrar('invPanelSal', t === 'salidas'); mostrar('invAccSal', t === 'salidas');
+  document.querySelectorAll('.inv-tabs button').forEach(b => { const on = b.dataset.t === INV.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+}
+
+// ── Documentos PDF (Google Drive) ─────────────────────────────
+//  Salidas: dictamen, remito y orden de compra. Ingresos: acta.
+const INV_DOCS_SAL = [
+  { campo: 'dictamen', nombre: 'Dictamen',        id: 'pdf_dictamen_id', arch: 'pdf_dictamen_nombre' },
+  { campo: 'remito',   nombre: 'Remito',          id: 'pdf_remito_id',   arch: 'pdf_remito_nombre' },
+  { campo: 'orden',    nombre: 'Orden de compra', id: 'pdf_orden_id',    arch: 'pdf_orden_nombre' },
+];
+const INV_DOCS_ING = [
+  { campo: 'acta',     nombre: 'Acta de ingreso',        id: 'acta_pdf_id',     arch: 'acta_pdf_nombre' },
+  { campo: 'remito',   nombre: 'Remito',                 id: 'pdf_remito_id',   arch: 'pdf_remito_nombre' },
+  { campo: 'orden',    nombre: 'Orden de compra',        id: 'pdf_orden_id',    arch: 'pdf_orden_nombre' },
+  { campo: 'donacion', nombre: 'Detalle de la donación', id: 'pdf_donacion_id', arch: 'pdf_donacion_nombre' },
+];
+function invDocDef(tabla, campo) { return (tabla === 'ing' ? INV_DOCS_ING : INV_DOCS_SAL).find(d => d.campo === campo); }
+function invFilaDe(tabla, id) { return tabla === 'ing' ? INI.items.find(x => Number(x.id) === Number(id)) : invItem(id); }
+
+function invDocCelda(tabla, r, campo) {
+  const d = invDocDef(tabla, campo), id = Number(r.id), clave = `${tabla}:${id}:${campo}`;
+  if (INV.subiendo.has(clave)) return '<span class="inv-doc-cargando"><span class="spinner-border spinner-border-sm"></span> Subiendo…</span>';
+  const url = acPdfUrl(r[d.id]);
+  if (!url) return `<button class="inv-doc-subir" onclick="invElegirPdf('${tabla}',${id},'${campo}')" title="Subir PDF de ${invEsc(d.nombre.toLowerCase())}" aria-label="Subir PDF de ${invEsc(d.nombre.toLowerCase())}"><span class="mi" aria-hidden="true">upload_file</span></button>`;
+  return `<a class="inv-doc-ver" href="${url}" target="_blank" rel="noopener" title="Ver ${invEsc(r[d.arch] || d.nombre)}"><span class="mi" aria-hidden="true">picture_as_pdf</span>Ver</a>`
+    + `<div class="inv-doc-acc"><button class="inv-doc-mini" onclick="invElegirPdf('${tabla}',${id},'${campo}')" title="Reemplazar el PDF" aria-label="Reemplazar el PDF"><span class="mi" aria-hidden="true">sync</span></button>`
+    + `<button class="inv-doc-mini x" onclick="invQuitarPdf('${tabla}',${id},'${campo}')" title="Quitar el PDF" aria-label="Quitar el PDF"><span class="mi" aria-hidden="true">close</span></button></div>`;
+}
+function invElegirPdf(tabla, id, campo) {
+  if (!acDriveConfigurado()) { acValidarArchivo({ name: '', size: 0 }); return; }
+  INV.pendienteSubir = { tabla, id, campo };
+  const inp = document.getElementById('invArchivo'); inp.value = ''; inp.click();
+}
+function invArchivoElegido(inp) {
+  const f = inp.files[0], dest = INV.pendienteSubir;
+  INV.pendienteSubir = null;
+  if (f && dest && acValidarArchivo(f)) invSubirPdf(dest.tabla, dest.id, dest.campo, f);
+}
+function invNombrePdf(tabla, r, d) {
+  const partes = tabla === 'ing'
+    ? [d.nombre, r.fecha || '', invPrimeraLinea(r.detalle).slice(0, 50), r.origen || '', 'Ingreso ' + r.id]
+    : [d.nombre, r.cue ? 'CUE ' + r.cue : '', String(r.institucion || '').slice(0, 50), invPrimeraLinea(r.detalle).slice(0, 40), 'Salida ' + r.id];
+  return partes.filter(Boolean).join(' - ') + '.pdf';
+}
+function invErrorColumnas(err) {
+  const m = String(err && (err.message || err) || '');
+  return /column|schema cache|PGRST20[24]|42703|42883|Could not find the function/i.test(m) ? 'Falta ejecutar inventario_deposito.sql en Supabase.' : m;
+}
+async function invSubirPdf(tabla, id, campo, archivo) {
+  const r = invFilaDe(tabla, id), d = invDocDef(tabla, campo); if (!r || !d) return;
+  const clave = `${tabla}:${Number(id)}:${campo}`;
+  INV.subiendo.add(clave); tabla === 'ing' ? iniRender() : invRender();
+  try {
+    const base64 = await acLeerBase64(archivo);
+    const resp = await acLlamarDrive({ accion: 'subir', base64, nombre: invNombrePdf(tabla, r, d),
+                                       inventario: tabla === 'ing' ? 'ingresos' : 'salidas', reemplaza: r[d.id] || null });
+    if (!resp.carpeta || resp.carpeta.indexOf('Libro') === 0) {
+      // El Apps Script todavía es la versión anterior (lo guardó en una carpeta de libro)
+      console.warn('Apps Script sin soporte de Inventario: actualizar actas_drive.gs a la versión 3');
+    }
+    const { error } = await sb.from(tabla === 'ing' ? INI_T : INV_T).update({ [d.id]: resp.id, [d.arch]: resp.nombre }).eq('id', id);
+    if (error) throw new Error(invErrorColumnas(error));
+    mostrarToast(`${d.nombre}: PDF subido a Drive`);
+  } catch (err) {
+    console.error('Subir PDF inventario:', err);
+    mostrarToast('No se pudo subir el PDF: ' + (err.message || err), 'danger');
+  } finally {
+    INV.subiendo.delete(clave);
+    tabla === 'ing' ? await iniCargar() : await invCargar();
+  }
+}
+async function invQuitarPdf(tabla, id, campo) {
+  const r = invFilaDe(tabla, id), d = invDocDef(tabla, campo); if (!r || !d || !r[d.id]) return;
+  if (!confirm(`¿Quitar el PDF de ${d.nombre.toLowerCase()}?\nEl archivo va a la papelera de Drive.`)) return;
+  const viejo = r[d.id];
+  const { error } = await sb.from(tabla === 'ing' ? INI_T : INV_T).update({ [d.id]: null, [d.arch]: null }).eq('id', id);
+  if (error) { mostrarToast('No se pudo quitar: ' + invErrorColumnas(error), 'danger'); return; }
+  if (acDriveConfigurado()) acLlamarDrive({ accion: 'quitar', id: viejo }).catch(() => {});
+  mostrarToast('PDF quitado');
+  tabla === 'ing' ? await iniCargar() : await invCargar();
+}
+
+// ── Ingresos al Ministerio ────────────────────────────────────
+async function iniCargar() {
+  try {
+    const filas = [];
+    for (let desde = 0; ; desde += 1000) {
+      const { data, error } = await sb.from(INI_T).select('*').order('fecha', { ascending: false, nullsFirst: false }).order('id', { ascending: false }).range(desde, desde + 999);
+      if (error) throw error;
+      filas.push(...(data || []));
+      if (!data || data.length < 1000) break;
+    }
+    INI.items = filas.map(r => Object.assign({}, r, { fecha: r.fecha ? String(r.fecha).slice(0, 10) : null }));
+    INI.cargado = true; INI.error = '';
+  } catch (err) {
+    console.error('Ingresos:', err);
+    const msg = String(err.message || err) + (err.code || '');
+    INI.error = /does not exist|Could not find|schema cache|42P01|PGRST205/i.test(msg)
+      ? 'Falta crear la tabla de ingresos. Ejecutá inventario_ingresos_pdf.sql en Supabase.'
+      : 'No se pudieron cargar los ingresos: ' + (err.message || err);
+  }
+  iniRender(); depRender();
+}
+function iniCargarDebounced() { clearTimeout(INI.timer); INI.timer = setTimeout(iniCargar, 300); }
+
+function iniRender() {
+  const body = document.getElementById('bodyINVI');
+  if (!body) return;
+  document.getElementById('invCntIng').textContent = INI.items.length;
+  if (INV.tab === 'ingresos') {
+    const el = document.getElementById('invAviso');
+    if (el && INI.error) { el.textContent = INI.error; el.style.display = ''; }
+  }
+  const sinActa = INI.items.filter(r => !r.acta_pdf_id).length;
+  document.getElementById('invCntDep').textContent = depArticulos().filter(a => a.deposito > 0).length;
+  document.getElementById('iniResumen').textContent = INI.items.length
+    ? `${INI.items.length} ingreso${INI.items.length === 1 ? '' : 's'}` + (sinActa ? ` · ${sinActa} sin acta en PDF` : ' · todos con acta en PDF') : '';
+  const q = (document.getElementById('buscarINVI').value || '').trim().toLowerCase();
+  const lista = INI.items.filter(r => !q || [r.detalle, r.origen, r.dictamen, r.observacion, invFmt(r.fecha), r.acta_pdf_nombre,
+      ...depLotesDeIngreso(r.id).map(l => l.articulo + ' ' + (l.detalle || ''))].join(' ').toLowerCase().includes(q));
+  const esAdmin = !!(currentUser && currentUser.rol === 'admin');
+  body.innerHTML = lista.map(r => `<tr>
+      <td class="nw">${invEsc(invFmt(r.fecha) || '—')}</td>
+      <td class="inv-det">${invEsc(r.detalle)}${depChipsIngreso(r.id)}</td>
+      <td class="inv-txt">${invEsc(r.origen || '')}</td>
+      <td class="inv-txt">${invEsc(r.dictamen || '')}</td>
+      <td class="inv-txt inv-obs">${invEsc(r.observacion || '')}</td>
+      ${INV_DOCS_ING.map(d => `<td class="inv-doc">${invDocCelda('ing', r, d.campo)}</td>`).join('')}
+      <td class="text-center text-nowrap">
+        <button class="btn-accion edit" onclick="iniEditar(${Number(r.id)})" title="Modificar" aria-label="Modificar"><span class="mi" aria-hidden="true">edit</span></button>
+        ${esAdmin ? `<button class="btn-accion del" onclick="confirmarBorrar(()=>iniBorrar(${Number(r.id)}))" title="Borrar" aria-label="Borrar"><span class="mi" aria-hidden="true">delete</span></button>` : ''}
+      </td></tr>`).join('')
+    || `<tr><td colspan="10" style="text-align:center;padding:36px;color:var(--texto-sec)">${
+        INI.error ? invEsc(INI.error) : !INI.cargado ? 'Cargando…' : q ? 'No hay ingresos que coincidan con la búsqueda.' :
+        'Todavía no hay ingresos cargados. Tocá <b>Nuevo ingreso</b> para empezar.'}</td></tr>`;
+}
+function iniLlenarForm(r) {
+  const v = (id, x) => { document.getElementById(id).value = x || ''; };
+  v('ini_id', r && r.id); v('ini_fecha', r ? r.fecha : invHoy()); v('ini_origen', r && r.origen);
+  v('ini_dictamen', r && r.dictamen); v('ini_detalle', r && r.detalle); v('ini_obs', r && r.observacion);
+  document.getElementById('ini_pdf').value = '';
+  document.getElementById('ini_pdfTipo').value = 'acta';
+  const act = document.getElementById('ini_pdfActual');
+  const docs = r ? INV_DOCS_ING.filter(d => acPdfUrl(r[d.id])) : [];
+  act.style.display = docs.length ? '' : 'none';
+  act.innerHTML = docs.length ? 'Ya tiene: ' + docs.map(d => `<a href="${acPdfUrl(r[d.id])}" target="_blank" rel="noopener">${invEsc(d.nombre)}</a>`).join(' · ')
+    + ' — si adjuntás otro del mismo tipo, lo reemplaza.' : '';
+  // renglones con cantidades
+  document.getElementById('ini_depBox').style.display = DEP.ok ? '' : 'none';
+  INI.lineas = r ? depLotesDeIngreso(r.id).map(l => ({ id: l.id, articulo: l.articulo, cantidad: l.cantidad, detalle: l.detalle || '' })) : [];
+  if (!INI.lineas.length) INI.lineas.push({ id: null, articulo: '', cantidad: '', detalle: '' });
+  iniRenderItems();
+  invLlenarListas();
+  document.getElementById('depListaArt').innerHTML = [...new Set(DEP.lotes.map(l => l.articulo))].sort().map(a => `<option value="${invEsc(a)}">`).join('');
+}
+function iniRenderItems() {
+  document.getElementById('ini_items').innerHTML = INI.lineas.map((l, i) => {
+    const usado = l.id ? depStats(l.id).usado : 0;
+    return `<div class="dep-linea ing">
+      <input type="text" class="form-control form-control-sm" list="depListaArt" placeholder="Ej: KIT TECLADO + MOUSE" value="${invEsc(l.articulo)}"
+             oninput="INI.lineas[${i}].articulo=this.value" aria-label="Artículo">
+      <input type="number" min="${Math.max(1, usado)}" class="form-control form-control-sm" placeholder="Cant." value="${invEsc(l.cantidad)}"
+             oninput="INI.lineas[${i}].cantidad=this.value" aria-label="Cantidad">
+      <input type="text" class="form-control form-control-sm" placeholder="Ej: Genius KB-100, series en remito" value="${invEsc(l.detalle)}"
+             oninput="INI.lineas[${i}].detalle=this.value" aria-label="Detalle del artículo">
+      <button type="button" class="dep-quitar" onclick="iniQuitarItem(${i})" ${usado ? 'disabled title="Ya se repartió: no se puede quitar"' : 'title="Quitar"'} aria-label="Quitar"><span class="mi" aria-hidden="true">delete</span></button>
+      ${usado ? `<small class="dep-linea-info">Ya se repartieron ${usado} (la cantidad no puede ser menor).</small>` : ''}
+    </div>`;
+  }).join('');
+}
+function iniAgregarItem() { INI.lineas.push({ id: null, articulo: '', cantidad: '', detalle: '' }); iniRenderItems();
+  const ins = document.querySelectorAll('#ini_items .dep-linea input[list]'); if (ins.length) ins[ins.length - 1].focus(); }
+function iniQuitarItem(i) { INI.lineas.splice(i, 1); if (!INI.lineas.length) INI.lineas.push({ id: null, articulo: '', cantidad: '', detalle: '' }); iniRenderItems(); }
+function iniNuevo() {
+  document.getElementById('tituloModalINVI').textContent = 'Nuevo ingreso';
+  iniLlenarForm(null);
+  abrirModal('modalINVI');
+  setTimeout(() => document.getElementById('ini_detalle').focus(), 300);
+}
+function iniEditar(id) {
+  const r = INI.items.find(x => Number(x.id) === Number(id)); if (!r) return;
+  document.getElementById('tituloModalINVI').textContent = 'Modificar ingreso';
+  iniLlenarForm(r);
+  abrirModal('modalINVI');
+}
+async function iniGuardar() {
+  const id = document.getElementById('ini_id').value || null;
+  const val = k => document.getElementById(k).value.trim();
+  const archivo = document.getElementById('ini_pdf').files[0] || null;
+  const tipoPdf = document.getElementById('ini_pdfTipo').value || 'acta';
+  // renglones: se ignoran los totalmente vacíos
+  const lineas = DEP.ok ? INI.lineas.map(l => ({ id: l.id, articulo: String(l.articulo || '').trim().replace(/\s+/g, ' ').toUpperCase(),
+    cantidad: parseInt(l.cantidad, 10), detalle: String(l.detalle || '').trim() })).filter(l => l.articulo || l.cantidad || l.detalle) : [];
+  for (const l of lineas) {
+    if (!l.articulo) { mostrarToast('Falta el nombre de un artículo', 'warning'); return; }
+    if (!(l.cantidad >= 1)) { mostrarToast(`Indicá la cantidad de "${l.articulo}"`, 'warning'); return; }
+    const usado = l.id ? depStats(l.id).usado : 0;
+    if (l.cantidad < usado) { mostrarToast(`De "${l.articulo}" ya se repartieron ${usado}: la cantidad no puede ser menor`, 'warning'); return; }
+  }
+  let detalle = document.getElementById('ini_detalle').value.replace(/^\s+|\s+$/g, '');
+  if (!detalle && lineas.length) detalle = lineas.map(l => `${l.cantidad} ${l.articulo}${l.detalle ? ' (' + l.detalle + ')' : ''}`).join('\n');
+  const fila = { fecha: val('ini_fecha') || null, detalle, origen: val('ini_origen') || null, dictamen: val('ini_dictamen') || null,
+                 observacion: val('ini_obs') || null };
+  if (!fila.detalle) { mostrarToast('Escribí el detalle de lo que ingresó o cargá los artículos', 'warning'); return; }
+  if (archivo && !acValidarArchivo(archivo)) return;
+  const btn = document.getElementById('ini_btnGuardar'); btn.disabled = true;
+  try {
+    let nuevoId = id;
+    if (DEP.ok) {
+      const { data, error } = await sb.rpc('inventario_guardar_ingreso', { p_id: id ? Number(id) : null,
+        p_fila: Object.assign({ cargado_por: currentUser ? currentUser.user : null }, fila), p_items: lineas });
+      if (error) { mostrarToast('No se pudo guardar: ' + invErrorColumnas(error), 'danger'); return; }
+      nuevoId = id || data;
+    } else {
+      fila.updated_at = new Date().toISOString();
+      const res = id ? await sb.from(INI_T).update(fila).eq('id', id).select('id')
+                     : await sb.from(INI_T).insert(Object.assign({ cargado_por: currentUser ? currentUser.user : null }, fila)).select('id');
+      if (res.error) { mostrarToast('No se pudo guardar: ' + invErrorColumnas(res.error), 'danger'); return; }
+      nuevoId = id || (res.data && res.data[0] && res.data[0].id);
+    }
+    cerrarModal('modalINVI');
+    mostrarToast(id ? 'Ingreso modificado' : 'Ingreso agregado');
+    await Promise.all([iniCargar(), depCargar()]);
+    if (archivo && nuevoId) await invSubirPdf('ing', nuevoId, tipoPdf, archivo);
+  } finally { btn.disabled = false; }
+}
+async function iniBorrar(id) {
+  const r = INI.items.find(x => Number(x.id) === Number(id));
+  const usado = depLotesDeIngreso(id).reduce((t, l) => t + depStats(l.id).usado, 0);
+  if (usado) { mostrarToast(`No se puede borrar: de este ingreso ya se repartieron ${usado} a escuelas. Primero hay que borrar esas salidas.`, 'warning'); return; }
+  const { error } = await sb.from(INI_T).delete().eq('id', id);
+  if (error) { mostrarToast('No se pudo borrar: ' + (/foreign key/i.test(error.message) ? 'ya se repartió a escuelas.' : error.message), 'danger'); return; }
+  if (r && acDriveConfigurado()) INV_DOCS_ING.forEach(d => { if (r[d.id]) acLlamarDrive({ accion: 'quitar', id: r[d.id] }).catch(() => {}); });
+  mostrarToast('Ingreso borrado');
+  await Promise.all([iniCargar(), depCargar()]);
+}
+function iniExcel() {
+  if (typeof XLSX === 'undefined') { mostrarToast('No se pudo cargar la librería de Excel. Revisá la conexión.', 'danger'); return; }
+  if (!INI.items.length) { mostrarToast('No hay ingresos para exportar', 'warning'); return; }
+  const hoja = XLSX.utils.json_to_sheet(INI.items.map(r => Object.assign({ 'Fecha': invFmt(r.fecha), 'Detalle': r.detalle,
+    'Artículos': depLotesDeIngreso(r.id).map(l => `${l.cantidad} ${l.articulo} (quedan ${depStats(l.id).deposito})`).join('; '),
+    'Origen': r.origen || '', 'Dictamen': r.dictamen || '', 'Observación': r.observacion || '' },
+    ...INV_DOCS_ING.map(d => ({ [d.nombre + ' (PDF)']: acPdfUrl(r[d.id]) || '' })))));
+  hoja['!cols'] = [{ wch: 11 }, { wch: 45 }, { wch: 45 }, { wch: 20 }, { wch: 16 }, { wch: 30 }, { wch: 40 }, { wch: 40 }, { wch: 40 }, { wch: 40 }];
+  const libro = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(libro, hoja, 'Ingresos');
+  XLSX.writeFile(libro, `Inventario_Ingresos_DETyFP_${invHoy()}.xlsx`);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  DEPÓSITO (CONTROL DE STOCK)
+//  Lotes = renglones de los ingresos (artículo + cantidad).
+//  Movimientos = lo que cada salida saca de un lote.
+// ══════════════════════════════════════════════════════════════
+const DEP_T_LOTES = 'inventario_ingreso_items';
+const DEP_T_MOVS  = 'inventario_salida_items';
+const DEP = { lotes: [], movs: [], ok: false, cargado: false, error: '', filtro: 'stock', abiertos: new Set(), timer: null, rep: null };
+INI.lineas = [];
+INV.depLineas = [];
+
+async function depLeerTodo(tabla) {
+  const filas = [];
+  for (let desde = 0; ; desde += 1000) {
+    const { data, error } = await sb.from(tabla).select('*').order('id', { ascending: true }).range(desde, desde + 999);
+    if (error) throw error;
+    filas.push(...(data || []));
+    if (!data || data.length < 1000) break;
+  }
+  return filas;
+}
+async function depCargar() {
+  try {
+    const [lotes, movs] = await Promise.all([depLeerTodo(DEP_T_LOTES), depLeerTodo(DEP_T_MOVS)]);
+    DEP.lotes = lotes.map(l => Object.assign({}, l, { cantidad: Number(l.cantidad) || 0 }));
+    DEP.movs = movs.map(m => Object.assign({}, m, { cantidad: Number(m.cantidad) || 0 }));
+    DEP.ok = true; DEP.error = '';
+  } catch (err) {
+    console.error('Depósito:', err);
+    const msg = String(err.message || err) + (err.code || '');
+    DEP.ok = false;
+    DEP.error = /does not exist|Could not find|schema cache|42P01|PGRST205/i.test(msg)
+      ? 'Para usar el depósito falta ejecutar inventario_deposito.sql en Supabase.'
+      : 'No se pudo cargar el depósito: ' + (err.message || err);
+  }
+  DEP.cargado = true;
+  depRender(); invRender(); iniRender();
+}
+function depCargarDebounced() { clearTimeout(DEP.timer); DEP.timer = setTimeout(depCargar, 300); }
+
+// ── Cálculos ──────────────────────────────────────────────────
+function depLote(id) { return DEP.lotes.find(l => Number(l.id) === Number(id)); }
+function depLotesDeIngreso(ingId) { return DEP.lotes.filter(l => Number(l.ingreso_id) === Number(ingId)); }
+function depDeSalida(salId) { return DEP.movs.filter(m => Number(m.salida_id) === Number(salId)); }
+function depIngreso(lote) { return lote ? INI.items.find(x => Number(x.id) === Number(lote.ingreso_id)) : null; }
+function depClaveArt(a) { return invNorm(a); }
+// excepto: id de una salida que no se cuenta (la que se está editando)
+function depStats(loteId, excepto) {
+  const l = depLote(loteId), cant = l ? l.cantidad : 0;
+  let entregado = 0, pendiente = 0;
+  DEP.movs.forEach(m => {
+    if (Number(m.ingreso_item_id) !== Number(loteId) || (excepto && Number(m.salida_id) === Number(excepto))) return;
+    const s = invItem(m.salida_id);
+    if (s && s.entregado) entregado += m.cantidad; else pendiente += m.cantidad;
+  });
+  return { cantidad: cant, entregado, pendiente, usado: entregado + pendiente,
+           deposito: cant - entregado, disponible: cant - entregado - pendiente };
+}
+function depArticulos() {
+  const g = new Map();
+  DEP.lotes.forEach(l => {
+    const k = depClaveArt(l.articulo);
+    if (!g.has(k)) g.set(k, { clave: k, articulo: l.articulo, lotes: [], cantidad: 0, entregado: 0, pendiente: 0, deposito: 0, disponible: 0 });
+    const a = g.get(k), st = depStats(l.id);
+    a.lotes.push(l);
+    ['cantidad', 'entregado', 'pendiente', 'deposito', 'disponible'].forEach(c => { a[c] += st[c]; });
+  });
+  return [...g.values()].sort((a, b) => a.articulo.localeCompare(b.articulo));
+}
+function depEtiquetaIngreso(lote) {
+  const ing = depIngreso(lote);
+  if (!ing) return 'Ingreso';
+  return ['Ingreso ' + (invFmt(ing.fecha) || 's/f'), ing.origen, ing.dictamen ? 'Dict. ' + ing.dictamen : ''].filter(Boolean).join(' · ');
+}
+function depN(n, clase) { return n ? `<span class="${clase || ''}">${n}</span>` : '<span class="dep-num-cero">0</span>'; }
+
+// ── Chips de cantidades en la tabla de ingresos ───────────────
+function depChipsIngreso(ingId) {
+  const ls = depLotesDeIngreso(ingId);
+  if (!ls.length) return '';
+  return '<div class="dep-chips">' + ls.map(l => {
+    const st = depStats(l.id);
+    return `<span class="dep-chip ${st.deposito ? '' : 'cero'}" title="Ingresaron ${st.cantidad} · entregados ${st.entregado} · por entregar ${st.pendiente}">${st.cantidad} ${invEsc(l.articulo)} · <b>${st.deposito ? 'quedan ' + st.deposito : 'sin stock'}</b></span>`;
+  }).join('') + '</div>';
+}
+
+// ── Tabla del depósito ────────────────────────────────────────
+document.addEventListener('click', e => {
+  const b = e.target.closest('#depFiltro button');
+  if (b) { DEP.filtro = b.dataset.f; depRender(); }
+});
+function depToggle(k) { DEP.abiertos.has(k) ? DEP.abiertos.delete(k) : DEP.abiertos.add(k); depRender(); }
+
+function depRender() {
+  const body = document.getElementById('bodyDEP');
+  if (!body) return;
+  const arts = depArticulos();
+  const cnt = document.getElementById('invCntDep'); if (cnt) cnt.textContent = arts.filter(a => a.deposito > 0).length;
+  document.querySelectorAll('#depFiltro button').forEach(b => { const on = b.dataset.f === DEP.filtro; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  if (INV.tab === 'deposito') {
+    const el = document.getElementById('invAviso');
+    if (el) { el.textContent = DEP.error; el.style.display = DEP.error ? '' : 'none'; }
+  }
+  const enDep = arts.reduce((t, a) => t + a.deposito, 0), pend = arts.reduce((t, a) => t + a.pendiente, 0);
+  const conStock = arts.filter(a => a.deposito > 0).length;
+  document.getElementById('depResumen').textContent = arts.length
+    ? `${conStock} artículo${conStock === 1 ? '' : 's'} con stock · ${enDep} unidad${enDep === 1 ? '' : 'es'} en depósito` + (pend ? ` · ${pend} por entregar` : '') : '';
+  const q = (document.getElementById('buscarDEP').value || '').trim().toLowerCase();
+  const lista = arts.filter(a => (DEP.filtro === 'todos' || a.deposito > 0) &&
+    (!q || [a.articulo, ...a.lotes.map(l => (l.detalle || '') + ' ' + depEtiquetaIngreso(l))].join(' ').toLowerCase().includes(q)));
+  body.innerHTML = lista.map(a => {
+    const abierto = DEP.abiertos.has(a.clave) || !!q;
+    const conDisp = a.lotes.filter(l => depStats(l.id).disponible > 0);
+    const kEsc = invEsc(JSON.stringify(a.clave)).replace(/'/g, '&#39;');
+    let h = `<tr class="dep-grupo">
+      <td><div class="dep-art"><button class="dep-toggle ${abierto ? 'on' : ''}" onclick='depToggle(${kEsc})' aria-label="Ver por ingreso" title="Ver por ingreso"><span class="mi" aria-hidden="true">chevron_right</span></button>
+        <span>${invEsc(a.articulo)}<small>${a.lotes.length} ingreso${a.lotes.length === 1 ? '' : 's'}</small></span></div></td>
+      <td class="dep-n">${a.cantidad}</td><td class="dep-n">${depN(a.entregado)}</td><td class="dep-n">${depN(a.pendiente, 'dep-pend')}</td>
+      <td class="dep-n"><b>${a.deposito}</b></td><td class="dep-n"><span class="dep-disp ${a.disponible ? '' : 'cero'}">${a.disponible}</span></td>
+      <td class="text-nowrap">
+        ${conDisp.length ? `<button class="btn btn-sm btn-outline-primary dep-btn-rep" onclick="${conDisp.length === 1 ? `depRepartir(${Number(conDisp[0].id)})` : `depToggle(${invEsc(JSON.stringify(a.clave))})`}" title="Repartir a instituciones"><span class="mi" aria-hidden="true">call_split</span>Repartir</button>` : ''}
+        <button class="btn-accion" onclick='depMovimientos(${kEsc})' title="Movimientos (a qué escuelas fue)" aria-label="Movimientos"><span class="mi" aria-hidden="true">history</span></button>
+      </td></tr>`;
+    if (abierto) h += a.lotes.map(l => {
+      const st = depStats(l.id);
+      return `<tr class="dep-lote">
+        <td><div class="dep-lote-txt"><b>${invEsc(depEtiquetaIngreso(l))}</b>${l.detalle ? ' — ' + invEsc(l.detalle) : ''}</div></td>
+        <td class="dep-n">${st.cantidad}</td><td class="dep-n">${depN(st.entregado)}</td><td class="dep-n">${depN(st.pendiente, 'dep-pend')}</td>
+        <td class="dep-n">${st.deposito}</td><td class="dep-n">${st.disponible}</td>
+        <td class="text-nowrap">${st.disponible > 0 ? `<button class="btn btn-sm btn-outline-primary dep-btn-rep" onclick="depRepartir(${Number(l.id)})"><span class="mi" aria-hidden="true">call_split</span>Repartir</button>` : ''}</td>
+      </tr>`;
+    }).join('');
+    return h;
+  }).join('')
+  || `<tr><td colspan="7" style="text-align:center;padding:36px;color:var(--texto-sec)">${
+      DEP.error ? invEsc(DEP.error) : !DEP.cargado ? 'Cargando…' : q ? 'No hay artículos que coincidan con la búsqueda.' :
+      DEP.filtro === 'stock' && arts.length ? 'No queda nada en el depósito. Tocá <b>Todos</b> para ver lo que ya se repartió.' :
+      'El depósito está vacío. Cargá un <b>ingreso</b> con los artículos y sus cantidades.'}</td></tr>`;
+}
+
+// ── Movimientos de un artículo ────────────────────────────────
+function depMovimientos(clave) {
+  const a = depArticulos().find(x => x.clave === clave); if (!a) return;
+  document.getElementById('depm_titulo').textContent = 'Movimientos: ' + a.articulo;
+  document.getElementById('depm_cuerpo').innerHTML = `<div class="inv-rel-stats">
+      <div><b>${a.cantidad}</b><span>Ingresaron</span></div><div class="ok"><b>${a.entregado}</b><span>Entregado</span></div>
+      <div class="pend"><b>${a.pendiente}</b><span>Por entregar</span></div><div><b>${a.deposito}</b><span>En depósito</span></div></div>`
+    + a.lotes.map(l => {
+      const st = depStats(l.id);
+      const movs = DEP.movs.filter(m => Number(m.ingreso_item_id) === Number(l.id)).map(m => ({ m, s: invItem(m.salida_id) }))
+        .sort((x, y) => String((y.s && (y.s.fecha_entrega || y.s.created_at)) || '').localeCompare(String((x.s && (x.s.fecha_entrega || x.s.created_at)) || '')));
+      return `<div class="dep-mov-lote"><h6>${invEsc(depEtiquetaIngreso(l))} <small>— ingresaron ${st.cantidad}${l.detalle ? ' · ' + invEsc(l.detalle) : ''}</small></h6>
+        <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Institución</th><th>Nº CUE</th><th class="text-end">Cantidad</th><th>Estado</th></tr></thead><tbody>
+        ${movs.map(({ m, s }) => `<tr><td>${invEsc(s ? s.institucion : '(salida borrada)')}</td><td>${invEsc(s && s.cue || '—')}</td><td class="text-end"><b>${m.cantidad}</b></td>
+          <td>${s && s.entregado ? `<span class="inv-estado ent">Entregado</span> <small>${invFmt(s.fecha_entrega)}</small>` : '<span class="inv-estado pend">Por entregar</span>'}</td></tr>`).join('')
+          || '<tr><td colspan="4" class="text-muted">Todavía no se repartió nada de este ingreso.</td></tr>'}
+        <tr><td colspan="2" class="text-end"><b>Quedan en depósito</b></td><td class="text-end"><b>${st.deposito}</b></td><td><small class="text-muted">${st.disponible} sin asignar</small></td></tr>
+        </tbody></table></div></div>`;
+    }).join('');
+  abrirModal('modalDEPMov');
+}
+
+// ── Repartir un lote a varias instituciones ───────────────────
+function depRepartir(loteId) {
+  const l = depLote(loteId); if (!l) return;
+  if (!INV.cargado) { mostrarToast('Todavía se está cargando el inventario', 'warning'); return; }
+  DEP.rep = { lote: Number(loteId), filas: [{ cue: '', institucion: '', cantidad: '' }] };
+  const st = depStats(loteId);
+  document.getElementById('depr_lote').innerHTML = `<b>${invEsc(l.articulo)}</b> · ${invEsc(depEtiquetaIngreso(l))}<br>Disponibles para repartir: <b>${st.disponible}</b> de ${st.cantidad}`;
+  document.getElementById('depr_igual').value = '';
+  document.getElementById('depr_extra').value = '';
+  invLlenarListas();
+  depRepRender();
+  abrirModal('modalDEPRep');
+}
+function depRepRender() {
+  const R = DEP.rep;
+  document.getElementById('depr_filas').innerHTML = R.filas.map((f, i) => `<div class="dep-linea rep">
+      <input type="text" class="form-control form-control-sm" list="invListaCue" inputmode="numeric" placeholder="CUE" value="${invEsc(f.cue)}" oninput="depRepCue(${i}, this)" aria-label="Nº CUE">
+      <input type="text" class="form-control form-control-sm" list="invListaInst" placeholder="Institución" value="${invEsc(f.institucion)}" oninput="depRepInst(${i}, this)" aria-label="Institución">
+      <input type="number" min="1" class="form-control form-control-sm" placeholder="Cant." value="${invEsc(f.cantidad)}" oninput="DEP.rep.filas[${i}].cantidad=this.value; depRepTotal()" aria-label="Cantidad">
+      <button type="button" class="dep-quitar" onclick="DEP.rep.filas.splice(${i},1); if(!DEP.rep.filas.length) DEP.rep.filas.push({cue:'',institucion:'',cantidad:''}); depRepRender()" title="Quitar" aria-label="Quitar"><span class="mi" aria-hidden="true">delete</span></button>
+    </div>`).join('');
+  depRepTotal();
+}
+function depRepCue(i, inp) {
+  const f = DEP.rep.filas[i]; f.cue = inp.value.trim();
+  const m = invMapas(); if (f.cue && m.cueInst[f.cue] && !f.institucion) { f.institucion = m.cueInst[f.cue]; inp.parentNode.children[1].value = f.institucion; }
+  depRepTotal();
+}
+function depRepInst(i, inp) {
+  const f = DEP.rep.filas[i]; f.institucion = inp.value;
+  const m = invMapas(), k = invNorm(f.institucion); if (k && m.instCue[k] && !f.cue) { f.cue = m.instCue[k]; inp.parentNode.children[0].value = f.cue; }
+  depRepTotal();
+}
+function depRepAgregar() {
+  const igual = parseInt(document.getElementById('depr_igual').value, 10);
+  DEP.rep.filas.push({ cue: '', institucion: '', cantidad: igual > 0 ? String(igual) : '' }); depRepRender();
+  const ins = document.querySelectorAll('#depr_filas .dep-linea input:first-child'); if (ins.length) ins[ins.length - 1].focus();
+}
+function depRepIgual() {
+  const n = parseInt(document.getElementById('depr_igual').value, 10);
+  if (!(n > 0)) { mostrarToast('Escribí la cantidad', 'warning'); return; }
+  DEP.rep.filas.forEach(f => { f.cantidad = String(n); }); depRepRender();
+}
+function depRepTotal() {
+  const R = DEP.rep, disp = depStats(R.lote).disponible;
+  const total = R.filas.reduce((t, f) => t + (parseInt(f.cantidad, 10) || 0), 0);
+  const inst = R.filas.filter(f => f.institucion.trim() && parseInt(f.cantidad, 10) > 0).length;
+  const el = document.getElementById('depr_total');
+  el.classList.toggle('mal', total > disp);
+  el.textContent = total > disp ? `Se asignan ${total} pero hay ${disp} disponibles: sobran ${total - disp}.`
+    : `Se asignan ${total} a ${inst} ${inst === 1 ? "institución" : "instituciones"} · quedan ${disp - total} disponibles.`;
+  document.getElementById('depr_btn').innerHTML = `<span class="mi" aria-hidden="true">call_split</span>Crear ${inst || ''} salida${inst === 1 ? '' : 's'}`;
+}
+async function depRepGuardar() {
+  const R = DEP.rep, l = depLote(R.lote); if (!l) return;
+  const ing = depIngreso(l), disp = depStats(R.lote).disponible;
+  const filas = R.filas.map(f => ({ cue: f.cue.trim(), institucion: f.institucion.trim().replace(/\s+/g, ' '), cantidad: parseInt(f.cantidad, 10) || 0 }))
+    .filter(f => f.cue || f.institucion || f.cantidad);
+  if (!filas.length) { mostrarToast('Agregá al menos una institución', 'warning'); return; }
+  for (const f of filas) {
+    if (!f.institucion) { mostrarToast('Falta el nombre de una institución', 'warning'); return; }
+    if (!(f.cantidad > 0)) { mostrarToast(`Falta la cantidad para ${f.institucion}`, 'warning'); return; }
+  }
+  const claves = filas.map(f => invClave(f));
+  if (new Set(claves).size < claves.length) { mostrarToast('Hay una institución repetida', 'warning'); return; }
+  const total = filas.reduce((t, f) => t + f.cantidad, 0);
+  if (total > disp) { mostrarToast(`Hay ${disp} disponibles y se quieren repartir ${total}`, 'warning'); return; }
+  const extra = document.getElementById('depr_extra').value.trim();
+  const btn = document.getElementById('depr_btn'); btn.disabled = true;
+  try {
+    const { data, error } = await sb.rpc('inventario_repartir', { p_salidas: filas.map(f => ({
+      fila: { cue: f.cue || null, institucion: f.institucion, detalle: `${f.cantidad} ${l.articulo}` + (extra ? '\n' + extra : ''),
+              origen: ing ? ing.origen : null, dictamen: ing ? ing.dictamen : null, entregado: false,
+              cargado_por: currentUser ? currentUser.user : null },
+      items: [{ ingreso_item_id: Number(R.lote), cantidad: f.cantidad }] })) });
+    if (error) { mostrarToast('No se pudo repartir: ' + invErrorColumnas(error), 'danger'); return; }
+    cerrarModal('modalDEPRep');
+    mostrarToast(`Listo: ${data || filas.length} salida${filas.length === 1 ? '' : 's'} pendiente${filas.length === 1 ? '' : 's'} de entregar`);
+    await invCargar();
+    INV.filtro = 'pendientes';
+    invTab('salidas');
+  } finally { btn.disabled = false; }
+}
+
+// ── Formulario de salida: lo que sale del depósito ────────────
+function invDepOpciones(sel) {
+  const excepto = INV.editId;
+  return DEP.lotes.map(l => ({ l, st: depStats(l.id, excepto) }))
+    .filter(x => x.st.disponible > 0 || Number(x.l.id) === Number(sel))
+    .sort((a, b) => a.l.articulo.localeCompare(b.l.articulo) || Number(b.l.id) - Number(a.l.id))
+    .map(x => `<option value="${Number(x.l.id)}" ${Number(x.l.id) === Number(sel) ? 'selected' : ''}>${invEsc(x.l.articulo)} — ${invEsc(depEtiquetaIngreso(x.l))} (disp. ${x.st.disponible})</option>`).join('');
+}
+function invDepRender() {
+  const cont = document.getElementById('inv_depItems'); if (!cont) return;
+  const hayDisp = DEP.lotes.some(l => depStats(l.id, INV.editId).disponible > 0);
+  cont.innerHTML = INV.depLineas.map((x, i) => {
+    const disp = x.ingreso_item_id ? depStats(x.ingreso_item_id, INV.editId).disponible : 0;
+    const mal = x.ingreso_item_id && Number(x.cantidad) > disp;
+    return `<div class="dep-linea sal">
+      <select class="form-select form-select-sm" onchange="INV.depLineas[${i}].ingreso_item_id=Number(this.value)||null; invDepCambio()" aria-label="Artículo del depósito">
+        <option value="">Elegí un artículo…</option>${invDepOpciones(x.ingreso_item_id)}</select>
+      <input type="number" min="1" class="form-control form-control-sm" value="${invEsc(x.cantidad)}" placeholder="Cant." oninput="INV.depLineas[${i}].cantidad=this.value; invDepCambio(true)" aria-label="Cantidad">
+      <small class="${mal ? 'mal' : ''}">${x.ingreso_item_id ? (mal ? `Hay ${disp} disponibles` : `de ${disp} disponibles`) : ''}</small>
+      <button type="button" class="dep-quitar" onclick="INV.depLineas.splice(${i},1); invDepCambio()" title="Quitar" aria-label="Quitar"><span class="mi" aria-hidden="true">delete</span></button>
+    </div>`;
+  }).join('');
+  document.getElementById('inv_depAgregar').style.display = hayDisp ? '' : 'none';
+  document.getElementById('inv_depVacio').style.display = !hayDisp && !INV.depLineas.length ? '' : 'none';
+}
+function invDepAgregar() { INV.depLineas.push({ ingreso_item_id: null, cantidad: 1 }); invDepRender(); }
+// Arma el detalle con lo elegido (si el detalle no se escribió a mano) y completa origen y dictamen
+function invDepCambio(soloTexto) {
+  const lineas = INV.depLineas.filter(x => x.ingreso_item_id);
+  const auto = lineas.map(x => { const l = depLote(x.ingreso_item_id); return `${Number(x.cantidad) || ''} ${l ? l.articulo : ''}`.trim(); }).join('\n');
+  const det = document.getElementById('inv_detalle');
+  if (INV.detAuto !== null && (det.value.trim() === '' || det.value === INV.detAuto)) { det.value = auto; INV.detAuto = auto; }
+  const ing = lineas.length ? depIngreso(depLote(lineas[0].ingreso_item_id)) : null;
+  if (ing) {
+    const o = document.getElementById('inv_origen'), d = document.getElementById('inv_dictamen');
+    if (!o.value.trim() && ing.origen) o.value = ing.origen;
+    if (!d.value.trim() && ing.dictamen) d.value = ing.dictamen;
+  }
+  if (soloTexto) {   // al tipear la cantidad, sólo se actualizan los avisos (para no perder el foco)
+    document.querySelectorAll('#inv_depItems .dep-linea').forEach((row, i) => {
+      const x = INV.depLineas[i]; if (!x || !x.ingreso_item_id) return;
+      const disp = depStats(x.ingreso_item_id, INV.editId).disponible, mal = Number(x.cantidad) > disp, sm = row.querySelector('small');
+      sm.className = mal ? 'mal' : ''; sm.textContent = mal ? `Hay ${disp} disponibles` : `de ${disp} disponibles`;
+    });
+  } else invDepRender();
+}
+
+// ── Control de depósito para el acta de entrega ───────────────
+//  sel: salidas que van en el acta. Devuelve una fila por lote usado.
+function depControlActa(sel) {
+  const ids = new Set(sel.map(x => Number(x.id)));
+  const porLote = new Map();
+  DEP.movs.filter(m => ids.has(Number(m.salida_id))).forEach(m => porLote.set(Number(m.ingreso_item_id), (porLote.get(Number(m.ingreso_item_id)) || 0) + m.cantidad));
+  return [...porLote.entries()].map(([loteId, esta]) => {
+    const l = depLote(loteId); if (!l) return null;
+    let antes = 0, otrasPend = 0;
+    DEP.movs.forEach(m => {
+      if (Number(m.ingreso_item_id) !== loteId || ids.has(Number(m.salida_id))) return;
+      const s = invItem(m.salida_id);
+      if (s && s.entregado) antes += m.cantidad; else otrasPend += m.cantidad;
+    });
+    return { articulo: l.articulo, ingreso: depEtiquetaIngreso(l), cantidad: l.cantidad, antes, esta, quedan: l.cantidad - antes - esta, otrasPend };
+  }).filter(Boolean);
+}
+
+// ── PDF y Excel del control de stock ──────────────────────────
+function depFilasMovimientos() {
+  return DEP.movs.map(m => ({ m, s: invItem(m.salida_id), l: depLote(m.ingreso_item_id) })).filter(x => x.l)
+    .sort((a, b) => String((b.s && (b.s.fecha_entrega || b.s.created_at)) || '').localeCompare(String((a.s && (a.s.fecha_entrega || a.s.created_at)) || '')));
+}
+async function depControlPDF() {
+  if (!DEP.ok) { mostrarToast(DEP.error || 'El depósito no está disponible', 'warning'); return; }
+  const arts = depArticulos();
+  if (!arts.length) { mostrarToast('El depósito está vacío', 'warning'); return; }
+  const ventana = window.open('', '_blank');
+  if (ventana) ventana.document.write('<p style="font-family:sans-serif;padding:20px;color:#475569">Preparando el control de stock…</p>');
+  try {
+    const P = await invPdfNuevo(true);
+    invEncabezado(P, 190);
+    invParrafo(P, 'CONTROL DE STOCK – DEPÓSITO DETyFP', { bold: true, size: 14, color: P.azul, despues: 2 });
+    invParrafo(P, `Al ${invFmt(invHoy())}`, { size: 10, color: P.gris, despues: 10 });
+    invParrafo(P, 'Resumen por artículo', { bold: true, size: 11, despues: 4 });
+    invTabla(P, [
+      { titulo: 'Artículo', ancho: 4, campo: 'a', bold: true }, { titulo: 'Ingresaron', ancho: 1.2, campo: 'c' },
+      { titulo: 'Entregado', ancho: 1.2, campo: 'e' }, { titulo: 'Por entregar', ancho: 1.3, campo: 'p' },
+      { titulo: 'En depósito', ancho: 1.3, campo: 'd', bold: true }, { titulo: 'Disponible', ancho: 1.2, campo: 'v' },
+    ], arts.map(a => ({ a: a.articulo, c: String(a.cantidad), e: String(a.entregado), p: String(a.pendiente), d: String(a.deposito), v: String(a.disponible) })), { size: 9.5 });
+    invParrafo(P, 'Detalle por ingreso', { bold: true, size: 11, despues: 4 });
+    invTabla(P, [
+      { titulo: 'Artículo', ancho: 2.6, campo: 'a' }, { titulo: 'Ingreso', ancho: 3.2, campo: 'i' },
+      { titulo: 'Ingresaron', ancho: 1.1, campo: 'c' }, { titulo: 'Entregado', ancho: 1.1, campo: 'e' },
+      { titulo: 'Por entregar', ancho: 1.2, campo: 'p' }, { titulo: 'En depósito', ancho: 1.2, campo: 'd', bold: true },
+    ], DEP.lotes.map(l => ({ l, st: depStats(l.id) })).sort((x, y) => x.l.articulo.localeCompare(y.l.articulo))
+      .map(({ l, st }) => ({ a: l.articulo + (l.detalle ? '\n' + l.detalle : ''), i: depEtiquetaIngreso(l), c: String(st.cantidad), e: String(st.entregado), p: String(st.pendiente), d: String(st.deposito) })), { size: 9 });
+    const movs = depFilasMovimientos();
+    if (movs.length) {
+      invParrafo(P, 'Salidas a instituciones', { bold: true, size: 11, despues: 4 });
+      invTabla(P, [
+        { titulo: 'Fecha', ancho: 1.1, campo: 'f' }, { titulo: 'Institución', ancho: 3.4, campo: 'n' }, { titulo: 'CUE', ancho: 1, campo: 'cue' },
+        { titulo: 'Artículo', ancho: 2.6, campo: 'a' }, { titulo: 'Cant.', ancho: 0.7, campo: 'c', bold: true }, { titulo: 'Estado', ancho: 1.2, campo: 'e' },
+      ], movs.map(({ m, s, l }) => ({ f: s && s.entregado ? invFmt(s.fecha_entrega) : '', n: s ? s.institucion : '(borrada)', cue: s && s.cue || '',
+        a: l.articulo, c: String(m.cantidad), e: s && s.entregado ? 'Entregado' : 'Por entregar' })), { size: 9 });
+    }
+    await invMostrarPdf(P, `Control de stock DETyFP - ${invHoy()}.pdf`, ventana, 'abrir');
+  } catch (err) {
+    if (ventana) ventana.close();
+    console.error('Control de stock:', err);
+    mostrarToast('No se pudo armar el PDF: ' + (err.message || err), 'danger');
+  }
+}
+function depExcel() {
+  if (typeof XLSX === 'undefined') { mostrarToast('No se pudo cargar la librería de Excel. Revisá la conexión.', 'danger'); return; }
+  if (!DEP.lotes.length) { mostrarToast('El depósito está vacío', 'warning'); return; }
+  const libro = XLSX.utils.book_new();
+  const h1 = XLSX.utils.json_to_sheet(depArticulos().map(a => ({ 'Artículo': a.articulo, 'Ingresaron': a.cantidad, 'Entregado': a.entregado,
+    'Por entregar': a.pendiente, 'En depósito': a.deposito, 'Disponible': a.disponible })));
+  h1['!cols'] = [{ wch: 40 }, { wch: 11 }, { wch: 11 }, { wch: 12 }, { wch: 12 }, { wch: 11 }];
+  XLSX.utils.book_append_sheet(libro, h1, 'Stock');
+  const h2 = XLSX.utils.json_to_sheet(DEP.lotes.map(l => { const st = depStats(l.id), ing = depIngreso(l) || {};
+    return { 'Artículo': l.articulo, 'Detalle': l.detalle || '', 'Fecha de ingreso': invFmt(ing.fecha), 'Origen': ing.origen || '', 'Dictamen': ing.dictamen || '',
+             'Ingresaron': st.cantidad, 'Entregado': st.entregado, 'Por entregar': st.pendiente, 'En depósito': st.deposito, 'Disponible': st.disponible }; }));
+  h2['!cols'] = [{ wch: 34 }, { wch: 30 }, { wch: 13 }, { wch: 18 }, { wch: 14 }, { wch: 11 }, { wch: 11 }, { wch: 12 }, { wch: 12 }, { wch: 11 }];
+  XLSX.utils.book_append_sheet(libro, h2, 'Por ingreso');
+  const h3 = XLSX.utils.json_to_sheet(depFilasMovimientos().map(({ m, s, l }) => ({ 'Institución': s ? s.institucion : '(borrada)', 'Nº CUE': s && s.cue || '',
+    'Artículo': l.articulo, 'Cantidad': m.cantidad, 'Estado': s && s.entregado ? 'Entregado' : 'Por entregar', 'Fecha de entrega': s && s.entregado ? invFmt(s.fecha_entrega) : '' })));
+  h3['!cols'] = [{ wch: 40 }, { wch: 10 }, { wch: 34 }, { wch: 10 }, { wch: 13 }, { wch: 15 }];
+  XLSX.utils.book_append_sheet(libro, h3, 'Salidas');
+  XLSX.writeFile(libro, `Deposito_DETyFP_${invHoy()}.xlsx`);
+}
+
+// ── Excel ─────────────────────────────────────────────────────
+function invFilaExcel(r) {
+  return { 'Nº CUE': r.cue || '', 'Institución': r.institucion, 'Detalle': r.detalle, 'Origen': r.origen || '', 'Dictamen': r.dictamen || '',
+           'Observación': r.observacion || '', 'Estado': r.entregado ? 'Entregado' : 'Pendiente', 'Fecha de entrega': invFmt(r.fecha_entrega),
+           'Recibió': r.recibio || '', 'DNI': r.recibio_dni || '', 'Cargo': r.recibio_cargo || '',
+           'PDF Dictamen': acPdfUrl(r.pdf_dictamen_id) || '', 'PDF Remito': acPdfUrl(r.pdf_remito_id) || '', 'PDF Orden de compra': acPdfUrl(r.pdf_orden_id) || '' };
+}
+const INV_COLS_XLS = [{ wch: 10 }, { wch: 40 }, { wch: 45 }, { wch: 18 }, { wch: 16 }, { wch: 30 }, { wch: 11 }, { wch: 14 }, { wch: 24 }, { wch: 11 }, { wch: 16 }, { wch: 22 }, { wch: 22 }, { wch: 22 }];
+function invExcel() {
+  if (typeof XLSX === 'undefined') { mostrarToast('No se pudo cargar la librería de Excel. Revisá la conexión.', 'danger'); return; }
+  if (!INV.items.length) { mostrarToast('No hay ítems para exportar', 'warning'); return; }
+  const hoja = XLSX.utils.json_to_sheet(INV.items.map(invFilaExcel));
+  hoja['!cols'] = INV_COLS_XLS;
+  const libro = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(libro, hoja, 'Salidas');
+  XLSX.writeFile(libro, `Inventario_Salidas_DETyFP_${invHoy()}.xlsx`);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  PDF (pdf-lib): utilidades para escribir texto y tablas
+// ══════════════════════════════════════════════════════════════
+async function invPdfNuevo(apaisado) {
+  const L = await acPdfLib();
+  const doc = await L.PDFDocument.create();
+  const f = await doc.embedFont(L.StandardFonts.Helvetica);
+  const fb = await doc.embedFont(L.StandardFonts.HelveticaBold);
+  let logo = null;
+  try { const r = await fetch(INV_LOGO, { cache: 'force-cache' }); if (r.ok) logo = await doc.embedPng(new Uint8Array(await r.arrayBuffer())); } catch (_) { /* sin logo */ }
+  const W = apaisado ? 841.89 : 595.28, H = apaisado ? 595.28 : 841.89, M = apaisado ? 40 : 56;
+  const P = { L, doc, f, fb, logo, W, H, M, pag: null, y: 0, gris: L.rgb(0.4, 0.45, 0.52), negro: L.rgb(0.1, 0.12, 0.16), azul: L.rgb(0.1, 0.23, 0.36), linea: L.rgb(0.7, 0.74, 0.8) };
+  P.nuevaPagina = () => { P.pag = doc.addPage([W, H]); P.y = H - M; return P.pag; };
+  P.nuevaPagina();
+  return P;
+}
+// Quita caracteres que la tipografía del PDF no puede escribir
+function invTxt(P, t, font) {
+  font = font || P.f;
+  let out = '';
+  for (const ch of String(t == null ? '' : t).replace(/\r/g, '').replace(/\t/g, ' ')) {
+    if (ch === '\n') { out += ch; continue; }
+    try { font.widthOfTextAtSize(ch, 10); out += ch; }
+    catch (_) { out += ({ '\u2018': "'", '\u2019': "'", '\u201C': '"', '\u201D': '"', '\u2014': '-', '\u2013': '-', '\u2026': '...' })[ch] || ''; }
+  }
+  return out;
+}
+function invPartir(P, t, font, size, ancho) {
+  const lineas = [];
+  invTxt(P, t, font).split('\n').forEach(par => {
+    const palabras = par.split(' ');
+    let l = '';
+    palabras.forEach(w => {
+      let prueba = l ? l + ' ' + w : w;
+      if (font.widthOfTextAtSize(prueba, size) <= ancho) { l = prueba; return; }
+      if (l) lineas.push(l);
+      while (font.widthOfTextAtSize(w, size) > ancho) {            // palabra más larga que la columna
+        let k = w.length; while (k > 1 && font.widthOfTextAtSize(w.slice(0, k), size) > ancho) k--;
+        lineas.push(w.slice(0, k)); w = w.slice(k);
+      }
+      l = w;
+    });
+    lineas.push(l);
+  });
+  return lineas;
+}
+function invAsegurar(P, alto, alCambiar) {
+  if (P.y - alto < P.M) { P.nuevaPagina(); if (alCambiar) alCambiar(); }
+}
+function invParrafo(P, t, o = {}) {
+  const font = o.bold ? P.fb : P.f, size = o.size || 11, lh = size * (o.interlineado || 1.45);
+  const x = P.M + (o.sangria || 0), ancho = P.W - P.M * 2 - (o.sangria || 0);
+  invPartir(P, t, font, size, ancho).forEach(l => {
+    invAsegurar(P, lh);
+    let xx = x;
+    if (o.centro) xx = (P.W - font.widthOfTextAtSize(l, size)) / 2;
+    P.pag.drawText(l, { x: xx, y: P.y - size, size, font, color: o.color || P.negro });
+    P.y -= lh;
+  });
+  P.y -= o.despues == null ? 6 : o.despues;
+}
+// cols: [{titulo, ancho (proporción), campo}]
+function invTabla(P, cols, filas, o = {}) {
+  const size = o.size || 9.5, pad = 4, lh = size * 1.3, total = P.W - P.M * 2;
+  const sumaP = cols.reduce((t, c) => t + c.ancho, 0);
+  const anchos = cols.map(c => c.ancho / sumaP * total);
+  const encabezado = () => {
+    const alto = lh + pad * 2;
+    invAsegurar(P, alto + lh * 2);
+    let x = P.M;
+    P.pag.drawRectangle({ x: P.M, y: P.y - alto, width: total, height: alto, color: P.L.rgb(0.93, 0.95, 0.98), borderColor: P.linea, borderWidth: 0.6 });
+    cols.forEach((c, i) => { P.pag.drawText(invTxt(P, c.titulo, P.fb), { x: x + pad, y: P.y - pad - size, size, font: P.fb, color: P.azul }); x += anchos[i]; });
+    P.y -= alto;
+  };
+  encabezado();
+  filas.forEach(fila => {
+    const celdas = cols.map((c, i) => invPartir(P, fila[c.campo], c.bold ? P.fb : P.f, size, anchos[i] - pad * 2));
+    const alto = Math.max(...celdas.map(l => l.length)) * lh + pad * 2;
+    if (P.y - alto < P.M) { P.nuevaPagina(); encabezado(); }
+    let x = P.M;
+    celdas.forEach((lineas, i) => {
+      P.pag.drawRectangle({ x, y: P.y - alto, width: anchos[i], height: alto, borderColor: P.linea, borderWidth: 0.6 });
+      lineas.forEach((l, k) => P.pag.drawText(l, { x: x + pad, y: P.y - pad - size - k * lh, size, font: cols[i].bold ? P.fb : P.f, color: P.negro }));
+      x += anchos[i];
+    });
+    P.y -= alto;
+  });
+  P.y -= 10;
+}
+function invEncabezado(P, ancho) {
+  if (P.logo) {
+    const w = ancho || 210, h = w * P.logo.height / P.logo.width;
+    P.pag.drawImage(P.logo, { x: P.M - 6, y: P.y - h, width: w, height: h });
+    P.y -= h + 14;
+  } else {
+    invParrafo(P, 'Ministerio de Educación – Dirección de Educación Técnica y Formación Profesional', { size: 10, bold: true, color: P.azul });
+  }
+}
+// Nombre de archivo sin acentos ni símbolos (algunos navegadores descartan el nombre si los tiene)
+function invNombreArchivo(n) {
+  return String(n).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[º°]/g, '')
+    .replace(/[^\x20-\x7E]/g, '').replace(/[\\/:*?"<>|]/g, '-').replace(/\s+/g, ' ').trim();
+}
+async function invMostrarPdf(P, nombre, ventana, accion) {
+  nombre = invNombreArchivo(nombre);
+  // número de página al pie
+  const pags = P.doc.getPages();
+  if (pags.length > 1) pags.forEach((p, i) => p.drawText(`Página ${i + 1} de ${pags.length}`, { x: P.W - P.M - 70, y: P.M / 2, size: 8, font: P.f, color: P.gris }));
+  const url = URL.createObjectURL(new Blob([await P.doc.save()], { type: 'application/pdf' }));
+  if (accion === 'abrir' && ventana) ventana.location.href = url;
+  else { const l = document.createElement('a'); l.href = url; l.download = nombre; document.body.appendChild(l); l.click(); l.remove(); }
+  setTimeout(() => URL.revokeObjectURL(url), 120000);
+}
+const INV_MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+// ══════════════════════════════════════════════════════════════
+//  ACTA DE ENTREGA
+// ══════════════════════════════════════════════════════════════
+function invAbrirActa(id) {
+  const r = invItem(id); if (!r) return;
+  const clave = invClave(r);
+  const mismos = INV.items.filter(x => invClave(x) === clave)
+    .sort((a, b) => (a.entregado - b.entregado) || (Number(a.id) === Number(id) ? -1 : Number(b.id) === Number(id) ? 1 : Number(b.id) - Number(a.id)));
+  document.getElementById('inva_inst').innerHTML = `<b>${invEsc(r.institucion)}</b>${r.cue ? ` · CUE Nº ${invEsc(r.cue)}` : ''}`;
+  document.getElementById('inva_items').innerHTML = mismos.map(x => `<label class="inv-acta-item">
+      <input type="checkbox" value="${Number(x.id)}" ${Number(x.id) === Number(id) ? 'checked' : ''} onchange="invActaChecks()">
+      <span><b>${invEsc(invPrimeraLinea(x.detalle))}</b>${x.dictamen ? ` · Dictamen ${invEsc(x.dictamen)}` : ''}
+        <small>${x.entregado ? `Entregado ${invFmt(x.fecha_entrega)}` : 'Pendiente'}</small></span></label>`).join('')
+    + (mismos.length > 1 ? '<div class="eq-form-hint">Marcá todo lo que se entrega junto: va en la misma acta.</div>' : '');
+  document.getElementById('inva_fecha').value = r.entregado && r.fecha_entrega ? r.fecha_entrega : invHoy();
+  document.getElementById('inva_recibio').value = r.recibio || '';
+  document.getElementById('inva_dni').value = r.recibio_dni || '';
+  document.getElementById('inva_cargo').value = r.recibio_cargo || '';
+  document.getElementById('inva_progreso').textContent = '';
+  invActaChecks();
+  abrirModal('modalINVActa');
+}
+function invActaSeleccion() { return [...document.querySelectorAll('#inva_items input:checked')].map(i => invItem(i.value)).filter(Boolean); }
+function invActaChecks() {
+  const sel = invActaSeleccion();
+  const m = document.getElementById('inva_marcar');
+  m.checked = sel.some(x => !x.entregado);
+  m.disabled = !sel.some(x => !x.entregado) && !sel.length;
+}
+
+async function invGenerarActa(accion) {
+  const sel = invActaSeleccion();
+  if (!sel.length) { mostrarToast('Elegí al menos un ítem', 'warning'); return; }
+  const fecha = document.getElementById('inva_fecha').value || invHoy();
+  const recibio = document.getElementById('inva_recibio').value.trim();
+  const dni = document.getElementById('inva_dni').value.trim();
+  const cargo = document.getElementById('inva_cargo').value.trim();
+  const marcar = document.getElementById('inva_marcar').checked;
+  const prog = document.getElementById('inva_progreso');
+  const ventana = accion === 'abrir' ? window.open('', '_blank') : null;   // se abre ya, si no el navegador la bloquea
+  if (ventana) ventana.document.write('<p style="font-family:sans-serif;padding:20px;color:#475569">Preparando el acta…</p>');
+  try {
+    if (marcar) {
+      prog.innerHTML = '<span class="mi mi-spin" aria-hidden="true">sync</span>Registrando la entrega…';
+      for (const x of sel) {
+        const { error } = await sb.from(INV_T).update({ entregado: true, fecha_entrega: fecha, recibio: recibio || x.recibio || null,
+          recibio_dni: dni || x.recibio_dni || null, recibio_cargo: cargo || x.recibio_cargo || null, updated_at: new Date().toISOString() }).eq('id', x.id);
+        if (error) throw error;
+      }
+    }
+    prog.innerHTML = '<span class="mi mi-spin" aria-hidden="true">sync</span>Armando el PDF…';
+    const P = await invPdfNuevo(false);
+    const r0 = sel[0];
+    const [y, mm, d] = fecha.split('-').map(Number);
+    invEncabezado(P);
+    invParrafo(P, 'ACTA DE ENTREGA', { bold: true, size: 15, centro: true, color: P.azul, despues: 14 });
+    const dia = d === 1 ? 'al primer día' : `a los ${d} días`;
+    invParrafo(P, `En la ciudad de ${INV_CIUDAD}, ${dia} del mes de ${INV_MESES[mm - 1]} de ${y}, la Dirección de Educación Técnica y ` +
+      `Formación Profesional del Ministerio de Educación de la Provincia de Tucumán hace entrega a la institución ` +
+      `${invNorm(r0.institucion)}${r0.cue ? `, CUE Nº ${r0.cue}` : ''}, de los bienes que se detallan a continuación:`, { size: 11, despues: 10 });
+    invTabla(P, [
+      { titulo: 'Nº', ancho: 0.6, campo: 'n', bold: true },
+      { titulo: 'Detalle', ancho: 5.6, campo: 'detalle' },
+      { titulo: 'Origen', ancho: 2.0, campo: 'origen' },
+      { titulo: 'Dictamen', ancho: 1.8, campo: 'dictamen' },
+    ], sel.map((x, i) => ({ n: String(i + 1), detalle: x.detalle, origen: x.origen || '', dictamen: x.dictamen || '' })), { size: 10 });
+    const control = depControlActa(sel);
+    if (control.length) {
+      invParrafo(P, 'Control de depósito', { bold: true, size: 10.5, despues: 4 });
+      invTabla(P, [
+        { titulo: 'Artículo', ancho: 2.6, campo: 'a', bold: true }, { titulo: 'Ingreso', ancho: 2.8, campo: 'i' },
+        { titulo: 'Ingresaron', ancho: 1.3, campo: 'c' }, { titulo: 'Ya entregado', ancho: 1.5, campo: 'b' },
+        { titulo: 'Esta acta', ancho: 1.2, campo: 'e', bold: true }, { titulo: 'Quedan', ancho: 1.1, campo: 'q', bold: true },
+      ], control.map(c => ({ a: c.articulo, i: c.ingreso, c: String(c.cantidad), b: String(c.antes), e: String(c.esta), q: String(c.quedan) })), { size: 9 });
+      const asig = control.filter(c => c.otrasPend);
+      if (asig.length) { invParrafo(P, 'De lo que queda, ya está asignado a otras instituciones: ' + asig.map(c => `${c.otrasPend} ${c.articulo}`).join(', ') + '.', { size: 9, color: P.gris, despues: 8 }); P.y -= 2; }
+    }
+    const obs = sel.filter(x => x.observacion);
+    if (obs.length) {
+      invParrafo(P, 'Observaciones:', { bold: true, size: 10.5, despues: 2 });
+      obs.forEach(x => invParrafo(P, (sel.length > 1 ? `Ítem ${sel.indexOf(x) + 1}: ` : '') + x.observacion, { size: 10.5, despues: 2 }));
+      P.y -= 6;
+    }
+    invParrafo(P, 'La institución recibe los bienes detallados de conformidad. Para constancia, se firma la presente en el lugar y fecha arriba indicados.', { size: 11, despues: 10 });
+
+    // Firmas
+    invAsegurar(P, 150);
+    const colW = (P.W - P.M * 2 - 40) / 2, yLinea = P.y - 70;
+    [['ENTREGA', ['Dirección de Educación Técnica', 'y Formación Profesional']],
+     ['RECIBE', [recibio ? `Aclaración: ${recibio}` : 'Aclaración: ................................................',
+                 dni ? `DNI: ${dni}` : 'DNI: .......................................................',
+                 cargo ? `Cargo: ${cargo}` : 'Cargo: ...................................................']]].forEach(([titulo, lineas], k) => {
+      const x = P.M + k * (colW + 40);
+      P.pag.drawLine({ start: { x, y: yLinea }, end: { x: x + colW, y: yLinea }, thickness: 0.8, color: P.negro });
+      const t1 = 'Firma y sello';
+      P.pag.drawText(t1, { x: x + (colW - P.fb.widthOfTextAtSize(t1, 10)) / 2, y: yLinea - 13, size: 10, font: P.fb, color: P.negro });
+      P.pag.drawText(titulo, { x: x + (colW - P.f.widthOfTextAtSize(titulo, 9)) / 2, y: yLinea - 26, size: 9, font: P.f, color: P.gris });
+      lineas.forEach((l, i) => {
+        const t = invTxt(P, l);
+        const sz = P.f.widthOfTextAtSize(t, 9.5) > colW ? 8.5 : 9.5;
+        P.pag.drawText(t, { x: x + (colW - P.f.widthOfTextAtSize(t, sz)) / 2, y: yLinea - 42 - i * 13, size: sz, font: P.f, color: P.negro });
+      });
+    });
+    P.y = yLinea - 90;
+    const nombre = `Acta de entrega - ${invNorm(r0.institucion).slice(0, 60)} - ${fecha}.pdf`.replace(/[\\/:*?"<>|]/g, '-');
+    await invMostrarPdf(P, nombre, ventana, accion);
+    prog.textContent = `Listo: acta con ${sel.length} ítem${sel.length === 1 ? '' : 's'}${marcar ? ', marcado' + (sel.length === 1 ? '' : 's') + ' como entregado' + (sel.length === 1 ? '' : 's') : ''}.`;
+    if (marcar) await invCargar();
+  } catch (err) {
+    if (ventana) ventana.close();
+    console.error('Acta de entrega:', err);
+    prog.innerHTML = `<span class="error">${invEsc(err.message || err)}</span>`;
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+//  RELEVAMIENTO
+// ══════════════════════════════════════════════════════════════
+function invPorInstitucion() {
+  const m = new Map();
+  INV.items.forEach(r => {
+    const k = invClave(r);
+    if (!m.has(k)) m.set(k, { cue: r.cue || '', institucion: r.institucion, ent: [], pend: [], ultima: null });
+    const g = m.get(k);
+    (r.entregado ? g.ent : g.pend).push(r);
+    if (r.entregado && r.fecha_entrega && (!g.ultima || r.fecha_entrega > g.ultima)) g.ultima = r.fecha_entrega;
+  });
+  return [...m.values()].sort((a, b) => b.pend.length - a.pend.length || invNorm(a.institucion).localeCompare(invNorm(b.institucion)));
+}
+function invAbrirRelevamiento() {
+  const grupos = invPorInstitucion();
+  const total = INV.items.length, ent = INV.items.filter(r => r.entregado).length;
+  document.getElementById('invr_stats').innerHTML = `
+    <div><b>${total}</b><span>ítems</span></div>
+    <div class="ok"><b>${ent}</b><span>entregados</span></div>
+    <div class="pend"><b>${total - ent}</b><span>pendientes</span></div>
+    <div><b>${grupos.length}</b><span>instituciones · ${grupos.filter(g => g.pend.length).length} con pendientes</span></div>`;
+  document.getElementById('invr_body').innerHTML = grupos.map(g => `<tr>
+      <td class="nw">${invEsc(g.cue || '—')}</td><td>${invEsc(g.institucion)}</td>
+      <td class="nw inv-num ok">${g.ent.length}</td><td class="nw inv-num ${g.pend.length ? 'pend' : ''}">${g.pend.length}</td>
+      <td class="nw">${invFmt(g.ultima) || '—'}</td>
+      <td class="inv-det">${g.pend.map(x => '• ' + invEsc(invPrimeraLinea(x.detalle))).join('<br>')}</td></tr>`).join('')
+    || '<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--texto-sec)">Todavía no hay ítems cargados.</td></tr>';
+  document.getElementById('invr_progreso').textContent = '';
+  abrirModal('modalINVRel');
+}
+async function invRelevamientoPDF() {
+  if (!INV.items.length) { mostrarToast('No hay ítems cargados', 'warning'); return; }
+  const prog = document.getElementById('invr_progreso');
+  const ventana = window.open('', '_blank');
+  if (ventana) ventana.document.write('<p style="font-family:sans-serif;padding:20px;color:#475569">Preparando el relevamiento…</p>');
+  try {
+    prog.innerHTML = '<span class="mi mi-spin" aria-hidden="true">sync</span>Armando el PDF…';
+    const P = await invPdfNuevo(true);
+    const grupos = invPorInstitucion();
+    const total = INV.items.length, ent = INV.items.filter(r => r.entregado).length;
+    invEncabezado(P, 190);
+    invParrafo(P, 'RELEVAMIENTO DE ENTREGAS – INVENTARIOS DE DETyFP', { bold: true, size: 14, color: P.azul, despues: 2 });
+    invParrafo(P, `Al ${invFmt(invHoy())}: ${total} ítems · ${ent} entregados · ${total - ent} pendientes · ${grupos.length} instituciones.`, { size: 10.5, color: P.gris, despues: 12 });
+    invParrafo(P, 'Resumen por institución', { bold: true, size: 11.5, despues: 4 });
+    invTabla(P, [
+      { titulo: 'Nº CUE', ancho: 1.1, campo: 'cue' }, { titulo: 'Institución', ancho: 5, campo: 'inst' },
+      { titulo: 'Entregados', ancho: 1.1, campo: 'ent' }, { titulo: 'Pendientes', ancho: 1.1, campo: 'pend', bold: true }, { titulo: 'Última entrega', ancho: 1.4, campo: 'ult' },
+    ], grupos.map(g => ({ cue: g.cue || '—', inst: g.institucion, ent: String(g.ent.length), pend: String(g.pend.length), ult: invFmt(g.ultima) || '—' })));
+    const pend = grupos.flatMap(g => g.pend);
+    invParrafo(P, `Pendientes de entrega (${pend.length})`, { bold: true, size: 11.5, despues: 4 });
+    if (pend.length) invTabla(P, [
+      { titulo: 'Nº CUE', ancho: 1, campo: 'cue' }, { titulo: 'Institución', ancho: 3, campo: 'institucion' }, { titulo: 'Detalle', ancho: 4, campo: 'detalle' },
+      { titulo: 'Origen', ancho: 1.5, campo: 'origen' }, { titulo: 'Dictamen', ancho: 1.3, campo: 'dictamen' }, { titulo: 'Observación', ancho: 2.2, campo: 'observacion' },
+    ], pend.map(r => ({ cue: r.cue || '—', institucion: r.institucion, detalle: r.detalle, origen: r.origen || '', dictamen: r.dictamen || '', observacion: r.observacion || '' })), { size: 8.5 });
+    else invParrafo(P, 'No hay entregas pendientes.', { size: 10 });
+    const entregados = INV.items.filter(r => r.entregado).sort((a, b) => String(b.fecha_entrega || '').localeCompare(String(a.fecha_entrega || '')));
+    invParrafo(P, `Entregados (${entregados.length})`, { bold: true, size: 11.5, despues: 4 });
+    if (entregados.length) invTabla(P, [
+      { titulo: 'Fecha', ancho: 1, campo: 'fecha' }, { titulo: 'Nº CUE', ancho: 1, campo: 'cue' }, { titulo: 'Institución', ancho: 3, campo: 'institucion' },
+      { titulo: 'Detalle', ancho: 4, campo: 'detalle' }, { titulo: 'Dictamen', ancho: 1.3, campo: 'dictamen' }, { titulo: 'Recibió', ancho: 2, campo: 'recibio' },
+    ], entregados.map(r => ({ fecha: invFmt(r.fecha_entrega), cue: r.cue || '—', institucion: r.institucion, detalle: r.detalle, dictamen: r.dictamen || '', recibio: r.recibio || '' })), { size: 8.5 });
+    await invMostrarPdf(P, `Relevamiento inventario DETyFP - ${invHoy()}.pdf`, ventana, 'abrir');
+    prog.textContent = 'Listo.';
+  } catch (err) {
+    if (ventana) ventana.close();
+    console.error('Relevamiento:', err);
+    prog.innerHTML = `<span class="error">${invEsc(err.message || err)}</span>`;
+  }
+}
+function invRelevamientoExcel() {
+  if (typeof XLSX === 'undefined') { mostrarToast('No se pudo cargar la librería de Excel. Revisá la conexión.', 'danger'); return; }
+  if (!INV.items.length) { mostrarToast('No hay ítems cargados', 'warning'); return; }
+  const grupos = invPorInstitucion();
+  const libro = XLSX.utils.book_new();
+  const h1 = XLSX.utils.json_to_sheet(grupos.map(g => ({ 'Nº CUE': g.cue, 'Institución': g.institucion, 'Entregados': g.ent.length, 'Pendientes': g.pend.length,
+    'Última entrega': invFmt(g.ultima), 'Pendiente de entregar': g.pend.map(x => invPrimeraLinea(x.detalle)).join(' | ') })));
+  h1['!cols'] = [{ wch: 10 }, { wch: 42 }, { wch: 11 }, { wch: 11 }, { wch: 14 }, { wch: 60 }];
+  XLSX.utils.book_append_sheet(libro, h1, 'Por institución');
+  const h2 = XLSX.utils.json_to_sheet(INV.items.filter(r => !r.entregado).map(invFilaExcel)); h2['!cols'] = INV_COLS_XLS;
+  XLSX.utils.book_append_sheet(libro, h2, 'Pendientes');
+  const h3 = XLSX.utils.json_to_sheet(INV.items.filter(r => r.entregado).map(invFilaExcel)); h3['!cols'] = INV_COLS_XLS;
+  XLSX.utils.book_append_sheet(libro, h3, 'Entregados');
+  XLSX.writeFile(libro, `Relevamiento_inventario_DETyFP_${invHoy()}.xlsx`);
 }
 
 // ══════════════════════════════════════════════════
